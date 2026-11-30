@@ -4,9 +4,10 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "test": "node --test \"**/*.test.{js,mjs}\"",
+    "check:law-sync": "node scripts/verify.mjs --dry-run && node scripts/calendar.mjs --dry-run && node scripts/watch.mjs --dry-run && node scripts/calendar.mjs --check",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "node scripts/check-practices.mjs",
-    "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:hookset",
+    "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:law-sync && npm run check:hookset",
     "hook:staged": "oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern",
     "hook:verify": "npm run ci:local",
     "prepare": "lefthook install || true",

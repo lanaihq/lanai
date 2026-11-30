@@ -1,0 +1,15 @@
+{
+  "today": "2026-11-30",
+  "rules": [
+    { "id": "drifted", "title": "Drifted rule", "citation": "s.1", "verify": { "url": "https://example.test/a", "phrase": "exemption of $6,000" } },
+    { "id": "steady", "title": "Steady rule", "citation": "s.2", "verify": { "url": "https://example.test/b", "phrase": "rate of 0.2 percent" } },
+    { "id": "already-open", "title": "Open rule", "citation": "s.3", "verify": { "url": "https://example.test/a", "phrase": "exemption of $9,999" } },
+    { "id": "manual-only", "title": "No phrase", "citation": "s.4", "verify": null }
+  ],
+  "pages": {
+    "https://example.test/a": "<p>an exemption of&nbsp;$5,000</p>",
+    "https://example.test/b": "<p>A <b>rate of 0.2 percent</b></p>"
+  },
+  "openIssues": [{ "number": 7, "labels": ["rule-drift", "rule:already-open"] }],
+  "expect": ["issue:create:rule-drift+rule:drifted", "issue:skip:rule-drift+rule:already-open"]
+}

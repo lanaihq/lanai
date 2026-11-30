@@ -1,0 +1,111 @@
+{
+  "today": "2026-11-30",
+  "rules": [
+    {
+      "id": "r-changed",
+      "title": "c",
+      "citation": "x",
+      "url": "https://example.test/changed",
+      "watch": "https://example.test/changed",
+      "status": "law",
+      "verify": {
+        "url": "https://example.test/changed",
+        "phrase": "p"
+      }
+    },
+    {
+      "id": "r-changed-2",
+      "title": "c2",
+      "citation": "x",
+      "url": "https://example.test/changed",
+      "watch": "https://example.test/changed",
+      "status": "law",
+      "verify": null
+    },
+    {
+      "id": "r-same",
+      "title": "s",
+      "citation": "x",
+      "url": "https://example.test/same",
+      "watch": "https://example.test/same",
+      "status": "law",
+      "verify": {
+        "url": "https://example.test/same",
+        "phrase": "p"
+      }
+    },
+    {
+      "id": "r-new",
+      "title": "n",
+      "citation": "x",
+      "url": "https://example.test/new",
+      "watch": "https://example.test/new",
+      "status": "law",
+      "verify": {
+        "url": "https://example.test/new",
+        "phrase": "p"
+      }
+    },
+    {
+      "id": "r-blocked",
+      "title": "b",
+      "citation": "x",
+      "url": "https://example.test/blocked",
+      "watch": "https://example.test/blocked",
+      "status": "law",
+      "verify": null
+    },
+    {
+      "id": "r-open",
+      "title": "o",
+      "citation": "x",
+      "url": "https://example.test/open",
+      "watch": "https://example.test/open",
+      "status": "law",
+      "verify": {
+        "url": "https://example.test/open",
+        "phrase": "p"
+      }
+    }
+  ],
+  "pages": {
+    "https://example.test/changed": "<p>new text</p><script>var t=1</script>",
+    "https://example.test/same": "<p>same text</p><script>var t=2</script>",
+    "https://example.test/new": "<p>first sight</p>",
+    "https://example.test/blocked": {
+      "error": "HTTP 403"
+    },
+    "https://example.test/open": "<p>changed again</p>"
+  },
+  "hashes": {
+    "https://example.test/changed": {
+      "sha256": "1afc98f075d4bfec315ea1a2625b3822ebb44d9443a6dba4c214608437d1f58f",
+      "checkedOn": "2026-11-23"
+    },
+    "https://example.test/same": {
+      "sha256": "61272297c720905e64632ec3be1537098849833e7613cb3149de244cd4b5e06c",
+      "checkedOn": "2026-11-23"
+    },
+    "https://example.test/open": {
+      "sha256": "340c8ae8949f68710537571638147ac80bd310b7e53999a8c1c7b2b03729513e",
+      "checkedOn": "2026-11-23"
+    }
+  },
+  "openIssues": [
+    {
+      "number": 9,
+      "labels": [
+        "law-watch",
+        "watch:5c54552ae8",
+        "rule:r-open"
+      ]
+    }
+  ],
+  "openPrs": [],
+  "expect": [
+    "issue:create:law-watch+watch:62592191fe",
+    "issue:skip:law-watch+watch:5c54552ae8",
+    "pr:open:watch/hashes",
+    "issue:create:manual-check:2026-Q4"
+  ]
+}

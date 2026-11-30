@@ -1,0 +1,13 @@
+{
+  "today": "2026-11-30",
+  "rules": [
+    { "id": "soon", "title": "Soon", "status": "law", "effective": "2026-12-20", "sunset": null, "usedInMath": true, "url": "https://example.test/soon", "fetchedOn": "2026-11-29" },
+    { "id": "soon-open", "title": "Soon, issue open", "status": "law", "effective": null, "sunset": "2026-12-25", "usedInMath": true, "url": "https://example.test/so", "fetchedOn": "2026-11-29" },
+    { "id": "today-adopted", "title": "Today", "status": "adopted-not-yet-effective", "effective": "2026-11-30", "sunset": null, "usedInMath": true, "url": "https://example.test/t", "fetchedOn": "2026-11-29" },
+    { "id": "far", "title": "Far", "status": "law", "effective": "2027-06-01", "sunset": null, "usedInMath": true, "url": "https://example.test/f", "fetchedOn": "2026-11-29" },
+    { "id": "dead", "title": "Failed", "status": "failed", "effective": "2026-12-05", "sunset": null, "usedInMath": false, "url": "https://example.test/d", "fetchedOn": "2026-11-29" }
+  ],
+  "openIssues": [{ "number": 3, "labels": ["calendar", "calendar:sunset:2026-12-25", "rule:soon-open"] }],
+  "openPrs": [],
+  "expect": ["issue:create:calendar+calendar:effective:2026-12-20+rule:soon", "issue:skip:calendar+calendar:sunset:2026-12-25+rule:soon-open", "pr:open:calendar/today-adopted-effective-2026-11-30"]
+}
