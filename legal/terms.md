@@ -19,7 +19,7 @@ thinking of buying, owning or selling.
 
 ## 3. What the Service is, and what it is not
 
-The Service estimates what a Florida home costs. It explains each estimate and links to the law or rule behind it.
+The Service estimates what a home costs, starting with Florida. It explains each estimate and links to the law or rule behind it.
 
 - **We are not** a lender, a mortgage broker or a loan originator. We are not a real-estate broker or agent, a title
   agent, an insurance agent, a tax adviser or a law firm.
