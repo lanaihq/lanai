@@ -11,8 +11,8 @@ const SITE = 'apps/site';
 
 const count = (html, re) => (html.match(re) || []).length;
 // Repeat until nothing changes, so a removal cannot join the halves of a new comment or tag.
-const noComments = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?-->/g, ''); } while (html !== prev); return html; };
-const strip = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style[\s\S]*?<\/style>/gi, ''); } while (html !== prev); return html; };
+const noComments = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?(?:-->|$)/g, ''); } while (html !== prev); return html; };
+const strip = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?(?:-->|$)/g, '').replace(/<style[\s\S]*?<\/style>/gi, ''); } while (html !== prev); return html; };
 const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]*>/g, ''); } while (text !== prev); return text; };
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.

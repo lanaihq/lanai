@@ -62,6 +62,10 @@ test('a comment rebuilt by removing a style block is still stripped', () => {
   assert.deepEqual(bad(html.replace('</footer>', '<!<style></style>-- <h1>hidden</h1> --></footer>')), []);
 });
 
+test('an unterminated comment runs to the end of the page', () => {
+  assert.ok(!bad(`${html}<!-- <h1>hidden</h1>`).some((p) => p.includes('h1')));
+});
+
 test('a price marked (hypothesis) is allowed', () => {
   assert.deepEqual(bad(html.replace('</main>', '<p>Full report $19 per month (hypothesis).</p></main>')), []);
 });
