@@ -1,6 +1,7 @@
-# Spec: Florida calculator
+# Design: Lanai Florida calculator (umbrella)
 
-Status: **awaiting human acceptance (Design → Build gate).** Intent: [intent.md](intent.md).
+Status: **approved 2026-11-29** (Ofri, in chat: "implement it all"). Built through the nine intents in
+[ROADMAP.md](ROADMAP.md).
 
 ## 1. Starting point
 
