@@ -1,0 +1,171 @@
+{
+  "asOf": "2026-11-29",
+  "rules": [
+    {
+      "id": "miami-dade-surtax",
+      "title": "Miami-Dade discretionary surtax on deeds",
+      "citation": "s.125.0167(1), s.201.031, F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0125/Sections/0125.0167.html",
+      "status": "law",
+      "effective": null,
+      "sunset": "2031-10-01",
+      "supersedes": null,
+      "eligibility": "Miami-Dade deeds EXCEPT a deed that conveys only a single-family residence. s.201.031: the single-family residence may be a condominium unit, a cooperative unit, or a detached dwelling. So a one-unit home or condo purchase pays no surtax; land, commercial and multi-unit deeds do.",
+      "formula": "ceil(price / 100) x $0.45, only when not a single-family residence",
+      "value": {
+        "per100": 0.45
+      },
+      "usedInMath": true,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0125/Sections/0125.0167.html",
+        "phrase": "45 cents for each $100"
+      },
+      "notes": "s.201.031 is \"repealed effective October 1, 2031\".",
+      "fetchedOn": "2026-11-29",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "miami-dade-surtax-sfr",
+      "title": "Single-family (incl. condo) exemption from the surtax",
+      "citation": "s.201.031(1), F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.031.html",
+      "status": "law",
+      "effective": null,
+      "sunset": "2031-10-01",
+      "supersedes": null,
+      "eligibility": "A deed involving only a single-family residence, which may be a condominium unit, a cooperative unit, or a detached dwelling.",
+      "formula": "surtax = 0",
+      "value": {
+        "condoCounts": true
+      },
+      "usedInMath": true,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.031.html",
+        "phrase": "may be a condominium unit"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": null,
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "millage-miami-dade-city-of-miami",
+      "title": "Miami-Dade, City of Miami",
+      "citation": "County property appraiser / DOR TRIM millage",
+      "url": "https://www.miamidadepa.gov/resources-pa/library/reports/millage/2026-adopted-millage-chart.pdf",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "City of Miami (millage code 0100)",
+      "formula": "Property tax = taxable value x total millage / 1000.",
+      "value": {
+        "total": 19.9544,
+        "school": 6.623,
+        "taxYear": 2026
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "2026 ADOPTED chart (Miami-Dade PA). Total 19.9544 (2025: 19.9878). School 6.6230 = 5.4990 operating + 1.0000 voted + 0.1240 debt (2025: 6.6330). City operating 7.1080 + city debt 0.2536. Miami DDA code 0101 = 20.3344. Miami-Dade PA millage_tables.asp returned 403 to curl, so the PDF is the verified source. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "millage-miami-dade-unincorporated",
+      "title": "Miami-Dade, unincorporated",
+      "citation": "County property appraiser / DOR TRIM millage",
+      "url": "https://www.miamidadepa.gov/resources-pa/library/reports/millage/2026-adopted-millage-chart.pdf",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Unincorporated Miami-Dade (UMSA, code 3000)",
+      "formula": "Property tax = taxable value x total millage / 1000.",
+      "value": {
+        "total": 16.8983,
+        "school": 6.623,
+        "taxYear": 2026
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "2026 ADOPTED chart. Total 16.8983 (2025: 16.9317). UMSA 1.9090 + county 4.5740 + county debt 0.3937 + fire 2.3965 + library 0.2812 + school 6.6230 + regional 0.2571 + Children's Trust 0.4638. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "millage-broward-fort-lauderdale",
+      "title": "Broward, Fort Lauderdale",
+      "citation": "County property appraiser / DOR TRIM millage",
+      "url": "https://bcpa.net/millage.asp",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Fort Lauderdale (millage code 0311)",
+      "formula": "Property tax = taxable value x total millage / 1000.",
+      "value": {
+        "total": 18.5714,
+        "school": 6.4845,
+        "taxYear": 2025
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://bcpa.net/millage.asp",
+        "phrase": "FORT LAUDERDALE 0311 18.5338 18.5714"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Total 18.5714 is the 2025 rate; the same BCPA table shows 18.5338 in its 2026 column (code 0311) but I could not confirm that column is final-adopted (Broward TRIM sample is the proposed notice). School 6.4845 = state law 3.0720 + local board 3.2480 + voted debt 0.1645 (2025, from the Broward 2026 TRIM sample prior-year column); 2026 proposed school = 3.0460 + 3.2480 + 0.1587 = 6.4527. County rate shows 5.6658 on the TRIM sample; an earlier source showed 5.6690: unresolved. School Board adopted-2026 figure not found at an official page.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "millage-palm-beach-west-palm-beach",
+      "title": "Palm Beach, West Palm Beach",
+      "citation": "County property appraiser / DOR TRIM millage",
+      "url": "https://pbcpao.gov/pdf/taxroll/2026%20Final%20vs%20Proposed%20Millage%20Rates.pdf",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "West Palm Beach (taxing authority 74, no county fire/library MSTU)",
+      "formula": "Property tax = taxable value x total millage / 1000.",
+      "value": {
+        "total": 20.3456,
+        "school": 6.287,
+        "taxYear": 2026
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "2026 FINAL rates (Palm Beach PA \"2026 Final vs Proposed\"). Total 20.3456 is my SUM of the 2026 final components (city 8.0803 + city debt 0.0533 + county 4.5000 + county debt 0.0210 + school state 3.0390 + local 3.2480 + SFWMD 0.0948/0.1026/0.0327 + FIND 0.0270 + Children's Services 0.4908 + Health Care District 0.6561), composition taken from the PA 2025 district list; not itself a published 2026 total. Official 2025 published total for WPB: 20.4468 (school 3.0730 + 3.2480 = 6.3210) at https://pbcpao.gov/pdf/taxroll/Palm_Beach_County_Tax_Auth_Code_Description.pdf. WPB DDA adds 0.9700 (2025) / 0.9700 (2026 final). PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "millage-palm-beach-west-palm-beach-2025-official",
+      "title": "Palm Beach West Palm Beach 2025 published total",
+      "citation": "PBC Property Appraiser Tax Authority Code Description 2025",
+      "url": "https://pbcpao.gov/pdf/taxroll/Palm_Beach_County_Tax_Auth_Code_Description.pdf",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "West Palm Beach taxing authority 74xxx",
+      "formula": "Property tax = taxable value x total / 1000.",
+      "value": {
+        "total": 20.4468,
+        "school": 6.321,
+        "taxYear": 2025
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Official published 2025 total (20.4468). PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    }
+  ]
+}

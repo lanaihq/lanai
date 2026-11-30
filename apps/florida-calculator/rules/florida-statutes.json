@@ -1,0 +1,1196 @@
+{
+  "asOf": "2026-11-29",
+  "rules": [
+    {
+      "id": "deed-doc-stamps",
+      "title": "Documentary stamp tax on the deed",
+      "citation": "s.201.02(1)(a), F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.02.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Every deed conveying Florida real property. Customarily paid by the seller.",
+      "formula": "ceil(price / 100) x $0.70",
+      "value": {
+        "per100": 0.7
+      },
+      "usedInMath": true,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.02.html",
+        "phrase": "on each $100 of the consideration therefor the tax shall be 70 cents"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": null,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "miami-dade-deed",
+      "title": "Miami-Dade deed rate",
+      "citation": "s.201.02(1)(b), F.S.; FL DOR Documentary Stamp Tax page",
+      "url": "https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Deeds to property in Miami-Dade County (replaces the 70-cent rate).",
+      "formula": "ceil(price / 100) x $0.60",
+      "value": {
+        "per100": 0.6
+      },
+      "usedInMath": true,
+      "verify": {
+        "url": "https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx",
+        "phrase": "the tax rate for miami-dade county is 60 cents on each $100"
+      },
+      "notes": "The statute page text does not state 60 cents in a matchable phrase; the Department of Revenue page does.",
+      "fetchedOn": "2026-11-29",
+      "watch": "https://floridarevenue.com/property/Pages/Taxpayers_TIPs.aspx",
+      "explain": {}
+    },
+    {
+      "id": "note-doc-stamps",
+      "title": "Documentary stamp tax on the note",
+      "citation": "s.201.08(1)(a), F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.08.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Promissory notes and mortgages. Customarily paid by the borrower.",
+      "formula": "ceil(loan / 100) x $0.35",
+      "value": {
+        "per100": 0.35
+      },
+      "usedInMath": true,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.08.html",
+        "phrase": "35 cents on each $100"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": null,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "intangible-tax",
+      "title": "Nonrecurring intangible tax on the mortgage",
+      "citation": "s.199.133, F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0199/Sections/0199.133.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Obligations secured by a mortgage on Florida real property.",
+      "formula": "loan x 0.002 (2 mills)",
+      "value": {
+        "rate": 0.002
+      },
+      "usedInMath": true,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0199/Sections/0199.133.html",
+        "phrase": "2 mills"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": null,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "title-rates",
+      "title": "Promulgated title insurance premium",
+      "citation": "Rule 69O-186.003, F.A.C.",
+      "url": "https://www.flrules.org/gateway/ruleNo.asp?id=69O-186.003",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Owner's policy on the price; simultaneous lender's policy flat. Who pays is local custom (Miami-Dade and Broward: buyer; most others: seller).",
+      "formula": "$5.75/$1K to $100K, $5.00 to $1M, $2.50 to $5M, $2.25 to $10M, $2.00 above; simultaneous lender policy $25",
+      "value": {
+        "tiers": [
+          [
+            100000,
+            5.75
+          ],
+          [
+            1000000,
+            5
+          ],
+          [
+            5000000,
+            2.5
+          ],
+          [
+            10000000,
+            2.25
+          ],
+          [
+            null,
+            2
+          ]
+        ],
+        "simultaneousLender": 25
+      },
+      "usedInMath": true,
+      "verify": null,
+      "notes": "The rule page links to a PDF; the rates are checked by hand, not by verify.js.",
+      "fetchedOn": "2026-11-29",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "homestead-base",
+      "title": "Homestead exemption, first $25K and additional $25K",
+      "citation": "s.196.031; Fla. Const. Art. VII s.6(a)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.031.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Permanent residence on Jan 1, legal or equitable title (condo ownership counts), application by March 1.",
+      "formula": "Tax is computed on assessed value minus exemptions; the school levy gets $25,000 off, the non-school levies get the 2026 $25,000 plus ~$26,411 (second band starts above $50,000 of assessed value).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.031.html",
+        "phrase": "additional exemption of up to $25,000 on the assessed valuation greater than $50,000"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Statute text still reads $25,000+$25,000 indexed (ch. 2024-261, Amendment 5 of 2024). The official 2025 indexed figure was not found as a stated number; PT-113 only has an illustrative table ($25,722 is an example, not confirmed). 2026 figure $26,411 is from DOR's 2026 NAL exemption code table (https://floridarevenue.com/property/Documents/2026NALexempt.pdf). 2026 Amendment 3 (CS/HJR 1-F, Special Session F) is recorded in the official Constitution page as 'adopted 2026' and takes effect Jan 1, 2027 (Art. XII s.43). Certified vote tally NOT verified from the Division of Elections (dos.fl.gov and results.elections.myflorida.com return 403 to plain curl); about 62% yes comes from news only. The 2026 statutes have not yet been conformed to it. Statutory implementation of the $150K/$250K schedule and the 'schedule for full elimination' is UNSETTLED until the 2027 session. Indexed second-exemption amounts for 2025 ($25,722) and 2026 ($26,411) are from the Department of Revenue (rule dor-indexed-2026).",
+      "usedInMath": true,
+      "value": {
+        "school": 25000,
+        "first": 25000,
+        "secondFloor": 50000,
+        "secondByTaxYear": {
+          "2008": 25000,
+          "2025": 25722,
+          "2026": 26411
+        }
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "const-2026-homestead",
+      "title": "2026 constitutional amendment: larger homestead exemption and new-resident rule",
+      "citation": "Art. VII, s.6, Fla. Const., as amended by HJR 1-F (2026), Amendment 3; implemented by CS/SB 4-F (ch. 2026-240)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?Mode=Constitution&Submenu=3&Tab=statutes",
+      "status": "adopted-not-yet-effective",
+      "effective": "2027-01-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Everyone with homestead: non-school levies up to $150,000 from 2027-01-01, $250,000 from 2028-01-01. A person who had NOT kept a Florida permanent residence on 2026-12-31 and establishes homestead on or after 2027-01-01 gets only $50,000 on non-school levies until the 5th year of exemption, then the full amount. From 2029 the amount is CPI-indexed; this calculator holds it at $250,000 until the index is published.",
+      "formula": "Non-school-levy assessed value minus $150,000 in 2027 (or minus $50,000 if a new Florida resident in years 1-4).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?Mode=Constitution&Submenu=3&Tab=statutes",
+        "phrase": "beginning on january 1, 2027, up to the assessed valuation of one hundred and fifty thousand dollars"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Approved by voters with 61.98% (floridaelectionwatch.gov). CS/SB 4-F took effect 2026-06-24. CPI indexing from 2029 for the $250,000 and from 2028 for the $50,000 tier, per the House analysis. 2026 Amendment 3 (CS/HJR 1-F, Special Session F) is recorded in the official Constitution page as 'adopted 2026' and takes effect Jan 1, 2027 (Art. XII s.43). Certified vote tally NOT verified from the Division of Elections (dos.fl.gov and results.elections.myflorida.com return 403 to plain curl); about 62% yes comes from news only. The 2026 statutes have not yet been conformed to it. A buyer who is a new Florida resident (no FL permanent residence on 2026-12-31) gets only $50,000 on non-school levies for the first four exemption years; one already resident on that date gets the full $150,000. Localities may increase by uniform procedure; special districts need a referendum. Flagged: some press reads the $250,000 as starting 2028 with indexing in 2029, which matches the text.",
+      "usedInMath": true,
+      "value": {
+        "nonSchoolByTaxYear": {
+          "2027": 150000,
+          "2028": 250000
+        },
+        "newResidentNonSchool": 50000,
+        "newResidentYears": 4,
+        "residentBy": "2026-12-31"
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "soh-cap",
+      "title": "Save Our Homes assessment cap",
+      "citation": "s.193.155; Art. VII s.4(d)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Applies to homestead property after the first year; reassessed at just value in the year after a change of ownership or termination of homestead.",
+      "formula": "new assessed = prior assessed x (1 + min(3%, CPI)) , never above just value",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
+        "phrase": "Three percent of the assessed value of the property for the prior year"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Unchanged by the 2026 amendment text reviewed. Ch. 2025-190 s.4 amended (4)(b) (square footage).",
+      "usedInMath": false,
+      "value": {
+        "capPct": 3
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "portability",
+      "title": "Homestead portability of SOH benefit",
+      "citation": "s.193.155(8); Art. VII s.4(d)(8)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "New homestead established within 3 years of Jan 1 of the year the prior homestead was abandoned; new application by March 1. Ch. 2026-239 s.3 makes the test refer to the \"immediate prior homestead\".",
+      "formula": "New assessed value = new just value minus the lesser of $500,000 or the old home's SOH benefit (proportional if new home is cheaper).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
+        "phrase": "$500,000"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "DOR PT-112 (R. 08/24) states the 3-year and March 1 deadline: https://floridarevenue.com/property/Documents/pt112.pdf. Constitutional text confirms \"lesser of $500,000\" and \"three years immediately preceding\". A buyer who is not Florida homestead-qualified in the last 3 years has nothing to port.",
+      "usedInMath": false,
+      "value": {
+        "max": 500000
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "nonhomestead-cap-resid",
+      "title": "Non-homestead cap, residential 9 or fewer units (includes a non-homestead condo unit)",
+      "citation": "s.193.1554; Art. VII s.4(g)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.1554.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Residential real property with nine or fewer units that is not homestead; applies after the first year; school levies excluded; resets on change of ownership or control.",
+      "formula": "new assessed <= prior assessed x 1.10 (statute, 2026) or x 1.05 (Constitution from 2027), non-school levies only.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.1554.html",
+        "phrase": "may not exceed 10 percent of the assessed value of the property for the prior year"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "UNSETTLED: s.193.1554 history ends 2021 and still says 10 percent, while the Constitution text (const page, s.4(g)) says 5% from 2027-01-01. Constitution controls; legislative conformity pending. Verify the Constitution phrase at http://www.leg.state.fl.us/statutes/index.cfm?Mode=Constitution&Submenu=3&Tab=statutes: 'Beginning January 1, 2027, five percent (5%)'. Cap resets to just value on sale, so a new buyer gets no benefit in year one.",
+      "usedInMath": false,
+      "value": {
+        "capPctBefore2027": 10,
+        "capPctFrom2027": 5
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "nonhomestead-cap-other",
+      "title": "Non-homestead cap, nonresidential and residential 10+ units",
+      "citation": "s.193.1555; Art. VII s.4(h)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.1555.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "All other non-homestead real property (including 10+ unit residential, commercial); non-school levies only. Not relevant to an owner-occupied single condo unit, which falls under s.193.1554 if non-homestead.",
+      "formula": "new assessed <= prior assessed x 1.10 (2026) / 1.05 (2027 on).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.1555.html",
+        "phrase": "may not exceed 10 percent of the assessed value of the property for the prior year"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "UNSETTLED: Same statute/Constitution lag as s.193.1554; legislative conformity pending.",
+      "usedInMath": false,
+      "value": {
+        "capPctBefore2027": 10,
+        "capPctFrom2027": 5
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "senior-low-income",
+      "title": "Senior low-income additional homestead exemption (local option)",
+      "citation": "s.196.075(2)(a); Art. VII s.6(d)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.075.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Homestead owner age 65 on Jan 1 with adjusted household income at or below the DOR limit; adopted by county or municipality ordinance; application by March 1.",
+      "formula": "Taxable value = assessed value minus homestead exemptions minus the adopted senior amount (up to $50,000), for the adopting jurisdiction's millage only.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.075.html",
+        "phrase": "Up to $50,000"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Income limit source (DOR, rev. Jan 2026): https://floridarevenue.com/property/Documents/AdditionalHomesteadExemptions.pdf. Adoption: Miami-Dade PA 2026 Senior Exemptions Benefit Table (https://www.miamidadepa.gov/resources-pa/library/guidelines/municipal-senior-exemptions-benefits.pdf) shows City of Miami $50,000 = adopted and unincorporated Miami-Dade $50,000 = adopted. Broward PA (https://bcpa.net/senior_instructions.asp) confirms $38,686 for 2026 and local-option additional exemption; the full Broward county/city adoption list was NOT confirmed. Palm Beach PAO 2026 brochure (https://pbcpao.gov/pdf/DoYouQualifyBrochure-2026.pdf) gives a $25,000 county-wide senior exemption, income limit 'approximately $40,000', Boynton Beach and Delray Beach add a super senior exemption; other detail not confirmed. Constitution 6(d) still states $50,000/$20,000 base figures.",
+      "usedInMath": true,
+      "value": {
+        "max": 50000,
+        "incomeLimit2026": 38686
+      },
+      "localOption": true,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "senior-long-term",
+      "title": "Long-term resident senior full exemption (local option)",
+      "citation": "s.196.075(2)(b); Art. VII s.6(d)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.075.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Owner with at least 25 years of residence at the property, age 65, just value under $250,000 (at time of qualifying), household income under the DOR limit ($38,686 for 2026); needs ordinance adopted by supermajority (majority plus one) and delivered to the property appraiser by Dec 1 of the prior year; application by March 1.",
+      "formula": "taxable value = 0 for the adopting jurisdiction's millage once all conditions are met.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.075.html",
+        "phrase": "for at least 25 years"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Miami-Dade PA 2026 benefit table: City of Miami adopted the long-term resident senior exemption = YES; unincorporated and county-wide 'applies to all county taxes'. Broward: city by city (Parkland, West Park adopted for 2023); county-level adoption NOT confirmed from an official page. Palm Beach: NOT confirmed. Irrelevant to a new buyer (25-year rule).",
+      "usedInMath": true,
+      "value": {
+        "full": true,
+        "justValueBelow": 250000,
+        "years": 25
+      },
+      "localOption": true,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "widow-blind-disabled",
+      "title": "Widow/widower, blind, totally and permanently disabled exemption",
+      "citation": "s.196.202",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.202.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Bona fide Florida resident who is a widow, widower, blind or totally and permanently disabled; application by March 1.",
+      "formula": "taxable value = assessed value minus $5,000 (all levies).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.202.html",
+        "phrase": "Property to the value of $5,000 of every widow, widower, blind person"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "The $500 premise in the request is not supported by the 2026 statute.",
+      "usedInMath": true,
+      "value": {
+        "amount": 5000
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "vet-10pct",
+      "title": "Disabled ex-servicemember $5,000",
+      "citation": "s.196.24",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.24.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Ex-servicemember disabled 10 percent or more in war or peacetime service, Florida resident; unremarried surviving spouse also qualifies.",
+      "formula": "taxable value = assessed minus $5,000.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.24.html",
+        "phrase": "Property to the value of $5,000 of such a person is exempt from taxation"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "",
+      "usedInMath": true,
+      "value": {
+        "amount": 5000
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "vet-total-perm",
+      "title": "Total and permanent service-connected disabled veteran",
+      "citation": "s.196.081",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.081.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Honorably discharged veteran with VA-certified total and permanent service-connected disability, permanent Florida resident on Jan 1; homestead; surviving spouse continues until remarriage or sale; also covers surviving spouses of certain first responders (see 196.081(6)).",
+      "formula": "taxable value = 0.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.081.html",
+        "phrase": "exempt from taxation"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Subsections (4)-(6) (surviving spouse variants) not read in full here.",
+      "usedInMath": true,
+      "value": {
+        "full": true
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "first-responder-tpd",
+      "title": "First responder total and permanent disability",
+      "citation": "s.196.102",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.102.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "First responder totally and permanently disabled from a line-of-duty injury; permanent resident on Jan 1; apply by March 1 with SSA or employer documentation; the s.196.101 income requirement is waived.",
+      "formula": "taxable value = 0.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.102.html",
+        "phrase": "in the line of duty"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Surviving-spouse relief for first responders is in s.196.081(6).",
+      "usedInMath": true,
+      "value": {
+        "full": true
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "disabled-income-limited",
+      "title": "Quadriplegic, paraplegic, hemiplegic, wheelchair or legally blind: full exemption",
+      "citation": "s.196.101",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.101.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Quadriplegic: exempt with no income test. Paraplegic, hemiplegic, other totally and permanently disabled wheelchair users and legally blind: income test; doctors or VA evidence; apply by March 1.",
+      "formula": "taxable value = 0 when income <= limit.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.101.html",
+        "phrase": "any quadriplegic is exempt from taxation"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Income figure source: https://floridarevenue.com/property/Documents/DisabilityIncomeLimits.pdf.",
+      "usedInMath": true,
+      "value": {
+        "full": true,
+        "incomeLimit2026": 37712
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "vet-combat-senior",
+      "title": "Combat-disabled senior veteran discount",
+      "citation": "s.196.082; Art. VII s.6(e)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.082.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Veteran age 65 or older, partially or totally permanently disabled, disability combat-related, honorably discharged; homestead; surviving spouse carryover; application by March 1 with VA letter.",
+      "formula": "discount = taxable value x disability %.",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.082.html",
+        "phrase": "percentage equal to the percentage of the veteran"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "",
+      "usedInMath": true,
+      "value": {
+        "discountPctOfDisability": true
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "deployed-military",
+      "title": "Deployed military servicemember exemption",
+      "citation": "s.196.173",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.173.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Homestead owner deployed in the preceding calendar year outside CONUS/Alaska/Hawaii on a listed operation; apply by March 1 of the following year.",
+      "formula": "exemption = homestead taxable value on Jan 1 x (days deployed / days in the year).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.173.html",
+        "phrase": "multiplied by the number of days"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Operations list expanded in 2026 (including Operation Southern Spear); only a short excerpt was read.",
+      "usedInMath": true,
+      "value": {
+        "proportionalDays": true
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "homestead-abandonment",
+      "title": "Homestead abandonment by rental",
+      "citation": "s.196.061(1)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.061.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Renting all or substantially all of a homestead dwelling is abandonment until owner occupies again; rental after Jan 1 does not affect that year unless rented more than 30 days per calendar year for 2 consecutive years.",
+      "formula": "n/a",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.061.html",
+        "phrase": "more than 30 days per calendar year for 2 consecutive years"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Exceptions in (2), including military orders (2026 amendment).",
+      "usedInMath": false,
+      "value": {
+        "rentalDays": 30,
+        "consecutiveYears": 2
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "trim",
+      "title": "TRIM notice and hearings",
+      "citation": "s.200.065",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0200/Sections/0200.065.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Property appraiser mails notice of proposed property taxes after July 1 certification; first budget hearing 65-80 days after certification; final hearing 2-5 days after the advertisement.",
+      "formula": "n/a",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0200/Sections/0200.065.html",
+        "phrase": "not earlier than 65 days after certification"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Miami-Dade PA: TRIM notices mailed each August (https://www.miamidadepa.gov); not independently re-verified here.",
+      "usedInMath": false,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "bill-discount",
+      "title": "Tax bills Nov 1 and early-payment discount",
+      "citation": "s.197.322(2); s.197.162(1)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0197/Sections/0197.162.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Tax collector opens the roll on November 1 (or as soon as open for collection); delinquent April 1.",
+      "formula": "amount due = bill x (1 - discount%).",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0197/Sections/0197.162.html",
+        "phrase": "4 percent in the month of November"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Nov 1 phrase \"on November 1\" is in s.197.322, fetched at http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0197/Sections/0197.322.html.",
+      "usedInMath": true,
+      "value": {
+        "novemberPct": 4
+      },
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "live-local",
+      "title": "Live Local Act affordable housing exemption",
+      "citation": "s.196.1978",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.1978.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Nonprofit owners and income-restricted multifamily projects (more than 70 units, or more than 10 in an area of critical state concern).",
+      "formula": "n/a",
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0196/Sections/0196.1978.html",
+        "phrase": "affordable"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Does not affect an owner-occupied condo buyer's own exemptions; the text has no references to owner-occupied or homestead.",
+      "usedInMath": false,
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "amend3-results",
+      "title": "Amendment 3 official result",
+      "citation": "Florida Division of Elections results",
+      "url": "https://floridaelectionwatch.gov/Amendments",
+      "status": "adopted-not-yet-effective",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "403 to curl (Cloudflare), JS-rendered; read via browser only. curl200 false. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "hjr1f-analysis",
+      "title": "House final bill analysis HJR 1-F",
+      "citation": "Final analysis h0001z",
+      "url": "https://www.flsenate.gov/Session/Bill/2026F/1F/Analyses/h0001z.SAC.PDF",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Source for the CPI indexing years, new-resident tier and local-option details. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "sb4f-2026",
+      "title": "Implementing bill CS/SB 4-F",
+      "citation": "Ch. 2026-240, Laws of Florida",
+      "url": "https://www.flsenate.gov/Session/Bill/2026F/4",
+      "status": "law",
+      "effective": "2026-06-24",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Implements Amendment 3 in general law; operative only if the amendment was approved.",
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2026F/4F/BillText/er/HTML",
+        "phrase": "this act shall take effect upon becoming a law"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Operative date of the amendment itself is 1/1/2027.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "dor-indexed-2026",
+      "title": "DOR indexed amount, Amendment 5 (2024) additional homestead exemption",
+      "citation": "s. 196.031(1)(b), F.S.; DOR table",
+      "url": "https://floridarevenue.com/property/Documents/cpi_homestead_exemption.pdf",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Additional exemption on assessed value between $50,000 and $75,000, CPI-indexed; non-school levies.",
+      "formula": "Second exemption = $25,000 base indexed by CPI; 2026 value $26,411.",
+      "value": {
+        "2025": 25722,
+        "2026": 26411
+      },
+      "usedInMath": true,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "DOR does publish a 2026 indexed amount. Statute s. 196.031 unchanged since ch. 2024-261 (https://www.flsenate.gov/Laws/Statutes/2026/196.031, 200). PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": "https://floridarevenue.com/property/Pages/Taxpayers_TIPs.aspx",
+      "explain": {}
+    },
+    {
+      "id": "amend2-2025",
+      "title": "Amendment 2 (2025 ballot): homestead exemption for school levies/other",
+      "citation": "CS/HJR 1215 (2025)",
+      "url": "https://www.flsenate.gov/Session/Bill/2025/1215",
+      "status": "failed",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Failed at 58.21% yes (needed 60%). Not law. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "amend1-2025",
+      "title": "Amendment 1 (2025 ballot): Budget Stabilization Fund",
+      "citation": "HJR 5019 (2025)",
+      "url": "https://www.flsenate.gov/Session/Bill/2025/5019",
+      "status": "failed",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Failed at 40.9% yes. Not a property-tax measure; listed for completeness. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "hjr203-2026",
+      "title": "HJR 203 (2026 regular session)",
+      "citation": "HJR 203",
+      "url": "https://www.flsenate.gov/Session/Bill/2026/203",
+      "status": "not-law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2026/203",
+        "phrase": "Died in Ways & Means Committee"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Died 3/13/2026. Not law.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "hjr209-2026",
+      "title": "HJR 209 (2026 regular session)",
+      "citation": "HJR 209",
+      "url": "https://www.flsenate.gov/Session/Bill/2026/209",
+      "status": "not-law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2026/209",
+        "phrase": "Died in Ways & Means Committee"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Died 3/13/2026. Not law.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "sjr270-2026",
+      "title": "SJR 270 (2026): senior school-levy exemption, 65+, 5-year residence, income cap indexed",
+      "citation": "SJR 270",
+      "url": "https://www.flsenate.gov/Session/Bill/2026/270",
+      "status": "not-law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2026/270",
+        "phrase": "Died in Finance and Tax"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Died 3/13/2026. Not law.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "hb7031e-2026",
+      "title": "HB 7031-E Taxation (ch. 196 changes)",
+      "citation": "Ch. 2026-239",
+      "url": "https://www.flsenate.gov/Session/Bill/2026E/7031E",
+      "status": "law",
+      "effective": "2026-07-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Amends 193.155 (conforming to constitution), 196.011, 196.015, 196.061, 196.151, 196.173 (military operations), 196.193; ag classification changes.",
+      "formula": "No change to the homestead exemption dollar amounts found in the enrolled text.",
+      "value": "ss. 196.011, 196.151, 196.193 first apply to the 2026 roll",
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2026E/7031E",
+        "phrase": "196.173"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Enrolled PDF title list read; section-level detail on 196.173 and 196.193 not fully reviewed.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "sb110-2026",
+      "title": "CS/SB 110 Homestead Exemptions",
+      "citation": "Ch. 2026-162",
+      "url": "https://www.flsenate.gov/Session/Bill/2026/110",
+      "status": "law",
+      "effective": "2026-06-25",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "s. 196.041(1): who is deemed to hold title (leasehold/cooperative) for homestead purposes",
+      "formula": "Changes who qualifies, not the exemption amounts.",
+      "value": null,
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2026/110",
+        "phrase": "196.041"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Companion HB 227 laid on table.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "hb7031-2025",
+      "title": "HB 7031 Taxation (2025)",
+      "citation": "Ch. 2025-208",
+      "url": "https://www.flsenate.gov/Session/Bill/2025/7031",
+      "status": "law",
+      "effective": "2025-07-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Various ch. 196 sections incl. 196.012, 196.1979, 196.195",
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2025/7031",
+        "phrase": "Taxation"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Section-level exemption changes not itemized.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "unsettled-chapters",
+      "title": "Chapters 2026-179, 2025-6, 2025-116",
+      "citation": "ch. 196 history",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/Chapter196/All",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "2026-179 changes 196.1978/196.1979 (first applies 2027 roll); 2025-6 touches 196.1979/196.1983; 2025-116 touches 196.1995",
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Bill numbers NOT identified from official sources; they concern affordable-housing/economic-development exemptions, not homestead. Unsettled. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "init-26-04",
+      "title": "Citizen initiative 26-04 Elimination of Local Ad Valorem Taxes on Real Estate",
+      "citation": "FL DOS initiatives database",
+      "url": "https://constitutionalinitiatives.dos.fl.gov",
+      "status": "not-law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": null,
+      "formula": null,
+      "value": null,
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Targets 2028 general; pending Financial Impact Estimating Conference. 403 to curl; read via browser. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "intangible-tax-dor",
+      "title": "DOR nonrecurring intangible tax guidance",
+      "citation": "Florida DOR nonrecurring intangible tax page; s. 199.133 F.S.",
+      "url": "https://floridarevenue.com/taxes/taxesfees/Pages/nonrecurring_intangible_tax.aspx",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Obligations secured by a mortgage on Florida real property.",
+      "formula": "Obligation secured by FL real property x 0.002 (DOR example: $151,250 x 0.002 = $302.50).",
+      "value": {
+        "mills": 2
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://floridarevenue.com/taxes/taxesfees/Pages/nonrecurring_intangible_tax.aspx",
+        "phrase": "The nonrecurring intangible tax rate is 2 mills"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "",
+      "watch": "https://floridarevenue.com/property/Pages/Taxpayers_TIPs.aspx",
+      "explain": {}
+    },
+    {
+      "id": "doc-stamp-dor-page",
+      "title": "DOR documentary stamp tax guidance (rate summary)",
+      "citation": "Florida DOR Documentary Stamp Tax page",
+      "url": "https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "All deeds; Miami-Dade has its own rate and surtax.",
+      "formula": "See doc-stamp-deed and doc-stamp-miami-dade-rates.",
+      "value": {
+        "statewidePer100": 0.7,
+        "miamiDadePer100": 0.6,
+        "miamiDadeSurtaxPer100": 0.45
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx",
+        "phrase": "the tax rate imposed on documents subject to tax is 70 cents on each $100"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "",
+      "watch": "https://floridarevenue.com/property/Pages/Taxpayers_TIPs.aspx",
+      "explain": {}
+    },
+    {
+      "id": "milestone-inspection",
+      "title": "Milestone structural inspection (condos, 3+ habitable stories)",
+      "citation": "s. 553.899(3), F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.899.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condominium/cooperative buildings three habitable stories or more. First inspection by Dec 31 of the year the building reaches 30 years (from certificate of occupancy), repeat every 10 years. Local enforcement agency may require 25 years where local circumstances (e.g. proximity to salt water) apply, then every 10 years. Buildings that reached 30 years before 2022-07-01 had an initial deadline in 2024; those reaching 30 from 2022-07-01 to 2024-12-31 have deadline 2025-12-31.",
+      "formula": "Initial inspection due Dec 31 of the year the building turns 30 (or 25 under local rule); repeat every 10 years. Phase two required if phase one finds substantial structural deterioration.",
+      "value": {
+        "minStories": 3,
+        "firstInspectionYears": 30,
+        "coastalOptionYears": 25,
+        "repeatYears": 10
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.899.html",
+        "phrase": "three habitable stories or more in height"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Buyer relevance: ask for the milestone report and any phase-two repair/assessment schedule.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "sirs-reserves",
+      "title": "Structural integrity reserve study and reserve funding",
+      "citation": "s. 718.112(2)(g) and (2)(f), F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.112.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Associations of condo buildings three stories or higher. Existing associations (on or before 2022-07-01) controlled by unit owners must have had the study completed by 2025-12-31. For budgets adopted on or after 2024-12-31 unit-owner-controlled associations required to have a SIRS may not vote to waive or reduce reserves for the SIRS items. Reserve funding may be paused for up to two consecutive annual budgets (budgets adopted on or before 2028-12-31) to fund repairs recommended by a milestone inspection within the prior 2 calendar years, by majority of total voting interests.",
+      "formula": "Reserve funding for SIRS items must follow the study; buyer should read the SIRS and the budget reserve line, not assume a 10% rule from the state.",
+      "value": {
+        "sirsDueDate": "2025-12-31",
+        "noWaiverBudgetsOnOrAfter": "2024-12-31",
+        "pauseUpToConsecutiveBudgets": 2,
+        "pauseBudgetsAdoptedOnOrBefore": "2028-12-31"
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.112.html",
+        "phrase": "must have a structural integrity reserve study completed by December 31, 2025"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Quoting the leg.state.fl.us page. Whether a given association actually completed its SIRS is a per-building fact (condo-docs/estoppel).",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "hb913-2025",
+      "title": "HB 913 (2025), ch. 2025-175 - condominium changes",
+      "citation": "Ch. 2025-175, Laws of Fla. (CS/CS/HB 913)",
+      "url": "https://www.flsenate.gov/Session/Bill/2025/913",
+      "status": "law",
+      "effective": "2025-07-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo and cooperative associations statewide.",
+      "formula": "n/a",
+      "value": {
+        "effective": "2025-07-01",
+        "section8EffectiveDate": "2026-01-01"
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.flsenate.gov/Session/Bill/2025/913",
+        "phrase": "Except as otherwise provided in this act, this act shall take effect July 1, 2025."
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Act text (laws.flrules.org/2025/175, 92 pages) amends 718.111, 718.112, 553.899 etc. Read from the chaptered PDF; the Senate page only summarises. Phase-two repair commencement within 365 days of the report is in the act.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "ch2026-168-hb797",
+      "title": "2026 session: HB 797 (ch. 2026-168) - Nonprofit Corporation Act changes touching ch. 718",
+      "citation": "Ch. 2026-168, Laws of Fla. (CS/CS/HB 797)",
+      "url": "https://laws.flrules.org/files/Ch_2026-168.pdf",
+      "status": "law",
+      "effective": "2026-07-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Nonprofit corporations, including condominium associations incorporated under ch. 617.",
+      "formula": "n/a",
+      "value": {
+        "effective": "2026-07-01"
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Act title is nonprofit corporations; it cross-references ss. 718.111, 718.112, 718.116 and 718.3027 in 18 places. I did NOT confirm that it changes SIRS, milestone, reserve funding or special-assessment rules; it appears conforming only. No other 2026 condo-substantive law was confirmed; check flsenate.gov bill list for 718.112 amendments if it matters. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "flood-disclosure",
+      "title": "Seller flood disclosure",
+      "citation": "s. 689.302, F.S. (ch. 2024-215; amended ch. 2025-166)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0689/Sections/0689.302.html",
+      "status": "law",
+      "effective": "2024-10-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Seller of residential real property must complete and give the flood disclosure at or before the sales contract is executed.",
+      "formula": "n/a",
+      "value": {
+        "effective": "2024-10-01"
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0689/Sections/0689.302.html",
+        "phrase": "A seller must complete and provide a flood disclosure to a purchaser of residential real property at or before the time the sales contract is executed"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Form asks about flood damage during ownership, insurance claims including NFIP, and FEMA assistance. Buyer remedy (terminate within 3 days after receipt or before closing) is in the statute text, not re-verified here.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "citizens-flood",
+      "title": "Citizens personal-lines flood coverage requirement phase-in",
+      "citation": "s. 627.351(6)(aa), F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.351.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Citizens personal lines residential wind policies. In FEMA special flood hazard areas: flood coverage required at issuance for new policies on/after 2023-04-01 and at renewal on/after 2023-07-01. Otherwise by dwelling replacement cost. Exempt: policies that do not cover wind, and condominium unit owners forms.",
+      "formula": "Citizens requires flood for the structure if dwelling replacement cost >= threshold on policy effective date, or SFHA; threshold drops yearly to all by 2027-01-01.",
+      "value": {
+        "phaseIn": [
+          {
+            "date": "2024-01-01",
+            "dwellingReplacementCostAtLeast": 600000
+          },
+          {
+            "date": "2025-01-01",
+            "dwellingReplacementCostAtLeast": 500000
+          },
+          {
+            "date": "2026-01-01",
+            "dwellingReplacementCostAtLeast": 400000
+          },
+          {
+            "date": "2027-01-01",
+            "allOther": true
+          }
+        ],
+        "sfhaFromNewPolicies": "2023-04-01",
+        "sfhaRenewals": "2023-07-01"
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.351.html",
+        "phrase": "January 1, 2027, for all other personal lines residential property insured by the corporation"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Ch. 2026-150 (SB 1028, eff. 2026-06-16) amends 627.351 for Citizens; I did not find a flood-requirement change in the act text. Condo unit-owner (HO-6) policies are exempt.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "wind-mitigation",
+      "title": "Wind-mitigation discounts in residential rate filings",
+      "citation": "s. 627.0629, F.S.",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.0629.html",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Residential property insurance rate filings must include actuarially reasonable discounts, credits or deductible reductions for fixtures and construction techniques that reduce windstorm loss (roof strength, opening protection, etc.).",
+      "formula": "No statutory percentage; the statute requires the discounts. Get a wind-mitigation inspection (uniform mitigation form) and ask each insurer for the credit.",
+      "value": {
+        "discountAmount": "insurer-specific; set in each insurer rate filing"
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.0629.html",
+        "phrase": "A rate filing for residential property insurance must include actuarially reasonable discounts, credits, or other rate differentials"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Percentages are not in statute.",
+      "watch": "http://www.leg.state.fl.us/statutes/",
+      "explain": {}
+    },
+    {
+      "id": "nfip-risk-rating-2",
+      "title": "NFIP Risk Rating 2.0 pricing",
+      "citation": "FEMA NFIP Risk Rating 2.0",
+      "url": "https://www.fema.gov/flood-insurance/risk-rating",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "All NFIP policies.",
+      "formula": "NFIP premium reflects property-specific flood risk, not just flood zone.",
+      "value": {
+        "implemented": "2023-04-01"
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.fema.gov/flood-insurance/risk-rating",
+        "phrase": "As of April 1, 2023, FEMA has fully implemented the National Flood Insurance Program"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "",
+      "watch": null,
+      "explain": {}
+    },
+    {
+      "id": "nfip-limits-quote",
+      "title": "NFIP building and contents limits; where to get a quote",
+      "citation": "FloodSmart.gov (FEMA NFIP)",
+      "url": "https://www.floodsmart.gov/get-insured/buy-a-policy",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Residential homeowners incl. condominium and townhouse owners in participating NFIP communities.",
+      "formula": "Building coverage up to $250,000; contents up to $100,000.",
+      "value": {
+        "buildingMaxUSD": 250000,
+        "contentsMaxUSD": 100000
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://www.floodsmart.gov/get-insured/buy-a-policy",
+        "phrase": "Building policies cover up to $250,000 of flood damage"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Quote: NFIP policies are sold through a Write Your Own insurer or a licensed agent (floodsmart.gov agent finder / Get a Quote); there is no direct online bind on this page. Private flood is the way to cover value above $250K.",
+      "watch": null,
+      "explain": {}
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florida Mortgage Calculator — taxes, doc stamps, homestead</title>
+<meta name="description" content="Monthly payment and cash to close for a Florida home or condo, with every Florida tax and exemption cited to its official source: doc stamps, intangible tax, homestead (including the 2026 amendment), title insurance.">
+<style>
+  @media print { #f, #print { display: none; } details { display: block; } }
+  :root { color-scheme: light dark; --fg: #1a1a1a; --bg: #fafafa; --muted: #666; --line: #ddd; --accent: #0b6e6e; --warn: #8a5a00; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #121212; --muted: #aaa; --line: #333; --accent: #4fc3c3; --warn: #e0b050; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.5rem; margin: .5rem 0; }
+  .banner { border-left: 4px solid var(--warn); padding: .5rem .75rem; margin: 1rem 0; color: var(--warn); }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1rem; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: .35rem 0; }
+  label.check { justify-content: flex-start; align-items: flex-start; }
+  input[type=number], input[type=text], input[type=date], input[type=email], input[type=tel], select { width: 11rem; padding: .3rem; font: inherit; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: .3rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td small { display: block; }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+  .muted, small { color: var(--muted); }
+  details { margin: .5rem 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Florida Mortgage Calculator</h1>
+<p class="banner"><strong>Orientation, not financial, tax or legal advice.</strong> Tax and closing figures are estimates; get sign-off from a Florida CPA, title agent or real-estate attorney before relying on them. Every Florida rule below links to its official source. <strong>We are not a lender or a mortgage broker</strong> and do not offer, arrange or negotiate loans.</p>
+<noscript><p>This calculator needs JavaScript. The formulas and sources are in the <a href="https://github.com/lanaihq/lanai">repository</a>.</p></noscript>
+
+<div class="grid">
+<form id="f" autocomplete="off">
+  <fieldset><legend>Loan</legend>
+    <label>Price ($) <input type="number" id="price" value="500000" min="0" step="1000"></label>
+    <label>Down payment <span><input type="number" id="down" value="20" min="0" step="any" style="width:7rem">
+      <select id="downIsPercent" style="width:3.5rem" aria-label="Down payment unit"><option value="1">%</option><option value="0">$</option></select></span></label>
+    <label>Interest rate (%) <input type="number" id="rate" value="7" min="0" step="0.01"></label>
+    <label>Term <select id="term"><option value="30">30 years</option><option value="15">15 years</option></select></label>
+    <label>PMI rate (%/yr, below 20% down) <input type="number" id="pmiRate" value="0.5" min="0" step="0.05"></label>
+  </fieldset>
+  <fieldset><legend>Property</legend>
+    <label>ZIP code (optional, picks the county) <input type="text" id="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"></label>
+    <label>County <select id="county"></select></label>
+    <label>Type <select id="singleFamily"><option value="1">Condo, co-op or single-family home</option><option value="0">Other (2+ units, land, commercial)</option></select></label>
+    <label>Total millage (estimate) <input type="number" id="millage" min="0" step="0.1"></label>
+    <label>Closing date <input type="date" id="closingDate"></label>
+    <p class="muted">Flood zone is set per parcel: check the <a href="https://msc.fema.gov/portal/search" rel="noopener">FEMA Flood Map Service Center</a>.</p>
+  </fieldset>
+  <fieldset><legend>Homestead and exemptions</legend>
+    <label>Homestead (primary residence) <select id="homestead"><option value="1">Yes</option><option value="0">No</option></select></label>
+    <label>Florida permanent resident since <input type="date" id="residentSince"></label>
+    <small>Leave empty if you are moving to Florida: the page then uses the smaller new-resident exemption, the safer budget.</small>
+    <label class="check"><input type="checkbox" id="ex-widow"> Widow or widower</label>
+    <label class="check"><input type="checkbox" id="ex-blind"> Blind</label>
+    <label class="check"><input type="checkbox" id="ex-disabled"> Totally and permanently disabled</label>
+    <label class="check"><input type="checkbox" id="ex-vet10"> Veteran, 10%+ service-connected disability</label>
+    <label class="check"><input type="checkbox" id="ex-vetTotal"> Veteran, total and permanent service-connected disability</label>
+    <label class="check"><input type="checkbox" id="ex-firstResponder"> First responder, total and permanent disability in the line of duty</label>
+    <label class="check"><input type="checkbox" id="ex-disabledIncome"> Quadriplegic, or paraplegic/wheelchair/legally blind under the income limit</label>
+    <label class="check"><input type="checkbox" id="ex-senior"> 65+ under the income limit (county and city option)</label>
+    <label class="check"><input type="checkbox" id="ex-seniorLongTerm"> 65+, 25 years in the home, under the income limit (local option)</label>
+    <label>Combat-disabled veteran 65+, disability % <input type="number" id="ex-vetCombatPct" value="0" min="0" max="100"></label>
+    <label>Days deployed last year (military) <input type="number" id="ex-deployedDays" value="0" min="0" max="365"></label>
+  </fieldset>
+  <fieldset><legend>Monthly costs</legend>
+    <label>HOA / condo fee ($/mo) <input type="number" id="hoa" value="800" min="0" step="10"></label>
+    <label>Home insurance, HO-6 or HO-3 ($/mo) <input type="number" id="insurance" value="150" min="0" step="10"></label>
+    <label>Flood insurance ($/mo, optional) <input type="number" id="flood" value="0" min="0" step="10"></label>
+    <label>Special-assessment cushion ($/mo) <input type="number" id="cushion" value="0" min="0" step="10"></label>
+  </fieldset>
+  <fieldset><legend>Closing</legend>
+    <label>Other closing fees ($: lender, appraisal, recording, escrow prepaids) <input type="number" id="otherFees" value="6000" min="0" step="100"></label>
+  </fieldset>
+  <fieldset><legend>Your search (optional, stays on this device)</legend>
+  </fieldset>
+  <p class="muted">Everything you enter stays in this browser. Nothing is sent anywhere unless you ask us to email you below.</p>
+</form>
+
+<section aria-live="polite">
+  <h2>Monthly payment</h2>
+  <table id="monthly"></table>
+  <h2>Property tax, first full year</h2>
+  <table id="ptax"></table>
+  <h2>Cash to close (buyer)</h2>
+  <table id="closing"></table>
+  <h3>Customarily paid by the seller</h3>
+  <table id="seller"></table>
+  <p class="muted" id="notes"></p>
+  <p><button type="button" id="print">Save this breakdown as PDF</button></p>
+</section>
+</div>
+
+<h2>Florida rules</h2>
+<p class="muted" id="rulesAsOf"></p>
+<details open><summary>Used in the numbers above</summary><ul id="rulesUsed"></ul></details>
+<details><summary>Also affects your cost (not computed)</summary><ul id="rulesRef"></ul></details>
+<details><summary>Not law — excluded</summary><ul id="rulesExcluded"></ul></details>
+<p class="muted">Not included: utilities, moving, furniture, lender points, home inspection, condo estoppel and application fees. Source: <a href="https://github.com/lanaihq/lanai">lanaihq/lanai</a>.</p>
+</main>
+
+<script src="calc.js"></script>
+<script>
+{ // block scope: calc.js already declares COUNTIES globally
+const { COUNTIES, calculate, countyForZip } = window.FLCalc;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+const money = (x) => x.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const STORE = 'fl-calc';
+const EX = ['widow', 'blind', 'disabled', 'vet10', 'vetTotal', 'firstResponder', 'disabledIncome', 'senior', 'seniorLongTerm', 'vetCombatPct', 'deployedDays'];
+let RULES = [];
+let R = {};
+
+const cite = (id) => {
+  const r = R[id];
+  return r ? `<small><a href="${esc(r.url)}" rel="noopener">${esc(r.citation)}</a></small>` : '';
+};
+const rows = (list) => list.map(([k, v, id, cls]) =>
+  `<tr${cls ? ` class="${cls}"` : ''}><td>${k}${id ? cite(id) : ''}</td><td>${money(v)}</td></tr>`).join('');
+
+for (const [key, c] of Object.entries(COUNTIES)) $('county').add(new Option(c.name, key));
+$('closingDate').value = new Date().toISOString().slice(0, 10);
+
+// Restore saved inputs (this device only).
+const fields = [...$('f').elements].filter((el) => el.id);
+const snapshot = () => Object.fromEntries(fields.map((el) => [el.id, el.type === 'checkbox' ? el.checked : el.value]));
+const restore = (saved) => { for (const el of fields) if (el.id in saved) el[el.type === 'checkbox' ? 'checked' : 'value'] = saved[el.id]; };
+try { restore(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch { /* ponytail: bad saved state, start fresh */ }
+if (!$('millage').value) $('millage').value = COUNTIES[$('county').value].millage;
+
+$('county').addEventListener('change', () => { $('millage').value = COUNTIES[$('county').value].millage; });
+$('zip').addEventListener('input', () => {
+  const k = countyForZip($('zip').value);
+  if (k && k !== $('county').value) { $('county').value = k; $('millage').value = COUNTIES[k].millage; }
+});
+
+function input() {
+  const num = (id) => Number($(id).value) || 0;
+  const exemptions = {};
+  for (const k of EX) { const el = $(`ex-${k}`); exemptions[k] = el.type === 'checkbox' ? el.checked : Number(el.value) || 0; }
+  return {
+    price: num('price'), down: num('down'), downIsPercent: $('downIsPercent').value === '1',
+    rate: num('rate'), term: num('term'), pmiRate: num('pmiRate'),
+    county: $('county').value, millage: num('millage'), singleFamily: $('singleFamily').value === '1',
+    closingDate: $('closingDate').value || undefined, residentSince: $('residentSince').value || undefined,
+    homestead: $('homestead').value === '1', exemptions,
+    hoa: num('hoa'), insurance: num('insurance'), flood: num('flood'), cushion: num('cushion'), otherFees: num('otherFees'),
+  };
+}
+
+function render() {
+  localStorage.setItem(STORE, JSON.stringify(snapshot()));
+  if (!RULES.length) return;
+
+  const i = input();
+  const r = calculate(i, RULES);
+  const m = r.monthly;
+  const t = r.propertyTax;
+  $('monthly').innerHTML = rows([
+    ['Principal & interest', m.principalInterest], ['Property tax', m.propertyTax, r.sources.propertyTax],
+    ['Home insurance', m.insurance], ['HOA / condo fee', m.hoa],
+    ['Flood insurance', m.flood], ['Special-assessment cushion', m.specialAssessmentCushion],
+    [`PMI${m.pmi ? '' : ' (none at 20%+ down)'}`, m.pmi], ['Total', m.total, null, 'total'],
+  ]);
+  $('ptax').innerHTML = rows([
+    [`Gross tax, ${t.taxYear} (${t.millage} mills on ${money(t.assessed)})`, t.gross, 'trim'],
+    ...t.lines.map((l) => [`Less: ${esc(R[l.id].title)}`, -l.savings, l.id]),
+    [`Tax for ${t.taxYear}`, t.annual, null, 'total'],
+    ['If paid in November (4% discount)', t.paidInNovember, 'bill-discount'],
+  ]);
+  const c = r.closing;
+  $('closing').innerHTML = rows([
+    ['Down payment', r.down], ['Doc stamps on the note', c.noteDocStamps, r.sources.noteDocStamps],
+    ['Intangible tax on the mortgage', c.intangibleTax, r.sources.intangibleTax],
+    ["Lender's title policy", c.lenderTitle, r.sources.lenderTitle],
+    ["Owner's title policy (county custom)", c.ownerTitle, r.sources.ownerTitle],
+    ['Other closing fees', c.otherFees], ['Cash to close', r.cashToClose, null, 'total'],
+  ]);
+  $('seller').innerHTML = rows([
+    ['Doc stamps on the deed', r.sellerCustomary.deedDocStamps, r.sources.deedDocStamps],
+    ["Owner's title policy", r.sellerCustomary.ownerTitle, 'title-rates'],
+  ]);
+  const notes = [`Loan ${money(r.loan)} (${(r.ltv * 100).toFixed(1)}% LTV). Closing ${r.closingDate}; property tax for ${t.taxYear}, assessed at the price (a sale resets the cap).`];
+  if (t.notes.includes('new-resident'))
+    notes.push('New-resident tier: not a Florida resident on Dec 31, 2026, so the 2026 amendment gives $50,000 off non-school levies for the first years instead of the full amount.');
+  if (i.exemptions.senior || i.exemptions.seniorLongTerm)
+    notes.push('Senior exemptions are local options; this assumes every non-school levy adopted them, so it is an upper bound.');
+  $('notes').textContent = notes.join(' ');
+}
+
+function ruleItem(r) {
+  const dates = [r.effective && `effective ${r.effective}`, r.sunset && `ends ${r.sunset}`].filter(Boolean).join(', ');
+  return `<li><strong>${esc(r.title)}</strong> — <a href="${esc(r.url)}" rel="noopener">${esc(r.citation)}</a>`
+    + `${dates ? ` <small>(${esc(dates)})</small>` : ''}${r.notes ? `<br><small>${esc(r.notes)}</small>` : ''}</li>`;
+}
+
+window.FLCalc.loadRules().then((data) => {
+  RULES = data.rules;
+  R = Object.fromEntries(RULES.map((r) => [r.id, r]));
+  const excluded = (r) => ['failed', 'not-law'].includes(r.status);
+  $('rulesAsOf').textContent = `Rules as of ${data.asOf}. Each line checked against its official page by verify.js.`;
+  $('rulesUsed').innerHTML = RULES.filter((r) => r.usedInMath).map(ruleItem).join('');
+  $('rulesRef').innerHTML = RULES.filter((r) => !r.usedInMath && !excluded(r)).map(ruleItem).join('');
+  $('rulesExcluded').innerHTML = RULES.filter(excluded).map((r) => ruleItem({ ...r, title: `${r.title} [${r.status}]` })).join('');
+  render();
+}).catch(() => { $('notes').textContent = 'Could not load the rules files. Serve this page over http (file:// cannot fetch).'; });
+
+$('f').addEventListener('input', render);
+$('f').addEventListener('change', render);
+$('f').addEventListener('change', (e) => {
+});
+$('print').addEventListener('click', () => print());
+render();
+}
+</script>
+</body>
+</html>
