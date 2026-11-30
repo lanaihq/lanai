@@ -2,9 +2,10 @@
 // check:live (intent 09). Fetches the real domains and asserts 200, the page marker, the security headers.
 // Exit non-zero on any problem (including DNS not pointed yet). Pass URL=marker pairs to override: node check-live.mjs https://x=Title
 import { fileURLToPath } from 'node:url';
+import { MESSAGING } from './check-site.mjs';
 
 export const TARGETS = [
-  { url: 'https://lanai.homes', marker: 'Lanai — what a Florida home really costs' },
+  { url: 'https://lanai.homes', marker: MESSAGING.tagline },
   { url: 'https://calculator.florida.lanai.homes', marker: 'Florida Mortgage Calculator' },
 ];
 
