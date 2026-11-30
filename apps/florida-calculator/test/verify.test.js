@@ -13,3 +13,8 @@ test('a changed official value fails, an unchanged one passes, an outage fails',
 test('norm decodes &amp; last, so an escaped entity stays literal', () => {
   assert.equal(norm('a &amp;quot;b&amp;quot; &amp;rsquo;'), 'a &quot;b&quot; &rsquo;');
 });
+
+test('norm decodes each entity once, and keeps an out-of-range code point as text', () => {
+  assert.equal(norm('&#38;quot; &#x26;amp; &#38;nbsp;'), '&quot; &amp; &nbsp;');
+  assert.equal(norm('a &#99999999; b'), 'a &#99999999; b');
+});

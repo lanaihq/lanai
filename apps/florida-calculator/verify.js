@@ -2,16 +2,20 @@
 // Run: node verify.js — exits non-zero if any page changed or is unreachable.
 // The fetcher is injectable so test.js can prove a wrong value fails without the network.
 
+const ENTITIES = { nbsp: ' ', amp: '&', quot: '"', lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"' };
+// One pass, so a decoded '&' never starts a second entity (CodeQL js/double-escaping).
+const entity = (m, e) => {
+  if (e[0] !== '#') return ENTITIES[e.toLowerCase()] ?? m;
+  const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+  return n <= 0x10ffff ? String.fromCodePoint(n) : m;
+};
+
 const norm = (html) =>
   html
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&rsquo;|[‘’]/g, "'")
-    .replace(/&ldquo;|&rdquo;|&quot;|[“”]/g, '"')
-    .replace(/&amp;/g, '&') // last, so '&amp;quot;' stays literal
-    .replace(/[  ]/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, entity)
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
     .replace(/\s+/g, ' ')
     .toLowerCase();
 
