@@ -21,6 +21,7 @@ test('the committed gate passes every check', async () => {
 const cases = {
   'hook list out of sync': (f) => ({ ...f, list: `${f.list}\nnewrelay.example.com\n` }),
   'relay domain dropped from the hook': (f) => ({ ...f, hook: f.hook.replace("'privaterelay.appleid.com',", '') }),
+  'relay domain listed only as a subdomain': (f) => ({ ...f, list: f.list.replace(/^privaterelay\.appleid\.com$/m, 'x.privaterelay.appleid.com'), hook: f.hook.replace("'privaterelay.appleid.com'", "'x.privaterelay.appleid.com'") }),
   'Apple offered in the page': (f) => ({ ...f, html: f.html.replace('<div id="providers">', '<div id="providers"><button>Sign in with Apple</button>') }),
   'RLS off on consents': (f) => ({ ...f, migrations: f.migrations.replace('alter table public.consents enable row level security;', '') }),
   'policy without auth.uid()': (f) => ({ ...f, migrations: f.migrations.replace('using (user_id = (select auth.uid()));\ncreate policy scenarios_insert', 'using (true);\ncreate policy scenarios_insert') }),
