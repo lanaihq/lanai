@@ -21,7 +21,7 @@
         "citation": { "type": "string", "minLength": 1 },
         "url": { "type": "string", "pattern": "^https?://" },
         "source": { "type": "string", "pattern": "^https?://" },
-        "status": { "enum": ["law", "adopted-not-yet-effective", "not-law", "failed"] },
+        "status": { "enum": ["law", "adopted-not-yet-effective", "not-law", "market-practice", "failed"] },
         "effective": { "$ref": "#/$defs/date" },
         "sunset": { "$ref": "#/$defs/date" },
         "supersedes": { "type": ["string", "null"] },

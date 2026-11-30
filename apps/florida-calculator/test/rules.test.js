@@ -27,7 +27,7 @@ test('ids are unique across files and supersedes point at real rules', async () 
 
 test('rules that are not law never feed the math', async () => {
   const { rules } = await c.loadRules('2026-11-30');
-  for (const r of rules) if (['not-law', 'failed'].includes(r.status)) assert.equal(r.usedInMath, false, r.id);
+  for (const r of rules) if (['not-law', 'market-practice', 'failed'].includes(r.status)) assert.equal(r.usedInMath, false, r.id);
 });
 
 test('every agency rule has source, effective, usedInMath; unverified ones stay out of the math', () => {
@@ -44,4 +44,12 @@ test('every agency rule has source, effective, usedInMath; unverified ones stay 
   const reserve = rules.find((r) => r.id === 'agency-reserves-15pct-2027-01');
   assert.equal(reserve.effective, '2027-01-01');
   assert.equal(reserve.usedInMath, false, 'the reported 15% move stays out of the math');
+});
+
+test('market practice is never labelled law, and never counts as in force', async () => {
+  const { rules } = await c.loadRules('2026-11-30');
+  const r = rules.find((x) => x.id === 'non-warrantable-condo');
+  assert.equal(r.status, 'market-practice');
+  assert.equal(r.usedInMath, false);
+  assert.equal(c.active(r, '2026-11-30'), false);
 });

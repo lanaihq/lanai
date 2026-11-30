@@ -241,6 +241,15 @@ async function loadRules(date, read = readRuleFile) {
   return { asOf: files.map((f) => f.asOf).sort().pop(), rules };
 }
 
-const api = { COUNTIES, countyForZip, active, loadRules, RULE_FILES, indexRules, monthlyPI, titlePremium, deedDocStamps, propertyTax, calculate };
+
+// Rules the math actually uses for this input: marked usedInMath and in force on the closing date
+// (deed and note taxes) or on Jan 1 of the tax year (property tax). Drives "Used in the numbers".
+function rulesInUse(rules, input = {}) {
+  const closing = input.closingDate || new Date().toISOString().slice(0, 10);
+  const jan1 = `${Number(closing.slice(0, 4)) + 1}-01-01`;
+  return rules.filter((r) => r.usedInMath && (active(r, closing) || active(r, jan1)));
+}
+
+const api = { rulesInUse, COUNTIES, countyForZip, active, loadRules, RULE_FILES, indexRules, monthlyPI, titlePremium, deedDocStamps, propertyTax, calculate };
 if (typeof module !== 'undefined') module.exports = api;
 else window.FLCalc = api;

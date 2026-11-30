@@ -8,9 +8,9 @@ const norm = (html) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&rsquo;|[‘’]/g, "'")
     .replace(/&ldquo;|&rdquo;|&quot;|[“”]/g, '"')
+    .replace(/&amp;/g, '&') // last, so '&amp;quot;' stays literal
     .replace(/[  ]/g, ' ')
     .replace(/\s+/g, ' ')
     .toLowerCase();

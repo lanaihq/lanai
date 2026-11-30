@@ -187,6 +187,7 @@ function render() {
     ['Doc stamps on the deed', r.sellerCustomary.deedDocStamps, r.sources.deedDocStamps],
     ["Owner's title policy", r.sellerCustomary.ownerTitle, 'title-rates'],
   ]);
+  $('rulesUsed').innerHTML = window.FLCalc.rulesInUse(RULES, i).map(ruleItem).join('');
   const notes = [`Loan ${money(r.loan)} (${(r.ltv * 100).toFixed(1)}% LTV). Closing ${r.closingDate}; property tax for ${t.taxYear}, assessed at the price (a sale resets the cap).`];
   if (t.notes.includes('new-resident'))
     notes.push('New-resident tier: not a Florida resident on Dec 31, 2026, so the 2026 amendment gives $50,000 off non-school levies for the first years instead of the full amount.');
@@ -206,7 +207,6 @@ window.FLCalc.loadRules().then((data) => {
   R = Object.fromEntries(RULES.map((r) => [r.id, r]));
   const excluded = (r) => ['failed', 'not-law'].includes(r.status);
   $('rulesAsOf').textContent = `Rules as of ${data.asOf}. Lines with a quoted phrase are re-checked against their official page by verify.js; the rest are checked by hand.`;
-  $('rulesUsed').innerHTML = RULES.filter((r) => r.usedInMath).map(ruleItem).join('');
   $('rulesRef').innerHTML = RULES.filter((r) => !r.usedInMath && !excluded(r)).map(ruleItem).join('');
   $('rulesExcluded').innerHTML = RULES.filter(excluded).map((r) => ruleItem({ ...r, title: `${r.title} [${r.status}]` })).join('');
   render();

@@ -100,3 +100,17 @@ test('full case', () => {
 test('calc.js has no backend or sign-in code', () => {
   assert.ok(!/FL_CONFIG|supabase|leads/i.test(fs.readFileSync(path.join(__dirname, '..', 'calc.js'), 'utf8')));
 });
+
+test('"Used in the numbers" lists only rules used in the math and in force for this closing', async () => {
+  const ids = async (closingDate) => c.rulesInUse((await c.loadRules(closingDate)).rules, { closingDate }).map((r) => r.id);
+  const old = (await c.loadRules('2025-06-01')).rules.filter((r) => r.usedInMath).map((r) => r.id); // the old page filter
+  assert.ok(old.includes('const-2026-homestead'), 'the old filter listed it for any date');
+
+  const early = await ids('2025-06-01'); // tax year 2026: Amendment 3 not yet in force
+  assert.ok(!early.includes('const-2026-homestead'), 'not yet in force');
+  assert.ok(early.includes('homestead-base'));
+  assert.ok((await ids('2026-12-15')).includes('const-2026-homestead'), 'tax year 2027 uses it');
+  assert.ok(!(await ids('2032-01-15')).includes('miami-dade-surtax'), 'expired rule hidden');
+  for (const d of ['2025-06-01', '2026-12-15', '2032-01-15'])
+    assert.ok(!(await ids(d)).includes('non-warrantable-condo') && !(await ids(d)).includes('soh-cap'), 'not used in the math');
+});
