@@ -81,7 +81,7 @@
   </fieldset>
   <fieldset><legend>Your search (optional, stays on this device)</legend>
   </fieldset>
-  <p class="muted">Everything you enter stays in this browser. Nothing is sent anywhere unless you ask us to email you below.</p>
+  <p class="muted">Everything you enter stays in this browser. Nothing is sent anywhere.</p>
 </form>
 
 <section aria-live="polite">
@@ -205,7 +205,7 @@ window.FLCalc.loadRules().then((data) => {
   RULES = data.rules;
   R = Object.fromEntries(RULES.map((r) => [r.id, r]));
   const excluded = (r) => ['failed', 'not-law'].includes(r.status);
-  $('rulesAsOf').textContent = `Rules as of ${data.asOf}. Each line checked against its official page by verify.js.`;
+  $('rulesAsOf').textContent = `Rules as of ${data.asOf}. Lines with a quoted phrase are re-checked against their official page by verify.js; the rest are checked by hand.`;
   $('rulesUsed').innerHTML = RULES.filter((r) => r.usedInMath).map(ruleItem).join('');
   $('rulesRef').innerHTML = RULES.filter((r) => !r.usedInMath && !excluded(r)).map(ruleItem).join('');
   $('rulesExcluded').innerHTML = RULES.filter(excluded).map((r) => ruleItem({ ...r, title: `${r.title} [${r.status}]` })).join('');
