@@ -1,6 +1,6 @@
 # Intent — Every number explained
 
-**Status:** approved · **Opened:** 2026-11-29 · **Owner:** `@ofri-peretz` · Accepted by Ofri in chat on 2026-11-29
+**Status:** shipped · **Opened:** 2026-11-29 · **Owner:** `@ofri-peretz` · Accepted by Ofri in chat on 2026-11-29
 ("implement it all"). Umbrella design: [../../design.md](../../design.md).
 
 ## What is wanted

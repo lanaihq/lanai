@@ -90,7 +90,7 @@ function isNewResident(residentSince, a3) {
 // First full tax year after closing, owner-occupied or not. Returns the gross tax and one
 // savings line per exemption, each with its rule id so the page can show the citation.
 // ponytail: assessed = price (a sale resets the cap); appraisers often land ~85% of price.
-function propertyTax(input, county, R) {
+function propertyTax(input, county, R, trace) {
   const assessed = input.price;
   const millage = input.millage ?? county.millage;
   const school = Math.min(county.school, millage);
@@ -113,6 +113,8 @@ function propertyTax(input, county, R) {
     change();
     const savings = round2(before - tax());
     if (savings > 0) lines.push({ id, savings });
+    // Optional trace for explain.js: the parameters each exemption changed, kept off the result so its shape is stable.
+    if (savings > 0 && trace) trace.push({ id, savings, before: round2(before), after: round2(tax()), next: { ...s } });
   };
 
   if (input.homestead) {
@@ -155,14 +157,14 @@ function propertyTax(input, county, R) {
   return { taxYear, assessed, millage, school, gross: round2(gross), lines, annual, paidInNovember: round2(annual * (1 - disc)), notes };
 }
 
-function calculate(input, rules) {
+function calculate(input, rules, trace) {
   const R = indexRules(rules);
   const closingDate = input.closingDate || new Date().toISOString().slice(0, 10);
   const county = COUNTIES[input.county] || COUNTIES.other;
   const down = input.downIsPercent ? input.price * (input.down / 100) : input.down;
   const loan = Math.max(input.price - down, 0);
   const ltv = input.price ? loan / input.price : 0;
-  const tax = propertyTax({ ...input, closingDate }, county, R);
+  const tax = propertyTax({ ...input, closingDate }, county, R, trace && (trace.exemptions = []));
 
   const pi = loan ? monthlyPI(loan, input.rate / 100, input.term) : 0;
   const pmi = ltv > 0.8 ? (loan * (input.pmiRate ?? 0.5)) / 100 / 12 : 0;

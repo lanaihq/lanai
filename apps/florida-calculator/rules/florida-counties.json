@@ -23,7 +23,14 @@
       "notes": "s.201.031 is \"repealed effective October 1, 2031\".",
       "fetchedOn": "2026-11-29",
       "watch": null,
-      "explain": {}
+      "explain": {
+        "what": "The Miami-Dade surtax on deeds that are not a condo, co-op or single-family home.",
+        "why": "Section 201.031, Florida Statutes, adds the surtax in Miami-Dade County.",
+        "how": "Units of $100 in the price × the surtax rate.",
+        "who": "Miami-Dade County.",
+        "change": "No exemption besides the type of property: a condo, co-op or single-family deed pays none.",
+        "when": "{next}"
+      }
     },
     {
       "id": "miami-dade-surtax-sfr",
@@ -47,7 +54,14 @@
       "fetchedOn": "2026-11-29",
       "notes": null,
       "watch": null,
-      "explain": {}
+      "explain": {
+        "what": "The rule that a condo, co-op or single-family home pays no Miami-Dade deed surtax.",
+        "why": "Section 201.031, Florida Statutes, counts these units as single-family residences.",
+        "how": "The surtax is skipped when the deed is for one of these property types.",
+        "who": "Nobody: it is an exemption from the county surtax.",
+        "change": "It follows the property type you picked.",
+        "when": "{next}"
+      }
     },
     {
       "id": "millage-miami-dade-city-of-miami",

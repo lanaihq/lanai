@@ -23,7 +23,14 @@
       "fetchedOn": "2026-11-29",
       "notes": null,
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "The state tax on the deed that transfers the home to the buyer.",
+        "why": "Section 201.02(1)(a), Florida Statutes, taxes every deed that conveys Florida real property at {per100} on each $100 of the price, or fraction of $100.",
+        "how": "{units} units of $100 (the {price} price, rounded up) \u00d7 {per100} = {amount}.",
+        "who": "The State of Florida, collected by the clerk of court when the deed is recorded.",
+        "change": "There is no exemption for an ordinary sale. By custom the seller pays it, so it is a term of your contract rather than a charge on you.",
+        "when": "{next}"
+      }
     },
     {
       "id": "miami-dade-deed",
@@ -47,7 +54,14 @@
       "notes": "The statute page text does not state 60 cents in a matchable phrase; the Department of Revenue page does.",
       "fetchedOn": "2026-11-29",
       "watch": "https://floridarevenue.com/property/Pages/Taxpayers_TIPs.aspx",
-      "explain": {}
+      "explain": {
+        "what": "The deed tax in Miami-Dade, where the base rate is lower than the rest of the state.",
+        "why": "Section 201.02(1)(b), Florida Statutes, sets the Miami-Dade deed rate at {per100} on each $100 of the price; section 201.031 adds a {surtaxRate} surtax on deeds that are not a condo, co-op or single-family home.",
+        "how": "{units} units of $100 \u00d7 {per100} = {deedPart}.{surtaxText} Total: {amount}.",
+        "who": "The State of Florida, through the Miami-Dade clerk of court. The surtax is a county charge.",
+        "change": "There is no exemption for the base rate. A condo, co-op or single-family deed pays no surtax. By custom the seller pays the tax.",
+        "when": "{next}"
+      }
     },
     {
       "id": "note-doc-stamps",
@@ -71,7 +85,14 @@
       "fetchedOn": "2026-11-29",
       "notes": null,
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "The state tax on your promissory note, the paper that records the loan.",
+        "why": "Section 201.08(1)(a), Florida Statutes, taxes notes and mortgages at {per100} on each $100 of the loan, or fraction of $100.",
+        "how": "{units} units of $100 (the {loan} loan, rounded up) \u00d7 {per100} = {amount}.",
+        "who": "The State of Florida, paid through the closing agent when the mortgage is recorded.",
+        "change": "Only by borrowing less: a bigger down payment lowers it. The rate is the same for every lender.",
+        "when": "{next}"
+      }
     },
     {
       "id": "intangible-tax",
@@ -95,7 +116,14 @@
       "fetchedOn": "2026-11-29",
       "notes": null,
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A one-time state tax on the mortgage itself, not on the house.",
+        "why": "Section 199.133, Florida Statutes, taxes obligations secured by a mortgage on Florida real property at {rateText} ({mills}) of the loan.",
+        "how": "{loan} \u00d7 {rateText} = {amount}.",
+        "who": "The State of Florida, paid through the closing agent when the mortgage is recorded.",
+        "change": "Only by borrowing less. There is no exemption for a purchase mortgage.",
+        "when": "{next}"
+      }
     },
     {
       "id": "title-rates",
@@ -138,7 +166,14 @@
       "notes": "The rule page links to a PDF; the rates are checked by hand, not by verify.js.",
       "fetchedOn": "2026-11-29",
       "watch": null,
-      "explain": {}
+      "explain": {
+        "what": "A one-time insurance premium for the {policy} title policy. It covers {covers}.",
+        "why": "Rule 69O-186.003, Florida Administrative Code, fixes the premium by price tier, so every insurer charges the same rate.",
+        "how": "{detail}",
+        "who": "The title insurer, paid through the title agent who closes the sale.",
+        "change": "The premium rate is set by rule and cannot be negotiated. Who pays it is county custom and can be negotiated in the contract. Shop the title agent's separate fees.",
+        "when": "{next}"
+      }
     },
     {
       "id": "homestead-base",
@@ -169,7 +204,14 @@
         }
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "The standard homestead exemption: a cut in the taxable value of your permanent home.",
+        "why": "Article VII, section 6, of the Florida Constitution and section 196.031, Florida Statutes, exempt the first $25,000 from every levy, with a second band from non-school levies.",
+        "how": "{detail}",
+        "who": "Nobody receives it. The county, school board and city collect that much less, and your bill falls.",
+        "change": "Yes, if it is your permanent residence on January 1. File with the county property appraiser by {fileBy}.",
+        "when": "{next}"
+      }
     },
     {
       "id": "const-2026-homestead",
@@ -199,7 +241,14 @@
         "residentBy": "2026-12-31"
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "The larger homestead exemption voted in 2026 (Amendment 3): a bigger cut in the taxable value of your permanent home.",
+        "why": "Article VII, section 6, of the Florida Constitution, as amended by HJR 1-F (2026), raises the exemption from non-school levies, and CS/SB 4-F implements it.",
+        "how": "{detail}",
+        "who": "Nobody receives it. The county and cities collect that much less, and your bill falls. School levies keep the $25,000 cut.",
+        "change": "Yes, if it is your permanent residence on January 1. File with the county property appraiser by {fileBy}. A buyer who was not a Florida resident on December 31, 2026 gets the smaller new-resident amount at first.",
+        "when": "{next}"
+      }
     },
     {
       "id": "soh-cap",
@@ -323,7 +372,14 @@
       },
       "localOption": true,
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "An extra exemption for homeowners aged 65 or older with limited income, adopted by some counties and cities.",
+        "why": "Section 196.075(2)(a), Florida Statutes, and Article VII, section 6(d), of the Florida Constitution let a county or city adopt it by ordinance.",
+        "how": "{detail}",
+        "who": "Nobody receives it. The adopting county or city collects that much less.",
+        "change": "Yes, if you are 65 on January 1 and under the income limit, and your local government adopted it. File by {fileBy}.",
+        "when": "{next}"
+      }
     },
     {
       "id": "senior-long-term",
@@ -350,7 +406,14 @@
       },
       "localOption": true,
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A full exemption for long-time senior owners with limited income, adopted by some counties and cities.",
+        "why": "Section 196.075(2)(b), Florida Statutes, lets a county or city adopt it by supermajority ordinance.",
+        "how": "{detail}",
+        "who": "Nobody receives it. The adopting county or city collects nothing on that levy.",
+        "change": "Yes, if you are 65, have lived in the home 25 years, meet the income and value limits, and your local government adopted it. File by {fileBy}.",
+        "when": "{next}"
+      }
     },
     {
       "id": "widow-blind-disabled",
@@ -374,7 +437,14 @@
         "amount": 5000
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A $5,000 cut in taxable value for each category that applies to you: widow or widower, blind, or totally and permanently disabled.",
+        "why": "Section 196.202, Florida Statutes, grants it to Florida residents in those groups.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects that much less.",
+        "change": "Yes, if you qualify. File with the county property appraiser by {fileBy}.",
+        "when": "{next}"
+      }
     },
     {
       "id": "vet-10pct",
@@ -398,7 +468,14 @@
         "amount": 5000
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A $5,000 cut in taxable value for a veteran with a service-connected disability of 10% or more.",
+        "why": "Section 196.24, Florida Statutes, grants it to disabled ex-servicemembers who live in Florida.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects that much less.",
+        "change": "Yes, if you qualify. File with the county property appraiser by {fileBy}, with your VA documents.",
+        "when": "{next}"
+      }
     },
     {
       "id": "vet-total-perm",
@@ -422,7 +499,14 @@
         "full": true
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A full exemption from property tax for a veteran with a total and permanent service-connected disability.",
+        "why": "Section 196.081, Florida Statutes, exempts the homestead of such a veteran.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects nothing on this home.",
+        "change": "Yes, if you qualify. File with the county property appraiser by {fileBy}, with your VA certification.",
+        "when": "{next}"
+      }
     },
     {
       "id": "first-responder-tpd",
@@ -446,7 +530,14 @@
         "full": true
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A full exemption from property tax for a first responder totally and permanently disabled in the line of duty.",
+        "why": "Section 196.102, Florida Statutes, exempts the homestead of such a first responder.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects nothing on this home.",
+        "change": "Yes, if you qualify. File with the county property appraiser by {fileBy}, with your disability documents.",
+        "when": "{next}"
+      }
     },
     {
       "id": "disabled-income-limited",
@@ -471,7 +562,14 @@
         "incomeLimit2026": 37712
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A full exemption for owners who are quadriplegic, or paraplegic, wheelchair-bound or legally blind and under the income limit.",
+        "why": "Section 196.101, Florida Statutes, exempts the homestead of such an owner.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects nothing on this home.",
+        "change": "Yes, if you qualify. File with the county property appraiser by {fileBy}, with a doctor or VA statement.",
+        "when": "{next}"
+      }
     },
     {
       "id": "vet-combat-senior",
@@ -495,7 +593,14 @@
         "discountPctOfDisability": true
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A percentage discount on the tax for a combat-disabled veteran aged 65 or older.",
+        "why": "Section 196.082, Florida Statutes, and Article VII, section 6(e), of the Florida Constitution, give a discount equal to the disability percentage.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects that much less.",
+        "change": "Yes, if you qualify. File with the county property appraiser by {fileBy}, with your VA letter.",
+        "when": "{next}"
+      }
     },
     {
       "id": "deployed-military",
@@ -519,7 +624,14 @@
         "proportionalDays": true
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "A cut in the tax in proportion to the days you were deployed overseas last year.",
+        "why": "Section 196.173, Florida Statutes, exempts the homestead of a deployed servicemember for the days deployed.",
+        "how": "{detail}",
+        "who": "Nobody receives it. Every taxing authority collects that much less.",
+        "change": "Yes, if you were deployed on a qualifying operation. File with the county property appraiser by {fileBy}.",
+        "when": "{next}"
+      }
     },
     {
       "id": "homestead-abandonment",
@@ -565,7 +677,14 @@
       "notes": "Miami-Dade PA: TRIM notices mailed each August (https://www.miamidadepa.gov); not independently re-verified here.",
       "usedInMath": false,
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "The property tax for the first full year, before exemptions: assessed value times the total millage of every taxing authority.",
+        "why": "Florida counties tax real property each year under chapter 200, Florida Statutes (the TRIM process), and each authority sets its own millage.",
+        "how": "School levy: {assessed} \u00d7 {school} mills \u00f7 1,000 = {schoolPart}. Other levies: {assessed} \u00d7 {nonSchoolMills} mills \u00f7 1,000 = {nonSchoolPart}. Together, at {millage} mills, {amount}.",
+        "who": "The county tax collector, who splits it between the county, the school board, the city and special districts.",
+        "change": "Millage is voted each year and you cannot change it. You can appeal the assessed value, and exemptions reduce the tax (see the lines below).",
+        "when": "{next}"
+      }
     },
     {
       "id": "bill-discount",
@@ -589,7 +708,14 @@
         "novemberPct": 4
       },
       "watch": "http://www.leg.state.fl.us/statutes/",
-      "explain": {}
+      "explain": {
+        "what": "The discount for paying the whole property tax bill in November.",
+        "why": "Section 197.162, Florida Statutes, gives 4% off in November, 3% in December, 2% in January and 1% in February.",
+        "how": "{annual} \u00d7 (1 - {pct}) = {amount}.",
+        "who": "You keep it. The tax collector accepts the lower payment as paid in full.",
+        "change": "Yes: pay the whole bill in November. An escrow account does this for you if your lender pays in November.",
+        "when": "{next}"
+      }
     },
     {
       "id": "live-local",
@@ -692,7 +818,14 @@
       "fetchedOn": "2026-11-29",
       "notes": "DOR does publish a 2026 indexed amount. Statute s. 196.031 unchanged since ch. 2024-261 (https://www.flsenate.gov/Laws/Statutes/2026/196.031, 200). PDF or script-blocked page: checked by hand, not by verify.js.",
       "watch": "https://floridarevenue.com/property/Pages/Taxpayers_TIPs.aspx",
-      "explain": {}
+      "explain": {
+        "what": "The inflation-indexed amount of the second homestead exemption, published each year by the Department of Revenue.",
+        "why": "Chapter 2024-261, Laws of Florida (Amendment 5 of 2024), indexes the second exemption to inflation, and the Department of Revenue publishes the figure.",
+        "how": "The exemption for the tax year is the latest published indexed amount, applied to the value above the second band floor.",
+        "who": "Nobody receives it. The taxing authorities collect that much less.",
+        "change": "No: the Department sets the figure. You only choose whether to claim homestead.",
+        "when": "{next}"
+      }
     },
     {
       "id": "amend2-2025",
