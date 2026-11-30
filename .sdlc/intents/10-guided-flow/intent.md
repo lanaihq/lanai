@@ -51,7 +51,12 @@ Before any build, the spec sets numbers against a two-week baseline taken from t
 
 ## Open questions
 
-- **Measurement:** a first-party, cookieless counter (for example a Vercel Analytics custom event or our own endpoint).
-  Which one fits "no trackers"? This decides the baseline.
+- **Measurement (decided 2026-11-30, Ofri):** PostHog, project `779633` ("Lanai") in its own org "Lanai", US cloud.
+  Calculator only: `persistence: 'memory'`, no cookies or localStorage, autocapture, session replay, heatmaps and
+  surveys off, IPs anonymized, cookieless server hash on. Events go through a first-party path on the calculator host
+  (a Vercel rewrite to `us.i.posthog.com`), so the CSP `connect-src` stays `'self'`. lanai.homes stays script-free
+  (check:site). The public project token is `phc_uZrdP7jT6t4cetx3MFpPErPS2EH9BgMVdPn9BqTLDfZc` (write-only by
+  design). The Privacy Notice must name PostHog as a processor before the first event ships: **Needs professional
+  sign-off** (attorney).
 - **Wizard or one page:** steps behind Next buttons, or one page that opens a section at a time? The spec picks one
   after a quick test with five people.
