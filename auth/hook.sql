@@ -84,7 +84,7 @@ begin
   if not v_verified then
     return jsonb_build_object('error', jsonb_build_object('message', 'The provider has not verified that email address. Please sign in with another account.', 'http_code', 400));
   end if;
-  if v_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[a-z]{2,}$' then
+  if v_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[a-z0-9-]{2,}$' then
     return jsonb_build_object('error', jsonb_build_object('message', 'That email address is not valid. Please sign in with another account.', 'http_code', 400));
   end if;
   v_domain := split_part(v_email, '@', 2);
@@ -96,5 +96,7 @@ end;
 $$;
 
 -- Only the auth service may call it.
+grant usage on schema public to supabase_auth_admin;
+grant usage on schema public to supabase_auth_admin;
 grant execute on function public.hook_before_user_created(jsonb) to supabase_auth_admin;
 revoke execute on function public.hook_before_user_created(jsonb) from authenticated, anon, public;

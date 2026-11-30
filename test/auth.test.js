@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const base = () => ({
   hook: read('auth', 'hook.sql'), list: read('auth', 'blocked-domains.txt'), html: read('apps', 'florida-calculator', 'index.html'),
-  gateJs: read('apps', 'florida-calculator', 'gate.js'),
+  gateJs: read('apps', 'florida-calculator', 'gate.js'), config: read('apps', 'florida-calculator', 'config.js'),
   migrations: fs.readdirSync(path.join(root, 'supabase', 'migrations')).map((f) => read('supabase', 'migrations', f)).join('\n'),
 });
 const load = () => import('../scripts/auth.mjs');
@@ -27,6 +27,11 @@ const cases = {
   'consent ticked by default': (f) => ({ ...f, html: f.html.replace('id="consent" autocomplete="off"', 'id="consent" checked autocomplete="off"') }),
   'consent default flag true': (f) => ({ ...f, gateJs: f.gateJs.replace('CONSENT_DEFAULT_TICKED = false', 'CONSENT_DEFAULT_TICKED = true') }),
   'consent drops the IP': (f) => ({ ...f, migrations: f.migrations.replace(/^\s+ip\s+inet,\n/m, '') }),
+  'consent text drifts from the migration': (f) => ({ ...f, migrations: f.migrations.replace('I can withdraw it at any time.', 'I can withdraw it.') }),
+  'client-controlled IP header read': (f) => ({ ...f, migrations: f.migrations.replace("v_headers ->> 'x-real-ip'", "v_headers ->> 'x-forwarded-for'") }),
+  'consents cascade with the account': (f) => ({ ...f, migrations: f.migrations.replace('user_id      uuid not null,\n  granted', 'user_id      uuid not null references auth.users (id) on delete cascade,\n  granted') }),
+  'consents editable': (f) => ({ ...f, migrations: f.migrations.replace('before update or delete on public.consents', 'before truncate on public.consents') }),
+  'key committed in config.js': (f) => ({ ...f, config: 'window.LANAI_ENV = {SUPABASE_ANON_KEY:"sb_secret_abc"};' }),
   'ponytail comment missing': (f) => ({ ...f, gateJs: f.gateJs.replace('ponytail:', 'note:') }),
   'secret committed': (f) => ({ ...f, html: `${f.html}<!-- eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9abcdefgh -->` }),
 };

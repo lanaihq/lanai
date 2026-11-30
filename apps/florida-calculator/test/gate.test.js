@@ -44,7 +44,7 @@ test('checkSignIn refuses relay, unverified and missing email, each with its own
 });
 
 test('every reason has a message the visitor can act on', () => {
-  for (const r of ['blocked-domain', 'unverified-email', 'missing-email']) assert.match(g.REASONS[r], /another/i);
+  for (const r of ['blocked-domain', 'unverified-email', 'missing-email', 'refused']) assert.match(g.REASONS[r], /another/i);
 });
 
 test('providers: Google, Facebook, Microsoft, LinkedIn only', () => {
@@ -119,20 +119,22 @@ test('consent defaults to unticked and is its own thing, apart from accepting th
   assert.equal(g.CONSENT_DEFAULT_TICKED, false);
   assert.ok(g.CONSENT.version && g.CONSENT.text.length > 80);
   assert.match(g.CONSENT.text, /not a condition|not required/i, 'says consent is not a condition of the report');
+  assert.ok(!/automated call|text message at/i.test(g.CONSENT.text.replace(/This does not cover[^.]*\./, '')), 'covers email only until a phone number is collected');
+  assert.ok(!/(automated|text message at)/i.test(g.CONSENT.text), 'email only until a phone number is collected');
   assert.match(g.TERMS_NOTICE, /Terms/);
   assert.notEqual(g.TERMS_NOTICE, g.CONSENT.text);
   assert.ok(!/call|text message|email/i.test(g.TERMS_NOTICE), 'signing in is not contact consent');
 });
 
-test('consentPayload refuses an unticked box and sends the exact text and version', () => {
+test('consentPayload refuses an unticked box and sends the version only (the database holds the text)', () => {
   assert.equal(g.consentPayload(false), null);
   assert.equal(g.consentPayload(undefined), null);
   assert.equal(g.consentPayload('true'), null, 'only boolean true counts');
-  assert.deepEqual(g.consentPayload(true), { p_text: g.CONSENT.text, p_version: g.CONSENT.version, p_granted: true });
+  assert.deepEqual(g.consentPayload(true), { p_version: g.CONSENT.version, p_granted: true });
 });
 
 test('withdrawPayload is an append-only granted=false record', () => {
-  assert.deepEqual(g.withdrawPayload(), { p_text: g.CONSENT.text, p_version: g.CONSENT.version, p_granted: false });
+  assert.deepEqual(g.withdrawPayload(), { p_version: g.CONSENT.version, p_granted: false });
 });
 
 test('gateConfig reads env vars and degrades to null when they are unset', () => {

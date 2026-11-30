@@ -278,9 +278,9 @@ $('save-consent').addEventListener('click', () => {
 $('withdraw-consent').addEventListener('click', () => { $('consent').checked = false; sendConsent(G.withdrawPayload()); });
 
 function showAuthError() {
+  // Never echo URL text: a crafted link could show any message. The hook's reasons are fixed strings in gate.js.
   const q = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
-  const msg = q.get('error_description');
-  if (msg) $('gate-msg').textContent = msg.replace(/\+/g, ' ');
+  if (q.get('error') || q.get('error_description')) $('gate-msg').textContent = G.REASONS.refused;
 }
 
 async function initAuth() {

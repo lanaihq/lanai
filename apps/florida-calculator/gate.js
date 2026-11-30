@@ -13,6 +13,7 @@ const PROVIDERS = [
 const REASONS = {
   'blocked-domain': 'That email address is a relay or throwaway address. Please sign in with another account that uses your real email.',
   'unverified-email': 'The provider has not verified that email address. Please sign in with another account, or verify it with the provider first.',
+  refused: 'We could not accept that account. Please sign in with another account that uses your real email address, not a relay or throwaway one.',
   'missing-email': 'The provider did not share an email address. Please sign in with another account.',
 };
 
@@ -22,10 +23,10 @@ const TERMS_NOTICE = 'By signing in you accept the Terms of Use and the Privacy 
 // Contact consent: a separate box, unticked, stored verbatim with its version. Change the text, bump the version.
 const CONSENT_DEFAULT_TICKED = false;
 const CONSENT = {
-  version: '2026-11-30.1',
-  text: 'I agree that Lanai may contact me by email, and by phone or text message including automated calls and texts '
-    + 'at the number I provide, about my scenarios and related home-buying services. Consent is not required to see my '
-    + 'report or to buy anything, and it is not a condition of using Lanai. I can withdraw it at any time.',
+  version: '2026-11-30.2',
+  text: 'I agree that Lanai may email me about my scenarios and related home-buying services. Consent is not required '
+    + 'to see my report or to buy anything, and it is not a condition of using Lanai. I can withdraw it at any time. '
+    + 'This does not cover calls or text messages; Lanai will ask separately, with my number, before using those.',
 };
 
 // Lowercase one-per-line list; '#' starts a comment.
@@ -42,7 +43,7 @@ function parseBlocked(text) {
 function isBlocked(email, blocked) {
   if (typeof email !== 'string' || !/^[^@\s]+@[^@\s]+$/.test(email)) return true;
   const domain = email.slice(email.lastIndexOf('@') + 1).toLowerCase();
-  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) return true;
+  if (!/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(domain)) return true;
   return blocked.some((d) => domain === d || domain.endsWith(`.${d}`));
 }
 
@@ -109,15 +110,15 @@ function teaserHtml(t, money) {
 }
 
 // Argument object for the record_consent() database function. Null unless the box is truly ticked.
-// IP, user agent and time are filled in by the database, not by the browser.
+// The database looks the text up by version (consent_texts) and fills in IP, user agent and time; the browser sends none of them.
 function consentPayload(ticked) {
   if (ticked !== true) return null;
-  return { p_text: CONSENT.text, p_version: CONSENT.version, p_granted: true };
+  return { p_version: CONSENT.version, p_granted: true };
 }
 
-// Withdrawal is a new, append-only row with granted = false, under the same text and version.
+// Withdrawal is a new, append-only row with granted = false, under the same version.
 function withdrawPayload() {
-  return { p_text: CONSENT.text, p_version: CONSENT.version, p_granted: false };
+  return { p_version: CONSENT.version, p_granted: false };
 }
 
 // env: { SUPABASE_URL, SUPABASE_ANON_KEY, LANAI_PROVIDERS? }. Null (gate stays teaser-only) unless both are set.

@@ -23,7 +23,7 @@ export function generate(hook, listText) {
 
 export function problems(files) {
   const bad = [];
-  const { hook, list, html, gateJs, migrations } = files;
+  const { hook, list, html, gateJs, migrations, config = '' } = files;
   if (generate(hook, list) !== hook) bad.push('auth/hook.sql domain list differs from auth/blocked-domains.txt (run: node scripts/auth.mjs --write)');
   if (!/before_user_created/.test(hook) || !/email_verified/.test(hook)) bad.push('auth/hook.sql must check email_verified in hook_before_user_created');
   if (!/grant execute on function public\.hook_before_user_created\(jsonb\) to supabase_auth_admin/.test(hook)) bad.push('hook.sql must grant execute to supabase_auth_admin');
@@ -48,6 +48,12 @@ export function problems(files) {
   if (!/^\s+ip\s+inet/m.test(migrations) || !/^\s+user_agent\s+text/m.test(migrations) || !/^\s+created_at\s+timestamptz not null default now\(\),\n\s+ip/m.test(migrations) || !/text\s+text not null/.test(migrations))
     bad.push('consents must record text, time, ip and user_agent');
 
+  if (!migrations.includes(`'${gate.CONSENT.version}'`) || !migrations.includes(`$consent$${gate.CONSENT.text}$consent$`)) bad.push('consent_texts in the migration must hold the exact CONSENT version and text from gate.js');
+  if (/x-forwarded-for/i.test(migrations.replace(/--.*$/gm, ''))) bad.push('record_consent must not read x-forwarded-for (client-controlled)');
+  const consentsDdl = migrations.split('create table public.consents')[1]?.split(');')[0] || '';
+  if (/on delete cascade/i.test(consentsDdl)) bad.push('consents must outlive the account (no on delete cascade)');
+  if (!/create trigger \w+ before update or delete on public\.consents/i.test(migrations)) bad.push('consents must be append-only (trigger on update/delete)');
+
   const box = html.match(/<input[^>]*id="consent"[^>]*>/);
   if (!box) bad.push('index.html has no #consent checkbox');
   else if (/\bchecked\b/.test(box[0])) bad.push('the consent checkbox must start unticked');
@@ -55,7 +61,7 @@ export function problems(files) {
   if (box && /id="terms-notice"/.test(html.slice(Math.max(0, html.indexOf(box[0]) - 200), html.indexOf(box[0])))) bad.push('consent box sits inside the Terms notice');
   if (!/ponytail:/.test(gateJs)) bad.push('gate.js must carry the ponytail: ceiling comment');
 
-  for (const [name, text] of Object.entries({ hook, html, gateJs, migrations })) {
+  for (const [name, text] of Object.entries({ hook, html, gateJs, migrations, config })) {
     if (/eyJ[A-Za-z0-9_-]{20,}/.test(text) || /service_role/i.test(text.replace(/--.*$/gm, '')) || /sb_secret_/.test(text)) bad.push(`${name} contains something that looks like a secret`);
   }
   return bad;
@@ -65,7 +71,7 @@ function load() {
   const dir = path.join(root, 'supabase', 'migrations');
   return {
     hook: read('auth', 'hook.sql'), list: read('auth', 'blocked-domains.txt'), html: read('apps', 'florida-calculator', 'index.html'),
-    gateJs: read('apps', 'florida-calculator', 'gate.js'),
+    gateJs: read('apps', 'florida-calculator', 'gate.js'), config: read('apps', 'florida-calculator', 'config.js'),
     migrations: fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort().map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n'),
   };
 }
