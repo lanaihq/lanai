@@ -10,6 +10,7 @@
     "check:auth": "node scripts/auth.mjs",
     "check:interlace": "node scripts/interlace-vendored.mjs",
     "check:site": "node scripts/check-site.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "node scripts/check-practices.mjs",
     "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:hookset",
