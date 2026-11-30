@@ -37,7 +37,7 @@ figure is current, complete or right for your situation. The actual costs at clo
 ## 5. Your account
 
 You sign in with a third-party account (Google, Facebook, Microsoft or LinkedIn). That account must belong to you and
-use a real email address that you read. We do not accept relay, forwarding or disposable addresses. You are responsible
+use a real email address that you read. We do not accept relay or disposable addresses. You are responsible
 for activity on your account. You can delete your account at any time from the report page.
 
 ## 6. Acceptable use
@@ -58,9 +58,9 @@ agreement with us. Except for the right to use the Service under these Terms, yo
 
 ## 8. Messages from us
 
-We send you service messages about your account, your saved scenarios and these Terms. We send marketing email, calls or
-texts only if you tick the separate consent box for them, and you can withdraw that consent at any time. Consent to
-calls or texts is never a condition of using the Service or of any purchase.
+We send you service messages about your account, your saved scenarios and these Terms. We send marketing email only if you tick
+the separate consent box, and you can withdraw that consent at any time. We do not call or text you. If we ever offer
+that, we will ask separately, with your number. Consent is never a condition of using the Service or of any purchase.
 
 ## 9. Third-party services
 

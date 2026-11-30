@@ -38,9 +38,9 @@ We do not sell your personal data without that separate, specific consent.
 ## Your choices
 
 - See, download or delete your data from the report page, or email [privacy@lanai.homes].
-- Withdraw marketing consent at any time: the unsubscribe link in any email, "STOP" to any text, or your account page.
+- Withdraw marketing consent at any time: the unsubscribe link in any email, or your account page.
 - Deleting your account removes your profile and scenarios within 30 days. Consent records are kept for [5] years to
-  prove consent, as the law allows.
+  prove consent, as the law allows, and they outlive the deletion of your account.
 
 ## Security
 

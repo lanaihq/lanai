@@ -47,9 +47,12 @@
   #gate button { font: inherit; padding: .4rem .8rem; margin: .2rem .4rem .2rem 0; cursor: pointer; }
   #gate-msg { color: var(--warn); }
   a { color: var(--accent); }
+  .draft-banner { border-left: 4px solid var(--warn); padding: .5rem .75rem; margin: 0; color: var(--warn); position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  footer { max-width: 960px; margin: 0 auto; padding: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
+<aside class="draft-banner" role="note"><strong>DRAFT — needs attorney sign-off.</strong> The Terms and Privacy Notice are drafts until a Florida attorney reviews them.</aside>
 <main>
 <h1>Florida Mortgage Calculator</h1>
 <p class="banner"><strong>Orientation, not financial, tax or legal advice.</strong> Tax and closing figures are estimates; get sign-off from a Florida CPA, title agent or real-estate attorney before relying on them. Every Florida rule below links to its official source. <strong>We are not a lender or a mortgage broker</strong> and do not offer, arrange or negotiate loans.</p>
@@ -135,6 +138,7 @@
 <details><summary>Not law — excluded</summary><ul id="rulesExcluded"></ul></details>
 <p class="muted">Not included: utilities, moving, furniture, lender points, home inspection, condo estoppel and application fees. Source: <a href="https://github.com/lanaihq/lanai">lanaihq/lanai</a>.</p>
 </main>
+<footer><p>Estimates, not advice: every figure is an estimate for your own planning, not financial, tax or legal advice.</p><p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p></footer>
 
 <script src="calc.js"></script>
 <script src="explain.js"></script>
