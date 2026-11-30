@@ -33,7 +33,7 @@ export function problems(files) {
   for (const [name, text] of [['index.html', html], ['gate.js', gateJs]]) {
     if (/apple|github|\bx\.com|twitter/i.test(text.replace(/https?:\/\/\S+/g, ''))) bad.push(`${name} mentions a provider that is not offered (Apple, GitHub or X)`);
   }
-  if (!list.split(/\r?\n/).map((d) => d.trim()).includes('privaterelay.appleid.com')) bad.push('blocked-domains.txt must list privaterelay.appleid.com');
+  if (!list.split(/\r?\n/).some((d) => d.trim() === 'privaterelay.appleid.com')) bad.push('blocked-domains.txt must list privaterelay.appleid.com');
 
   const tables = [...migrations.matchAll(/create table (?:if not exists )?(public\.\w+)/gi)].map((m) => m[1]);
   if (!tables.includes('public.scenarios') || !tables.includes('public.consents')) bad.push('migrations must create public.scenarios and public.consents');
