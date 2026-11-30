@@ -58,6 +58,10 @@ test('a comment split by another comment is still stripped', () => {
   assert.deepEqual(bad(html.replace('</footer>', '<!<!-- -->-- <h1>hidden</h1> --></footer>')), []);
 });
 
+test('a comment rebuilt by removing a style block is still stripped', () => {
+  assert.deepEqual(bad(html.replace('</footer>', '<!<style></style>-- <h1>hidden</h1> --></footer>')), []);
+});
+
 test('a price marked (hypothesis) is allowed', () => {
   assert.deepEqual(bad(html.replace('</main>', '<p>Full report $19 per month (hypothesis).</p></main>')), []);
 });

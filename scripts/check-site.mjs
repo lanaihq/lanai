@@ -11,9 +11,9 @@ const SITE = 'apps/site';
 
 const count = (html, re) => (html.match(re) || []).length;
 // Repeat until nothing changes, so a removal cannot join the halves of a new comment or tag.
-const until = (text, f) => { for (let prev; prev !== text;) { prev = text; text = f(text); } return text; };
-const noComments = (html) => until(html, (h) => h.replace(/<!--[\s\S]*?-->/g, ''));
-const strip = (html) => until(noComments(html), (h) => h.replace(/<style[\s\S]*?<\/style>/gi, ''));
+const noComments = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?-->/g, ''); } while (html !== prev); return html; };
+const strip = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style[\s\S]*?<\/style>/gi, ''); } while (html !== prev); return html; };
+const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]*>/g, ''); } while (text !== prev); return text; };
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
 export function problems(html, exists) {
@@ -39,7 +39,7 @@ export function problems(html, exists) {
   if (/<meta[^>]*http-equiv="refresh"/i.test(doc)) bad.push('meta refresh is not allowed');
 
   // Links: named, internal ones resolve, the calculator CTA is present.
-  const links = [...doc.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => ({ attrs: m[1], text: until(m[2], (t) => t.replace(/<[^>]*>/g, '')).trim(), href: /\shref="([^"]*)"/.exec(m[1])?.[1] }));
+  const links = [...doc.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => ({ attrs: m[1], text: untag(m[2]).trim(), href: /\shref="([^"]*)"/.exec(m[1])?.[1] }));
   for (const l of links) {
     if (!l.href) { bad.push('link without href'); continue; }
     if (!l.text) bad.push(`link with no text: ${l.href}`);
