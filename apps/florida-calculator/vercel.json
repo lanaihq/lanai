@@ -3,7 +3,7 @@
   "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
-  "buildCommand": "node ../../scripts/write-config.mjs",
+  "buildCommand": "node ../../scripts/write-config.mjs && rm -rf vendor && cp -R ../../vendor vendor",
   "outputDirectory": ".",
   "headers": [
     {
