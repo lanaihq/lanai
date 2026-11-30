@@ -15,20 +15,11 @@ export const DOCS = [
 // Shared by every page. check-legal.mjs requires these exact strings (whitespace-normalised) on each page.
 export const FOOTER = '<footer><p>Estimates, not advice: every figure is an estimate for your own planning, not financial, tax or legal advice.</p>'
   + '<p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p></footer>';
-export const BANNER = '<aside class="draft-banner" role="note"><strong>DRAFT — needs attorney sign-off.</strong> The Terms and Privacy Notice are drafts until a Florida attorney reviews them.</aside>';
-export const STYLE = `<style>
-  :root { color-scheme: light dark; --fg: #1a1a1a; --bg: #fafafa; --muted: #666; --line: #ddd; --accent: #0b6e6e; --warn: #8a5a00; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #121212; --muted: #aaa; --line: #333; --accent: #4fc3c3; --warn: #e0b050; } }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
-  main, footer { max-width: 760px; margin: 0 auto; padding: 1rem; }
-  .draft-banner { border-left: 4px solid var(--warn); padding: .5rem .75rem; margin: 0; color: var(--warn); position: sticky; top: 0; background: var(--bg); }
-  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-  a { color: var(--accent); }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  mark.ph { background: none; color: var(--warn); font-weight: 600; }
-  .meta { color: var(--muted); }
-</style>`;
+export const BANNER = '<aside class="draft-banner" role="note" data-callout="warning"><strong>DRAFT — needs attorney sign-off.</strong> The Terms and Privacy Notice are drafts until a Florida attorney reviews them.</aside>';
+export const STYLE = `<link rel="stylesheet" href="../../../vendor/interlace/base.css">
+<link rel="stylesheet" href="../../../vendor/interlace/page/preflight.css">
+<link rel="stylesheet" href="../../../vendor/interlace/page/plain.css">
+<link rel="stylesheet" href="../app.css">`;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -117,7 +108,7 @@ export function pages(root = ROOT) {
 <!-- Generated from ${d.md} by scripts/render-legal.mjs. Do not edit; run npm run build:legal. -->
 ${STYLE}
 </head>
-<body>
+<body class="interlace-plain">
 ${isDraft(meta) ? BANNER + '\n' : ''}<main>
 <p class="meta" data-version="${esc(meta.version)}" data-date="${meta.date}">Version ${esc(meta.version)}${meta.draft ? ' (DRAFT)' : ''} · ${meta.date}</p>
 ${renderMarkdown(md)}

@@ -8,6 +8,7 @@
     "check:legal": "node scripts/check-legal.mjs",
     "check:law-sync": "node scripts/verify.mjs --dry-run && node scripts/calendar.mjs --dry-run && node scripts/watch.mjs --dry-run && node scripts/calendar.mjs --check",
     "check:auth": "node scripts/auth.mjs",
+    "check:interlace": "node scripts/interlace-vendored.mjs",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "node scripts/check-practices.mjs",
     "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:hookset",

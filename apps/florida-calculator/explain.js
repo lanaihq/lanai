@@ -501,7 +501,7 @@
       + '<h2>What changes over time</h2>'
       + (report.timeline.length
         ? `<ol class="timeline">${report.timeline.map((e) => `<li><time datetime="${esc(e.date)}">${esc(fmtDate(e.date))}</time> ${esc(e.text)}</li>`).join('')}</ol>`
-        : '<p class="muted">No scheduled change touches this home.</p>');
+        : '<p class="interlace-muted">No scheduled change touches this home.</p>');
   }
 
   const api = { explainLine, explainReport, toHtml, fill, esc, money, fmtDate, changeEvents, SIX, QUESTIONS };
