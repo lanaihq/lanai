@@ -44,7 +44,10 @@ const cases = {
   'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
   'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
-  'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
+  'title drifts from docs/messaging.md': (h) => h.replace('<title>Lanai — what a home really costs</title>', '<title>Lanai — what a Florida home really costs</title>'),
+  'headline drifts from docs/messaging.md': (h) => h.replace('<h1>What a home', '<h1>What a Florida home'),
+  'description drops the market': (h) => h.replace('Florida first."', '"'),
+  'unmarked price':(h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
 for (const [name, mutate] of Object.entries(cases)) {
   test(`check:site fails when: ${name}`, () => {

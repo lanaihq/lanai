@@ -22,7 +22,7 @@
   },
   "version": "0.0.0",
   "type": "module",
-  "description": "Lanai: Florida real-estate tools for lanai.homes. Confidential, source-available under the Lanai Commercial License.",
+  "description": "Lanai: what a home really costs, with the law behind every number. Florida first. Confidential, source-available under the Lanai Commercial License.",
   "engines": {
     "node": ">=22.13"
   },

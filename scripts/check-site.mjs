@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CALCULATOR = 'https://calculator.florida.lanai.homes';
 const SITE = 'apps/site';
+// The brand lines live in docs/messaging.md; the page must say them as written.
+const line = (md, label) => new RegExp(`\\*\\*${label}:\\*\\* \`([^\`]+)\``).exec(md)?.[1];
+const MD = fs.readFileSync(path.join(ROOT, 'docs/messaging.md'), 'utf8');
+export const MESSAGING = { tagline: line(MD, 'Tagline'), headline: line(MD, 'Headline'), market: line(MD, 'Market') };
 
 const count = (html, re) => (html.match(re) || []).length;
 // Repeat until nothing changes, so a removal cannot join the halves of a new comment or tag.
@@ -52,6 +56,14 @@ export function problems(html, exists) {
   else if (!/\bcta\b/.test(cta.attrs) || !/<main[\s>][\s\S]*<a\b[^>]*\bcta\b[^>]*>[\s\S]*<\/main>/i.test(doc)) bad.push('the calculator link must be the primary call to action (class "cta") inside <main>');
   for (const p of ['/terms', '/privacy']) if (!links.some((l) => l.href === p && /<footer[\s>][\s\S]*<\/footer>/i.test(doc) && doc.slice(doc.indexOf('<footer')).includes(`href="${p}"`))) bad.push(`footer must link to ${p}`);
   if (!/Estimates, not advice/.test(doc.slice(doc.indexOf('<footer')))) bad.push('footer is missing the "Estimates, not advice" disclaimer');
+
+  // Consistent copy: title, headline and description say the lines in docs/messaging.md.
+  const title = /<title>([^<]*)<\/title>/i.exec(doc)?.[1].trim();
+  const h1 = untag(/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(doc)?.[1] ?? '').trim();
+  const desc = /<meta[^>]*name="description"[^>]*content="([^"]*)"/i.exec(doc)?.[1] ?? '';
+  if (title !== MESSAGING.tagline) bad.push(`<title> must be the tagline in docs/messaging.md: "${MESSAGING.tagline}"`);
+  if (h1 !== MESSAGING.headline) bad.push(`<h1> must be the headline in docs/messaging.md: "${MESSAGING.headline}"`);
+  if (!desc.includes(MESSAGING.market)) bad.push(`meta description must name the market: "${MESSAGING.market}"`);
 
   // Honest copy: no invented numbers, testimonials or unmarked pricing.
   const text = doc.replace(/<[^>]*>/g, ' ');
