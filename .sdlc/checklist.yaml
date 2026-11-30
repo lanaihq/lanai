@@ -1,0 +1,40 @@
+# The review checklist (triggerlist). Each item fires only when its trigger matches the diff.
+# CI reads this file from the base branch: a pull request cannot change the checks it is held to.
+# After editing: `npx triggerlist compile` rewrites REVIEW.md.
+
+gates:
+  - REVIEW.md
+  - .sdlc/checklist.yaml
+  - lefthook.yml
+  - .github/workflows/claude-code-review.yml
+
+items:
+  - id: rule-cites-law
+    trigger:
+      paths: ["apps/florida-calculator/**", "packages/engine/**"]
+    question: Does every new or changed calculator rule cite the statute, section and date it implements?
+    check: read the diff; a rule without a citation is a defect
+    sources: [AGENTS.md]
+
+  - id: pricing-is-hypothesis
+    trigger:
+      paths: ["**/*.md", "apps/**"]
+      pattern: "\\$[0-9]|per month|pricing"
+    question: Is every price or revenue figure marked (hypothesis), and is anything confidential kept out of public files?
+    check: read the lines that fired
+    sources: [AGENTS.md]
+
+  - id: legal-needs-signoff
+    trigger:
+      paths: ["legal/**", "apps/**/terms*", "apps/**/privacy*"]
+    question: Does changed legal text still carry "Needs professional sign-off" until a professional has signed it off?
+    check: read the diff of the legal text
+    sources: [AGENTS.md, legal/terms.md]
+
+  - id: hooks-bypassed
+    trigger:
+      paths: ["**"]
+      pattern: "--no-verify|LEFTHOOK=0"
+    question: Does the change bypass or teach bypassing the git hooks, which are the gate?
+    check: read the lines that fired; the hooks may never be skipped
+    sources: [AGENTS.md]

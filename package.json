@@ -1,0 +1,34 @@
+{
+  "name": "lanai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lanai: Florida real-estate tools for lanai.homes. Confidential, source-available under the Lanai Commercial License.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint . && npm run lint:ox",
+    "check:practices": "node scripts/check-practices.mjs",
+    "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:hookset",
+    "hook:staged": "oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern",
+    "hook:verify": "npm run ci:local",
+    "prepare": "lefthook install || true",
+    "hook:provedone": "npx --yes provedone@1 gate --mode enforce",
+    "lint:ox": "oxlint -c .oxlintrc.json",
+    "check:hookset": "npx --yes hookset@1.7.0 check && npx --yes hookset@1.7.0 context"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-browser-security": "^3.1.8",
+    "eslint-plugin-conventions": "^7.3.0",
+    "eslint-plugin-import-next": "^4.2.3",
+    "eslint-plugin-maintainability": "^4.0.8",
+    "eslint-plugin-operability": "^5.0.8",
+    "eslint-plugin-reliability": "^5.1.1",
+    "eslint-plugin-secure-coding": "^6.5.9",
+    "oxlint": "^1.95.0"
+  }
+}

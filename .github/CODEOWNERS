@@ -1,0 +1,8 @@
+# Single-maintainer repo: every path is the owner's.
+* @ofri-peretz
+
+# The gates: files that judge code.
+/REVIEW.md                                 @ofri-peretz
+/.sdlc/checklist.yaml                      @ofri-peretz
+/lefthook.yml                              @ofri-peretz
+/.github/workflows/claude-code-review.yml  @ofri-peretz

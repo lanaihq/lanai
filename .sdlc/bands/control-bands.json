@@ -1,0 +1,9 @@
+{
+  "bands": [
+    {
+      "id": "context-lines",
+      "description": "Lines Claude loads at session start (CLAUDE.md plus its @imports)",
+      "max": 200
+    }
+  ]
+}
