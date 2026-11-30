@@ -10,7 +10,10 @@ export const CALCULATOR = 'https://calculator.florida.lanai.homes';
 const SITE = 'apps/site';
 
 const count = (html, re) => (html.match(re) || []).length;
-const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+// Repeat until nothing changes, so a removal cannot join the halves of a new comment or tag.
+const until = (text, f) => { for (let prev; prev !== text;) { prev = text; text = f(text); } return text; };
+const noComments = (html) => until(html, (h) => h.replace(/<!--[\s\S]*?-->/g, ''));
+const strip = (html) => until(noComments(html), (h) => h.replace(/<style[\s\S]*?<\/style>/gi, ''));
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
 export function problems(html, exists) {
@@ -32,11 +35,11 @@ export function problems(html, exists) {
   if (/<script\b/i.test(doc)) bad.push('page must not load or run scripts (no trackers)');
   if (/<(iframe|embed|object)\b/i.test(doc)) bad.push('page must not embed frames or objects');
   if (/<link\b(?![^>]*\brel="(?:canonical|icon)")[^>]*\bhref="(?:https?:)?\/\//i.test(doc) || /<(img|source|video|audio)\b[^>]*\b(?:src|srcset)="(?:https?:)?\/\//i.test(doc)) bad.push('page loads a third-party resource');
-  if (/@import|url\(\s*["']?https?:/i.test(html.replace(/<!--[\s\S]*?-->/g, ''))) bad.push('stylesheet loads a third-party resource');
+  if (/@import|url\(\s*["']?https?:/i.test(noComments(html))) bad.push('stylesheet loads a third-party resource');
   if (/<meta[^>]*http-equiv="refresh"/i.test(doc)) bad.push('meta refresh is not allowed');
 
   // Links: named, internal ones resolve, the calculator CTA is present.
-  const links = [...doc.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => ({ attrs: m[1], text: m[2].replace(/<[^>]*>/g, '').trim(), href: /\shref="([^"]*)"/.exec(m[1])?.[1] }));
+  const links = [...doc.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => ({ attrs: m[1], text: until(m[2], (t) => t.replace(/<[^>]*>/g, '')).trim(), href: /\shref="([^"]*)"/.exec(m[1])?.[1] }));
   for (const l of links) {
     if (!l.href) { bad.push('link without href'); continue; }
     if (!l.text) bad.push(`link with no text: ${l.href}`);

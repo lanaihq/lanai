@@ -13,7 +13,7 @@ test('the committed page passes check:site', () => {
 test('the page has one h1, a main, a footer with Terms and Privacy, and the calculator CTA', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
-  assert.match(html, new RegExp(`<a class="cta" href="${CALCULATOR.replace(/\./g, '\\.')}">`));
+  assert.ok(html.includes(`<a class="cta" href="${CALCULATOR}">`));
   assert.match(html, /<footer>[\s\S]*href="\/terms"[\s\S]*href="\/privacy"[\s\S]*<\/footer>/);
 });
 
@@ -53,6 +53,10 @@ for (const [name, mutate] of Object.entries(cases)) {
     assert.ok(bad(mutated).length > 0);
   });
 }
+
+test('a comment split by another comment is still stripped', () => {
+  assert.deepEqual(bad(html.replace('</footer>', '<!<!-- -->-- <h1>hidden</h1> --></footer>')), []);
+});
 
 test('a price marked (hypothesis) is allowed', () => {
   assert.deepEqual(bad(html.replace('</main>', '<p>Full report $19 per month (hypothesis).</p></main>')), []);
