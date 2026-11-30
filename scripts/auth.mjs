@@ -23,7 +23,7 @@ export function generate(hook, listText) {
 
 export function problems(files) {
   const bad = [];
-  const { hook, list, html, gateJs, migrations, config = '' } = files;
+  const { hook, list, html, gateJs, migrations, config = '', terms = '' } = files;
   if (generate(hook, list) !== hook) bad.push('auth/hook.sql domain list differs from auth/blocked-domains.txt (run: node scripts/auth.mjs --write)');
   if (!/before_user_created/.test(hook) || !/email_verified/.test(hook)) bad.push('auth/hook.sql must check email_verified in hook_before_user_created');
   if (!/grant execute on function public\.hook_before_user_created\(jsonb\) to supabase_auth_admin/.test(hook)) bad.push('hook.sql must grant execute to supabase_auth_admin');
@@ -54,7 +54,24 @@ export function problems(files) {
   if (/on delete cascade/i.test(consentsDdl)) bad.push('consents must outlive the account (no on delete cascade)');
   if (!/create trigger \w+ before update or delete on public\.consents/i.test(migrations)) bad.push('consents must be append-only (trigger on update/delete)');
 
-  const box = html.match(/<input[^>]*id="consent"[^>]*>/);
+  // Accepted Terms version (intent 08): gate.js, legal/terms.md and the migration agree; the record is append-only and function-written.
+  const termsVersion = /^Version (\S+) \(/m.exec(terms)?.[1];
+  if (!termsVersion) bad.push('legal/terms.md has no "Version X (" line');
+  else {
+    if (gate.TERMS.version !== termsVersion) bad.push(`gate.js TERMS.version (${gate.TERMS.version}) differs from legal/terms.md (${termsVersion})`);
+    if (!migrations.includes(`insert into public.terms_versions (version) values ('${termsVersion}')`)) bad.push(`terms_versions in the migrations has no row for Terms version ${termsVersion}`);
+  }
+  if (!tables.includes('public.terms_acceptances') || !tables.includes('public.terms_versions')) bad.push('migrations must create public.terms_acceptances and public.terms_versions');
+  const acceptDdl = migrations.split('create table public.terms_acceptances')[1]?.split(');')[0] || '';
+  if (!/\bterms_version\s+text not null/.test(acceptDdl) || !/\baccepted_at\s+timestamptz not null default now\(\)/.test(acceptDdl)) bad.push('terms_acceptances must record terms_version and accepted_at');
+  if (/on delete cascade/i.test(acceptDdl)) bad.push('terms_acceptances must outlive the account (no on delete cascade)');
+  if (!/create trigger \w+ before update or delete on public\.terms_acceptances/i.test(migrations)) bad.push('terms_acceptances must be append-only (trigger on update/delete)');
+  if (migrations.split(';').some((st) => /^\s*grant\b/i.test(st) && /\b(insert|update|delete)\b/i.test(st) && /\bon public\.terms_acceptances\b/i.test(st))) bad.push('terms_acceptances must be written only by record_terms_acceptance()');
+
+  // ponytail: index arithmetic instead of /<input[^>]*id=…[^>]*>/, which lint flags as ReDoS-prone
+  const at = html.indexOf('id="consent"');
+  const start = at < 0 ? -1 : html.lastIndexOf('<input', at);
+  const box = start < 0 || html.slice(start, at).includes('>') ? null : [html.slice(start, html.indexOf('>', at) + 1)];
   if (!box) bad.push('index.html has no #consent checkbox');
   else if (/\bchecked\b/.test(box[0])) bad.push('the consent checkbox must start unticked');
   if (gate.CONSENT_DEFAULT_TICKED !== false || !/CONSENT_DEFAULT_TICKED = false;/.test(gateJs)) bad.push('CONSENT_DEFAULT_TICKED must be false');
@@ -71,7 +88,7 @@ function load() {
   const dir = path.join(root, 'supabase', 'migrations');
   return {
     hook: read('auth', 'hook.sql'), list: read('auth', 'blocked-domains.txt'), html: read('apps', 'florida-calculator', 'index.html'),
-    gateJs: read('apps', 'florida-calculator', 'gate.js'), config: read('apps', 'florida-calculator', 'config.js'),
+    gateJs: read('apps', 'florida-calculator', 'gate.js'), config: read('apps', 'florida-calculator', 'config.js'), terms: read('legal', 'terms.md'),
     migrations: fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort().map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n'),
   };
 }

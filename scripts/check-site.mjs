@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// check:site (intent 08). Static checks on apps/site: structure and accessibility basics, internal links resolve,
+// the calculator link, no scripts or third-party loads (no trackers), pricing marked (hypothesis).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const CALCULATOR = 'https://calculator.florida.lanai.homes';
+const SITE = 'apps/site';
+
+const count = (html, re) => (html.match(re) || []).length;
+const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+
+// html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
+export function problems(html, exists) {
+  const bad = [];
+  const doc = strip(html);
+  if (!/^<!doctype html>/i.test(html.trim())) bad.push('missing <!doctype html>');
+  if (!/<html[^>]*\slang="[a-z]{2}/i.test(doc)) bad.push('<html> needs a lang attribute');
+  if (!/<meta[^>]*name="viewport"/i.test(doc)) bad.push('missing viewport meta');
+  if (!/<title>[^<\s][^<]*<\/title>/i.test(doc)) bad.push('missing <title>');
+  if (!/<meta[^>]*name="description"[^>]*content="[^"]{20,}/i.test(doc)) bad.push('missing meta description');
+  if (count(doc, /<h1[\s>]/gi) !== 1) bad.push(`need exactly one <h1>, found ${count(doc, /<h1[\s>]/gi)}`);
+  if (count(doc, /<main[\s>]/gi) !== 1) bad.push('need exactly one <main>');
+  if (count(doc, /<footer[\s>]/gi) !== 1) bad.push('need exactly one <footer>');
+  const levels = [...doc.matchAll(/<h([1-6])[\s>]/gi)].map((m) => Number(m[1]));
+  levels.forEach((l, i) => { if (i && l > levels[i - 1] + 1) bad.push(`heading level jumps from h${levels[i - 1]} to h${l}`); });
+  for (const m of doc.matchAll(/<img\b[^>]*>/gi)) if (!/\salt="/.test(m[0])) bad.push(`<img> without alt: ${m[0].slice(0, 60)}`);
+
+  // No trackers: no scripts, frames, third-party stylesheets, images, fonts or beacons.
+  if (/<script\b/i.test(doc)) bad.push('page must not load or run scripts (no trackers)');
+  if (/<(iframe|embed|object)\b/i.test(doc)) bad.push('page must not embed frames or objects');
+  if (/<link\b(?![^>]*\brel="(?:canonical|icon)")[^>]*\bhref="(?:https?:)?\/\//i.test(doc) || /<(img|source|video|audio)\b[^>]*\b(?:src|srcset)="(?:https?:)?\/\//i.test(doc)) bad.push('page loads a third-party resource');
+  if (/@import|url\(\s*["']?https?:/i.test(html.replace(/<!--[\s\S]*?-->/g, ''))) bad.push('stylesheet loads a third-party resource');
+  if (/<meta[^>]*http-equiv="refresh"/i.test(doc)) bad.push('meta refresh is not allowed');
+
+  // Links: named, internal ones resolve, the calculator CTA is present.
+  const links = [...doc.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => ({ attrs: m[1], text: m[2].replace(/<[^>]*>/g, '').trim(), href: /\shref="([^"]*)"/.exec(m[1])?.[1] }));
+  for (const l of links) {
+    if (!l.href) { bad.push('link without href'); continue; }
+    if (!l.text) bad.push(`link with no text: ${l.href}`);
+    if (l.href.startsWith('/') && !exists(l.href.split(/[?#]/)[0])) bad.push(`internal link does not resolve: ${l.href}`);
+    if (/^(?:https?:)?\/\/(?!(?:calculator\.florida\.lanai\.homes(?:[/?#]|$)|github\.com\/))/.test(l.href)) bad.push(`unexpected external link: ${l.href}`);
+    if (l.href.startsWith('http:')) bad.push(`link is not https: ${l.href}`);
+  }
+  const cta = links.find((l) => l.href === CALCULATOR || l.href === `${CALCULATOR}/`);
+  if (!cta) bad.push(`missing the primary link to ${CALCULATOR}`);
+  else if (!/\bcta\b/.test(cta.attrs) || !/<main[\s>][\s\S]*<a\b[^>]*\bcta\b[^>]*>[\s\S]*<\/main>/i.test(doc)) bad.push('the calculator link must be the primary call to action (class "cta") inside <main>');
+  for (const p of ['/terms', '/privacy']) if (!links.some((l) => l.href === p && /<footer[\s>][\s\S]*<\/footer>/i.test(doc) && doc.slice(doc.indexOf('<footer')).includes(`href="${p}"`))) bad.push(`footer must link to ${p}`);
+  if (!/Estimates, not advice/.test(doc.slice(doc.indexOf('<footer')))) bad.push('footer is missing the "Estimates, not advice" disclaimer');
+
+  // Honest copy: no invented numbers, testimonials or unmarked pricing.
+  const text = doc.replace(/<[^>]*>/g, ' ');
+  if (/\b(testimonial|trusted by|as seen|\d[\d,]{2,}\+?\s*(users|customers|homeowners|buyers|downloads))\b/i.test(text)) bad.push('looks like an invented stat or testimonial');
+  for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0])) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
+  return bad;
+}
+
+export function load(root = ROOT) {
+  const site = path.join(root, SITE);
+  const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const exists = (p) => { const f = path.join(site, p); return fs.existsSync(f) && (fs.statSync(f).isFile() || fs.existsSync(path.join(f, 'index.html'))); };
+  return { html, exists };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { html, exists } = load();
+  const bad = problems(html, exists);
+  if (bad.length) { console.error('check:site failed\n- ' + bad.join('\n- ')); process.exit(1); }
+  console.log('check:site ok');
+}

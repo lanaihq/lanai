@@ -247,6 +247,22 @@ function showAuthError() {
   if (q.get('error') || q.get('error_description')) $('gate-msg').textContent = G.REASONS.refused;
 }
 
+// Signing in is accepting the Terms. Record the version only on a fresh sign-in (the OAuth redirect lands with ?code=),
+// never for a session that merely persisted, so a changed version is recorded when the user signs in again, as the Terms
+// say. The database ignores a repeat of the same version. Failure must not block the report; it retries on the next call.
+const freshSignIn = /[?&]code=/.test(location.search);
+let termsFor = null;
+async function recordTerms() {
+  if (!freshSignIn || !sb || !session || !session.user || termsFor === session.user.id) return;
+  termsFor = session.user.id;
+  try {
+    const last = await sb.from('terms_acceptances').select('terms_version').order('accepted_at', { ascending: false }).limit(1);
+    if (last.error) throw last.error;
+    const args = G.termsPayload(last.data && last.data[0] ? last.data[0].terms_version : null);
+    if (args) { const r = await sb.rpc('record_terms_acceptance', args); if (r.error) throw r.error; }
+  } catch (e) { termsFor = null; }
+}
+
 async function initAuth() {
   renderGate();
   if (!CFG) return;
@@ -259,8 +275,8 @@ async function initAuth() {
   });
   sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { flowType: 'pkce' } });
   session = (await sb.auth.getSession()).data.session;
-  sb.auth.onAuthStateChange((_event, s) => { session = s; renderGate(); render(); });
-  renderGate(); render();
+  sb.auth.onAuthStateChange((_event, s) => { session = s; renderGate(); render(); recordTerms(); });
+  renderGate(); render(); recordTerms();
 }
 initAuth().catch(() => { $('gate-msg').textContent = 'Sign-in could not load. You can still see the free totals.'; });
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders legal/terms.md and legal/privacy.md to static pages: apps/florida-calculator/{terms,privacy}/index.html.
+// Renders legal/terms.md and legal/privacy.md to static pages: {apps/florida-calculator,apps/site}/{terms,privacy}/index.html.
 // Stdlib only. Handles the subset the two files use: headings, paragraphs, bullet lists, tables, **bold**, [links].
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const APP = 'apps/florida-calculator';
+// The legal pages are served on both hosts: lanai.homes (apps/site) and calculator.florida.lanai.homes.
+export const APPS = [APP, 'apps/site'];
 export const DOCS = [
   { route: '/terms', md: 'legal/terms.md', title: 'Terms of Use' },
   { route: '/privacy', md: 'legal/privacy.md', title: 'Privacy Notice' },
@@ -96,7 +98,7 @@ export function parseMeta(md) {
 export const isDraft = (meta) => meta.draft || meta.version.startsWith('0.');
 
 export function pages(root = ROOT) {
-  return DOCS.map((d) => {
+  return DOCS.flatMap((d) => APPS.map((app) => ({ d, app }))).map(({ d, app }) => {
     const md = fs.readFileSync(path.join(root, d.md), 'utf8');
     const meta = parseMeta(md);
     const html = `<!doctype html>
@@ -117,7 +119,7 @@ ${FOOTER}
 </body>
 </html>
 `;
-    return { ...d, meta, html, out: path.join(root, APP, d.route, 'index.html') };
+    return { ...d, meta, html, out: path.join(root, app, d.route, 'index.html') };
   });
 }
 

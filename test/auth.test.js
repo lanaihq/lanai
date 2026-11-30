@@ -9,6 +9,7 @@ const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const base = () => ({
   hook: read('auth', 'hook.sql'), list: read('auth', 'blocked-domains.txt'), html: read('apps', 'florida-calculator', 'index.html'),
   gateJs: read('apps', 'florida-calculator', 'gate.js'), config: read('apps', 'florida-calculator', 'config.js'),
+  terms: read('legal', 'terms.md'),
   migrations: fs.readdirSync(path.join(root, 'supabase', 'migrations')).map((f) => read('supabase', 'migrations', f)).join('\n'),
 });
 const load = () => import('../scripts/auth.mjs');
@@ -32,6 +33,12 @@ const cases = {
   'client-controlled IP header read': (f) => ({ ...f, migrations: f.migrations.replace("v_headers ->> 'x-real-ip'", "v_headers ->> 'x-forwarded-for'") }),
   'consents cascade with the account': (f) => ({ ...f, migrations: f.migrations.replace('user_id      uuid not null,\n  granted', 'user_id      uuid not null references auth.users (id) on delete cascade,\n  granted') }),
   'consents editable': (f) => ({ ...f, migrations: f.migrations.replace('before update or delete on public.consents', 'before truncate on public.consents') }),
+  'Terms version in legal/terms.md moves on': (f) => ({ ...f, terms: f.terms.replace('Version 0.1', 'Version 0.2') }),
+  'Terms version missing from terms_versions': (f) => ({ ...f, migrations: f.migrations.replace("insert into public.terms_versions (version) values ('0.1')", "insert into public.terms_versions (version) values ('0.0')") }),
+  'RLS off on terms_acceptances': (f) => ({ ...f, migrations: f.migrations.replace('alter table public.terms_acceptances enable row level security;', '') }),
+  'terms_acceptances cascade with the account': (f) => ({ ...f, migrations: f.migrations.replace('user_id       uuid not null,', 'user_id       uuid not null references auth.users (id) on delete cascade,') }),
+  'terms_acceptances editable': (f) => ({ ...f, migrations: f.migrations.replace('before update or delete on public.terms_acceptances', 'before truncate on public.terms_acceptances') }),
+  'terms_acceptances writable by users': (f) => ({ ...f, migrations: f.migrations.replace('grant select on public.terms_acceptances to authenticated;', 'grant select, insert on public.terms_acceptances to authenticated;') }),
   'key committed in config.js': (f) => ({ ...f, config: 'window.LANAI_ENV = {SUPABASE_ANON_KEY:"sb_secret_abc"};' }),
   'ponytail comment missing': (f) => ({ ...f, gateJs: f.gateJs.replace('ponytail:', 'note:') }),
   'secret committed': (f) => ({ ...f, html: `${f.html}<!-- eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9abcdefgh -->` }),

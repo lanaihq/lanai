@@ -147,3 +147,17 @@ test('gateConfig reads env vars and degrades to null when they are unset', () =>
   assert.deepEqual(g.gateConfig({ SUPABASE_URL: 'https://x.supabase.co', SUPABASE_ANON_KEY: 'k', LANAI_PROVIDERS: 'google, apple ,azure' }).providers,
     ['google', 'azure'], 'only known providers, Apple dropped');
 });
+
+// Accepted Terms version (intent 08, part A): the Privacy Notice promises we record it. The gate records it on the first
+// sign-in and again whenever legal/terms.md changes version.
+test('TERMS.version is the version in legal/terms.md', () => {
+  const md = fs.readFileSync(path.join(ROOT, 'legal', 'terms.md'), 'utf8');
+  assert.equal(g.TERMS.version, /^Version (\S+) \(/m.exec(md)[1]);
+});
+
+test('termsPayload: nothing to send when the latest accepted version is current, else the version only', () => {
+  assert.deepEqual(g.termsPayload(null), { p_version: g.TERMS.version }, 'first sign-in');
+  assert.deepEqual(g.termsPayload(undefined), { p_version: g.TERMS.version });
+  assert.deepEqual(g.termsPayload('0.0-old'), { p_version: g.TERMS.version }, 'version changed');
+  assert.equal(g.termsPayload(g.TERMS.version), null, 'already recorded');
+});

@@ -1,0 +1,59 @@
+// lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { problems, load, CALCULATOR } from '../scripts/check-site.mjs';
+
+const { html, exists } = load();
+const bad = (h) => problems(h, exists);
+
+test('the committed page passes check:site', () => {
+  assert.deepEqual(bad(html), []);
+});
+
+test('the page has one h1, a main, a footer with Terms and Privacy, and the calculator CTA', () => {
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
+  assert.match(html, new RegExp(`<a class="cta" href="${CALCULATOR.replace(/\./g, '\\.')}">`));
+  assert.match(html, /<footer>[\s\S]*href="\/terms"[\s\S]*href="\/privacy"[\s\S]*<\/footer>/);
+});
+
+test('/terms and /privacy resolve to the rendered legal pages', () => {
+  assert.ok(exists('/terms') && exists('/privacy'));
+  assert.ok(!exists('/missing'));
+});
+
+const cases = {
+  'second h1': (h) => h.replace('<h2>How it works', '<h1>Again</h1><h2>How it works'),
+  'no main': (h) => h.replace('<main>', '<div>').replace('</main>', '</div>'),
+  'image without alt': (h) => h.replace('</main>', '<img src="/x.png"></main>'),
+  'broken internal link': (h) => h.replace('href="/privacy"', 'href="/privacy-nope"'),
+  'calculator link removed': (h) => h.replace(CALCULATOR, 'https://example.com'),
+  'calculator link not primary': (h) => h.replace('class="cta" ', ''),
+  'footer without Terms': (h) => h.replace('<a href="/terms">Terms</a> · ', ''),
+  'disclaimer removed': (h) => h.replace('Estimates, not advice', 'Hello'),
+  'tracker script': (h) => h.replace('</head>', '<script src="https://www.googletagmanager.com/gtag/js"></script></head>'),
+  'inline script': (h) => h.replace('</body>', '<script>1</script></body>'),
+  'third-party image': (h) => h.replace('</main>', '<img src="https://t.example/p.gif" alt=""></main>'),
+  'third-party stylesheet': (h) => h.replace('</head>', '<link rel="stylesheet" href="https://fonts.example/f.css"></head>'),
+  'stylesheet link with href first': (h) => h.replace('</head>', '<link href="https://fonts.example/f.css" rel="stylesheet"></head>'),
+  'protocol-relative image': (h) => h.replace('</main>', '<img src="//t.example/p.gif" alt=""></main>'),
+  'look-alike calculator host': (h) => h.replace('</main>', '<a href="https://calculator.florida.lanai.homes.evil.example">x</a></main>'),
+  'cta only in the footer': (h) => h.replace('<a class="cta" href="https://calculator.florida.lanai.homes">', '<a href="https://calculator.florida.lanai.homes">').replace('<p><a href="/terms">', '<p><a class="cta" href="https://calculator.florida.lanai.homes">Go</a> <a href="/terms">'),
+  'unexpected external link': (h) => h.replace('</main>', '<a href="https://evil.example">x</a></main>'),
+  'empty link text': (h) => h.replace('</main>', '<a href="/terms"></a></main>'),
+  'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
+  'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
+  'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
+  'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
+};
+for (const [name, mutate] of Object.entries(cases)) {
+  test(`check:site fails when: ${name}`, () => {
+    const mutated = mutate(html);
+    assert.notEqual(mutated, html, 'mutation applied');
+    assert.ok(bad(mutated).length > 0);
+  });
+}
+
+test('a price marked (hypothesis) is allowed', () => {
+  assert.deepEqual(bad(html.replace('</main>', '<p>Full report $19 per month (hypothesis).</p></main>')), []);
+});
