@@ -9,7 +9,11 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const CALCULATOR = 'https://calculator.florida.lanai.homes';
 const SITE = 'apps/site';
 // The brand lines live in docs/messaging.md; the page must say them as written.
-const line = (md, label) => new RegExp(`\\*\\*${label}:\\*\\* \`([^\`]+)\``).exec(md)?.[1];
+export const line = (md, label) => {
+  const v = new RegExp(`^- \\*\\*${label}:\\*\\* \`([^\`]+)\``, 'm').exec(md)?.[1];
+  if (!v) throw new Error(`docs/messaging.md is missing the line: - **${label}:** \`…\``);
+  return v;
+};
 const MD = fs.readFileSync(path.join(ROOT, 'docs/messaging.md'), 'utf8');
 export const MESSAGING = { tagline: line(MD, 'Tagline'), headline: line(MD, 'Headline'), market: line(MD, 'Market') };
 
@@ -64,6 +68,8 @@ export function problems(html, exists) {
   if (title !== MESSAGING.tagline) bad.push(`<title> must be the tagline in docs/messaging.md: "${MESSAGING.tagline}"`);
   if (h1 !== MESSAGING.headline) bad.push(`<h1> must be the headline in docs/messaging.md: "${MESSAGING.headline}"`);
   if (!desc.includes(MESSAGING.market)) bad.push(`meta description must name the market: "${MESSAGING.market}"`);
+  const promise = MESSAGING.tagline.split(' — ')[1];
+  if (!desc.includes(promise)) bad.push(`meta description must say the tagline's promise: "${promise}"`);
 
   // Honest copy: no invented numbers, testimonials or unmarked pricing.
   const text = doc.replace(/<[^>]*>/g, ' ');

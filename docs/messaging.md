@@ -12,7 +12,7 @@ market, not the whole product.
 
 ## Rules
 
-- Brand surfaces (the lanai.homes title, headline and description, `package.json`, the README) use the tagline and
+- Brand surfaces (the lanai.homes title, headline and description, `package.json`, `AGENTS.md`) use the tagline and
   headline as written. Do not write "a Florida home" there.
 - Name Florida as the market ("Florida first", "starting with Florida"), or on Florida products: the calculator at
   calculator.florida.lanai.homes and its rules.

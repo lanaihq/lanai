@@ -1,6 +1,6 @@
 # Lanai: agent instructions
 
-Lanai builds free Florida real-estate tools for lanai.homes. Source is public, use is not free: the
+Lanai explains what a home really costs, Florida first. Source is public, use is not free: the
 [Lanai Commercial License](LICENSE) applies, and business use needs a signed agreement.
 
 ## Layout

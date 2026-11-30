@@ -1,7 +1,7 @@
 // lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { problems, load, CALCULATOR } from '../scripts/check-site.mjs';
+import { problems, load, line, CALCULATOR } from '../scripts/check-site.mjs';
 
 const { html, exists } = load();
 const bad = (h) => problems(h, exists);
@@ -44,10 +44,7 @@ const cases = {
   'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
   'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
-  'title drifts from docs/messaging.md': (h) => h.replace('<title>Lanai — what a home really costs</title>', '<title>Lanai — what a Florida home really costs</title>'),
-  'headline drifts from docs/messaging.md': (h) => h.replace('<h1>What a home', '<h1>What a Florida home'),
-  'description drops the market': (h) => h.replace('Florida first."', '"'),
-  'unmarked price':(h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
+  'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
 for (const [name, mutate] of Object.entries(cases)) {
   test(`check:site fails when: ${name}`, () => {
@@ -56,6 +53,27 @@ for (const [name, mutate] of Object.entries(cases)) {
     assert.ok(bad(mutated).length > 0);
   });
 }
+
+// Each drift from docs/messaging.md must trip its own check, not just any check.
+const drift = {
+  'title drifts': [(h) => h.replace('<title>Lanai — what a home', '<title>Lanai — what a Florida home'), /<title> must be the tagline/],
+  'headline drifts': [(h) => h.replace('<h1>What a home', '<h1>What a Florida home'), /<h1> must be the headline/],
+  'description drops the market': [(h) => h.replace('Florida first."', '"'), /must name the market/],
+  'description drops the promise': [(h) => h.replace('what a home really costs each', 'what a Florida home costs each'), /tagline's promise/],
+};
+for (const [name, [mutate, re]] of Object.entries(drift)) {
+  test(`check:site fails when: ${name}`, () => {
+    const mutated = mutate(html);
+    assert.notEqual(mutated, html, 'mutation applied');
+    assert.match(bad(mutated).join('\n'), re);
+  });
+}
+
+test('a missing or reworded messaging line throws instead of passing', () => {
+  assert.equal(line('- **Tagline:** `x`', 'Tagline'), 'x');
+  assert.throws(() => line('- **Slogan:** `x`', 'Tagline'), /missing the line/);
+  assert.throws(() => line('Say **Tagline:** `x` here', 'Tagline'), /missing the line/);
+});
 
 test('a comment split by another comment is still stripped', () => {
   assert.deepEqual(bad(html.replace('</footer>', '<!<!-- -->-- <h1>hidden</h1> --></footer>')), []);
