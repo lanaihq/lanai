@@ -69,6 +69,7 @@ function render() {
   if (i.exemptions.senior || i.exemptions.seniorLongTerm)
     notes.push('Senior exemptions are local options; this assumes every non-school levy adopted them, so it is an upper bound.');
   $('notes').textContent = notes.join(' ');
+  if (window.lanaiFirstTotal) window.lanaiFirstTotal();
 }
 
 function ruleItem(r) {

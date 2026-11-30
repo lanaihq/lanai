@@ -1,6 +1,6 @@
 # Intent — a calculator people finish
 
-**Status:** proposed · **Opened:** 2026-11-30 · **Owner:** `@ofri-peretz` · Asked by Ofri in chat on 2026-11-30.
+**Status:** accepted · **Opened:** 2026-11-30 · **Owner:** `@ofri-peretz` · Asked by Ofri in chat on 2026-11-30.
 Umbrella design: [../../design.md](../../design.md).
 
 ## What is wanted

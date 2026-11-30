@@ -20,7 +20,7 @@
 
 <div class="grid">
 <form id="f" autocomplete="off">
-  <fieldset><legend>Loan</legend>
+  <fieldset data-step="loan"><legend>Loan</legend>
     <label>Price ($) <input type="number" id="price" value="500000" min="0" step="1000"></label>
     <label>Down payment <span><input type="number" id="down" class="short" value="20" min="0" step="any">
       <select id="downIsPercent" class="unit" aria-label="Down payment unit"><option value="1">%</option><option value="0">$</option></select></span></label>
@@ -28,7 +28,7 @@
     <label>Term <select id="term"><option value="30">30 years</option><option value="15">15 years</option></select></label>
     <label>PMI rate (%/yr, below 20% down) <input type="number" id="pmiRate" value="0.5" min="0" step="0.05"></label>
   </fieldset>
-  <fieldset><legend>Property</legend>
+  <fieldset data-step="property"><legend>Property</legend>
     <label>ZIP code (optional, picks the county) <input type="text" id="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"></label>
     <label>County <select id="county"></select></label>
     <label>Type <select id="singleFamily"><option value="1">Condo, co-op or single-family home</option><option value="0">Other (2+ units, land, commercial)</option></select></label>
@@ -36,7 +36,7 @@
     <label>Closing date <input type="date" id="closingDate"></label>
     <p class="interlace-muted">Flood zone is set per parcel: check the <a href="https://msc.fema.gov/portal/search" rel="noopener">FEMA Flood Map Service Center</a>.</p>
   </fieldset>
-  <fieldset><legend>Homestead and exemptions</legend>
+  <fieldset data-step="homestead"><legend>Homestead and exemptions</legend>
     <label>Homestead (primary residence) <select id="homestead"><option value="1">Yes</option><option value="0">No</option></select></label>
     <label>Florida permanent resident since <input type="date" id="residentSince"></label>
     <small>Leave empty if you are moving to Florida: the page then uses the smaller new-resident exemption, the safer budget.</small>
@@ -52,18 +52,18 @@
     <label>Combat-disabled veteran 65+, disability % <input type="number" id="ex-vetCombatPct" value="0" min="0" max="100"></label>
     <label>Days deployed last year (military) <input type="number" id="ex-deployedDays" value="0" min="0" max="365"></label>
   </fieldset>
-  <fieldset><legend>Monthly costs</legend>
+  <fieldset data-step="monthly"><legend>Monthly costs</legend>
     <label>HOA / condo fee ($/mo) <input type="number" id="hoa" value="800" min="0" step="10"></label>
     <label>Home insurance, HO-6 or HO-3 ($/mo) <input type="number" id="insurance" value="150" min="0" step="10"></label>
     <label>Flood insurance ($/mo, optional) <input type="number" id="flood" value="0" min="0" step="10"></label>
     <label>Special-assessment cushion ($/mo) <input type="number" id="cushion" value="0" min="0" step="10"></label>
   </fieldset>
-  <fieldset><legend>Closing</legend>
+  <fieldset data-step="closing"><legend>Closing</legend>
     <label>Other closing fees ($: lender, appraisal, recording, escrow prepaids) <input type="number" id="otherFees" value="6000" min="0" step="100"></label>
   </fieldset>
   <fieldset><legend>Your search (optional, stays on this device)</legend>
   </fieldset>
-  <p class="interlace-muted">Everything you enter stays in this browser. Nothing is sent anywhere.</p>
+  <p class="interlace-muted">Everything you enter stays in this browser. We count only anonymous steps, never your answers (<a href="/privacy">Privacy</a>).</p>
 </form>
 
 <section id="gate" aria-labelledby="gate-h">
@@ -104,6 +104,7 @@
 <script src="explain.js"></script>
 <script src="gate.js"></script>
 <script src="config.js"></script>
+<script src="count.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

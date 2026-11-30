@@ -8,16 +8,16 @@ choices you have.
 
 ## What we collect
 
-| Data                                                                      | When                | Why                                                        |
-| ------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------- |
-| The home inputs you enter (price, ZIP, down payment, HOA, …)              | When you calculate  | To compute your estimate                                   |
-| Your name, email and profile photo from your sign-in provider             | When you sign in    | Your account; to send your report                          |
-| The version of the Terms you accepted, and when                           | When you sign in    | A record of the contract                                   |
-| Your consent choices, with their exact text, time, IP address and browser | When you tick a box | Proof of consent, as the TCPA and s. 501.059, F.S. require |
-| Saved scenarios                                                           | When you save       | So you can reopen them on any device                       |
-| Anonymous daily counts (event name, county, day)                          | As you use the site | To see which steps work; never tied to you                 |
+| Data                                                                                                                    | When                      | Why                                                            |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------- |
+| The home inputs you enter (price, ZIP, down payment, HOA, …)                                                            | When you calculate        | To compute your estimate                                       |
+| Your name, email and profile photo from your sign-in provider                                                           | When you sign in          | Your account; to send your report                              |
+| The version of the Terms you accepted, and when                                                                         | When you sign in          | A record of the contract                                       |
+| Your consent choices, with their exact text, time, IP address and browser                                               | When you tick a box       | Proof of consent, as the TCPA and s. 501.059, F.S. require     |
+| Saved scenarios                                                                                                         | When you save             | So you can reopen them on any device                           |
+| Anonymous step counts: which section you opened or answered, seconds to the first total, the share of fields you filled | As you use the calculator | To see which steps work; never your answers, never tied to you |
 
-We do not use advertising cookies or cross-site trackers. Our counts carry no user id, cookie or IP address.
+We do not use advertising cookies or cross-site trackers. Our counts use no cookie or browser storage: each page load gets a random id that is forgotten when you leave, and our analytics provider drops the IP address. lanai.homes itself runs no scripts.
 
 ## Sign-in providers
 
@@ -28,7 +28,7 @@ sign-in, and we refuse relay or disposable addresses, because we need an email a
 ## How we share data
 
 - **Service providers** that run the Service for us under contract, such as hosting (Vercel), database and sign-in
-  (Supabase), and email delivery.
+  (Supabase), anonymous step counts (PostHog), and email delivery.
 - **Third parties you choose.** We share your details with a lender, agent or other business only if you tick a separate
   box. That box names who receives your details and why, and you can untick it later.
 - **The law.** We share data when the law requires it, or to protect our rights or someone's safety.

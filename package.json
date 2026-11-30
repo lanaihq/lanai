@@ -13,13 +13,14 @@
     "check:live": "node scripts/check-live.mjs",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "node scripts/check-practices.mjs",
-    "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:hookset",
+    "ci:local": "npm run lint && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset",
     "hook:staged": "oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern",
     "hook:verify": "npm run ci:local",
     "prepare": "lefthook install || true",
     "hook:provedone": "npx --yes provedone@1 gate --mode enforce",
     "lint:ox": "oxlint -c .oxlintrc.json",
-    "check:hookset": "npx --yes hookset@1.7.0 check && npx --yes hookset@1.7.0 context"
+    "check:hookset": "npx --yes hookset@1.7.0 check && npx --yes hookset@1.7.0 context",
+    "check:flow": "node scripts/check-flow.mjs"
   },
   "version": "0.0.0",
   "type": "module",

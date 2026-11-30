@@ -1,6 +1,6 @@
 # Spec — a calculator people finish
 
-**Status:** proposed, waiting for Ofri's approval (Design → Build gate). Intent: [intent.md](intent.md).
+**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Phase 1 (R1, R2, R9) built; R4–R8 follow the baseline. Intent: [intent.md](intent.md).
 
 ## Requirements
 
@@ -38,11 +38,11 @@ Section state ("answered" = any field in it changed from its default) lives in `
 
 `check:flow` (new, `scripts/check-flow.mjs` with mutation tests in `test/flow.test.mjs`) fails when:
 
-- the page has a section that is not a `<details>`, or the order differs from R4;
+- the page's steps are out of the R4 order (the `<details>` form of each step is checked once R4 lands);
 - `count.js` sends a property outside the R2 list, uses `document.cookie` or `localStorage`, or posts anywhere but
   `/ingest/`;
 - `vercel.json` lacks the `/ingest` rewrite or its CSP `connect-src` names `posthog.com`;
-- the totals bar is missing, or a default value is shown without "our assumption".
+- the totals bar is missing, or a default value is shown without "our assumption" (added with R5 and R7).
 
 check:site keeps the landing page script-free and gains a test that the R8 form targets the calculator.
 
