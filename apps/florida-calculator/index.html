@@ -41,6 +41,11 @@
   .lines dt { font-weight: 600; margin-top: .4rem; }
   .lines dd { margin: 0; }
   .timeline { padding-left: 1.2rem; }
+  .blur { filter: blur(5px); user-select: none; color: var(--muted); }
+  .locked { columns: 2; padding-left: 1.2rem; }
+  #gate { border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem; margin: 1rem 0; }
+  #gate button { font: inherit; padding: .4rem .8rem; margin: .2rem .4rem .2rem 0; cursor: pointer; }
+  #gate-msg { color: var(--warn); }
   a { color: var(--accent); }
 </style>
 </head>
@@ -98,6 +103,24 @@
   <p class="muted">Everything you enter stays in this browser. Nothing is sent anywhere.</p>
 </form>
 
+<section id="gate" aria-labelledby="gate-h">
+  <div id="signin">
+    <h2 id="gate-h">Your totals are free. The full report needs a sign-in.</h2>
+    <p>The full report has every line with its explanation, the timeline, saved scenarios and the PDF.</p>
+    <p id="gate-msg" role="alert"></p>
+    <div id="providers"></div>
+    <p class="muted" id="terms-notice"></p>
+    <p class="muted" id="gate-off" hidden>Sign-in is not switched on for this copy of the page yet, so only the free totals show.</p>
+  </div>
+  <div id="account" hidden>
+    <p>Signed in as <strong id="who"></strong> <button type="button" id="signout">Sign out</button></p>
+    <p><button type="button" id="save-scenario">Save this scenario</button> <span id="save-msg" class="muted"></span></p>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off"> <span id="consent-text"></span></label>
+    <p><button type="button" id="save-consent">Save my contact preference</button>
+      <button type="button" id="withdraw-consent">Withdraw consent</button> <span id="consent-msg" class="muted"></span></p>
+  </div>
+</section>
+
 <section aria-live="polite">
   <div id="report"></div>
   <p class="muted" id="notes"></p>
@@ -115,9 +138,12 @@
 
 <script src="calc.js"></script>
 <script src="explain.js"></script>
+<script src="gate.js"></script>
+<script src="config.js"></script>
 <script>
 { // block scope: calc.js already declares COUNTIES globally
-const { COUNTIES, countyForZip } = window.FLCalc;
+const { COUNTIES, countyForZip, calculate } = window.FLCalc;
+const G = window.FLGate;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const money = (x) => x.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
@@ -125,6 +151,8 @@ const STORE = 'fl-calc';
 const EX = ['widow', 'blind', 'disabled', 'vet10', 'vetTotal', 'firstResponder', 'disabledIncome', 'senior', 'seniorLongTerm', 'vetCombatPct', 'deployedDays'];
 let RULES = [];
 let R = {};
+let session = null;
+let sb = null;
 
 for (const [key, c] of Object.entries(COUNTIES)) $('county').add(new Option(c.name, key));
 $('closingDate').value = new Date().toISOString().slice(0, 10);
@@ -162,12 +190,19 @@ function render() {
 
   const i = input();
   const today = new Date().toISOString().slice(0, 10);
-  const rep = window.FLExplain.explainReport(i, RULES, today);
-  const r = rep.result;
+  const full = G.viewFor(session) === 'full';
+  // Without a session the full report is never built: only the teaser is computed and rendered.
+  const rep = full ? window.FLExplain.explainReport(i, RULES, today) : null;
+  const r = rep ? rep.result : calculate(i, RULES);
   const t = r.propertyTax;
-  const open = new Set([...document.querySelectorAll('#report details[open]')].map((d) => d.dataset.key));
-  $('report').innerHTML = window.FLExplain.toHtml(rep);
-  for (const d of document.querySelectorAll('#report details')) if (open.has(d.dataset.key)) d.open = true;
+  $('print').hidden = !full;
+  if (full) {
+    const open = new Set([...document.querySelectorAll('#report details[open]')].map((d) => d.dataset.key));
+    $('report').innerHTML = window.FLExplain.toHtml(rep);
+    for (const d of document.querySelectorAll('#report details')) if (open.has(d.dataset.key)) d.open = true;
+  } else {
+    $('report').innerHTML = G.teaserHtml(G.teaser(r, Object.fromEntries(RULES.map((x) => [x.id, x.title]))), money);
+  }
   $('rulesUsed').innerHTML = window.FLCalc.rulesInUse(RULES, i).map(ruleItem).join('');
   const notes = [`Loan ${money(r.loan)} (${(r.ltv * 100).toFixed(1)}% LTV). Closing ${r.closingDate}; property tax for ${t.taxYear}, assessed at the price (a sale resets the cap).`];
   if (t.notes.includes('new-resident'))
@@ -199,6 +234,72 @@ $('f').addEventListener('change', (e) => {
 });
 $('print').addEventListener('click', () => print());
 render();
+
+// ---- Sign-in gate. Config comes from config.js (generated from env vars at deploy); unset = teaser only. ----
+const CFG = G.gateConfig(window.LANAI_ENV);
+const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const SB_SRI = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
+$('terms-notice').textContent = G.TERMS_NOTICE;
+$('consent-text').textContent = G.CONSENT.text;
+$('consent').checked = G.CONSENT_DEFAULT_TICKED;
+
+function renderGate() {
+  const signedIn = G.viewFor(session) === 'full';
+  $('signin').hidden = signedIn;
+  $('account').hidden = !signedIn;
+  if (signedIn) $('who').textContent = session.user.email || 'your account';
+  $('gate-off').hidden = !!CFG;
+  $('providers').innerHTML = CFG
+    ? G.PROVIDERS.filter((p) => CFG.providers.includes(p.id)).map((p) => `<button type="button" data-provider="${esc(p.id)}">Continue with ${esc(p.label)}</button>`).join('')
+    : '';
+}
+$('providers').addEventListener('click', async (e) => {
+  const id = e.target.dataset && e.target.dataset.provider;
+  if (!id || !sb) return;
+  $('gate-msg').textContent = '';
+  const { error } = await sb.auth.signInWithOAuth({ provider: id, options: { redirectTo: location.origin + location.pathname } });
+  if (error) $('gate-msg').textContent = 'Could not start sign-in. Please try again.';
+});
+$('signout').addEventListener('click', () => sb && sb.auth.signOut());
+$('save-scenario').addEventListener('click', async () => {
+  const name = `${money(Number($('price').value) || 0)} in ${COUNTIES[$('county').value].name}, ${$('closingDate').value}`;
+  const { error } = await sb.from('scenarios').insert({ name, input: snapshot() });
+  $('save-msg').textContent = error ? 'Could not save. Please try again.' : `Saved: ${name}`;
+});
+async function sendConsent(args) {
+  const { error } = await sb.rpc('record_consent', args);
+  $('consent-msg').textContent = error ? 'Could not save. Please try again.' : 'Saved.';
+}
+$('save-consent').addEventListener('click', () => {
+  const args = G.consentPayload($('consent').checked);
+  if (!args) { $('consent-msg').textContent = 'Tick the box to give consent.'; return; }
+  sendConsent(args);
+});
+$('withdraw-consent').addEventListener('click', () => { $('consent').checked = false; sendConsent(G.withdrawPayload()); });
+
+function showAuthError() {
+  const q = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
+  const msg = q.get('error_description');
+  if (msg) $('gate-msg').textContent = msg.replace(/\+/g, ' ');
+}
+
+async function initAuth() {
+  renderGate();
+  if (!CFG) return;
+  showAuthError();
+  await new Promise((ok, fail) => {
+    const el = document.createElement('script');
+    el.src = SB_SRC; el.integrity = SB_SRI; el.crossOrigin = 'anonymous';
+    el.onload = ok; el.onerror = fail;
+    document.head.append(el);
+  });
+  sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { flowType: 'pkce' } });
+  session = (await sb.auth.getSession()).data.session;
+  sb.auth.onAuthStateChange((_event, s) => { session = s; renderGate(); render(); });
+  renderGate(); render();
+}
+initAuth().catch(() => { $('gate-msg').textContent = 'Sign-in could not load. You can still see the free totals.'; });
+
 }
 </script>
 </body>

@@ -1,0 +1,67 @@
+# Domains that cannot create an account. One per line, lowercase. A listed domain also blocks its subdomains.
+# Read by apps/florida-calculator/gate.js (tests) and copied into auth/hook.sql by `node scripts/auth.mjs --write`.
+# Why: the report is gated by a real, reachable email. Relay and throwaway addresses defeat that.
+
+# Relay (privacy-forwarding) services
+privaterelay.appleid.com
+duck.com
+mozmail.com
+relay.firefox.com
+simplelogin.com
+simplelogin.co
+simplelogin.fr
+slmail.me
+aleeas.com
+addy.io
+anonaddy.com
+anonaddy.me
+passmail.net
+passinbox.com
+33mail.com
+spamgourmet.com
+
+# Disposable (throwaway) mail
+mailinator.com
+guerrillamail.com
+guerrillamail.net
+guerrillamail.org
+guerrillamailblock.com
+sharklasers.com
+grr.la
+guerrillamail.biz
+guerrillamail.de
+spam4.me
+10minutemail.com
+10minutemail.net
+tempmail.com
+temp-mail.org
+temp-mail.io
+tempmailo.com
+tempail.com
+throwawaymail.com
+yopmail.com
+yopmail.net
+yopmail.fr
+trashmail.com
+trashmail.net
+trashmail.de
+getnada.com
+nada.email
+dispostable.com
+maildrop.cc
+mailnesia.com
+mintemail.com
+fakeinbox.com
+fakemail.net
+emailondeck.com
+mohmal.com
+burnermail.io
+moakt.com
+mytemp.email
+discard.email
+spambox.us
+mailcatch.com
+mailnull.com
+inboxkitten.com
+tmpmail.org
+tmpmail.net
