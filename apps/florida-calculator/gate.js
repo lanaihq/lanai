@@ -20,7 +20,7 @@ const REASONS = {
 // Signing in means accepting the Terms and the Privacy Notice, nothing more (s. 501.059 F.S., TCPA).
 const TERMS_NOTICE = 'By signing in you accept the Terms of Use and the Privacy Notice.';
 
-// The Terms version the sign-in accepts. Must equal the "Version" line of legal/terms.md and a row of terms_versions in the
+// The Terms version the sign-in accepts. Must equal the "Version" line of legal/terms.md and a row of lanai_terms_versions in the
 // migrations; `npm run check:auth` compares all three. Bump it when the Terms change; each user's next sign-in records the new version.
 const TERMS = { version: '0.1' };
 
@@ -113,14 +113,14 @@ function teaserHtml(t, money) {
     + `<h3>Also in the full report</h3><ul class="locked">${t.hiddenLines.map((n) => `<li>${esc(n)} <span class="blur" aria-hidden="true">$0,000</span></li>`).join('')}</ul>`;
 }
 
-// Argument object for the record_consent() database function. Null unless the box is truly ticked.
-// The database looks the text up by version (consent_texts) and fills in IP, user agent and time; the browser sends none of them.
+// Argument object for the lanai_record_consent() database function. Null unless the box is truly ticked.
+// The database looks the text up by version (lanai_consent_texts) and fills in IP, user agent and time; the browser sends none of them.
 function consentPayload(ticked) {
   if (ticked !== true) return null;
   return { p_version: CONSENT.version, p_granted: true };
 }
 
-// Argument object for record_terms_acceptance(), or null when the user's latest recorded version is already current.
+// Argument object for lanai_record_terms_acceptance(), or null when the user's latest recorded version is already current.
 function termsPayload(acceptedVersion) {
   return acceptedVersion === TERMS.version ? null : { p_version: TERMS.version };
 }

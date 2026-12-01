@@ -122,11 +122,11 @@ $('providers').addEventListener('click', async (e) => {
 $('signout').addEventListener('click', () => sb && sb.auth.signOut());
 $('save-scenario').addEventListener('click', async () => {
   const name = `${money(Number($('price').value) || 0)} in ${COUNTIES[$('county').value].name}, ${$('closingDate').value}`;
-  const { error } = await sb.from('scenarios').insert({ name, input: snapshot() });
+  const { error } = await sb.from('lanai_scenarios').insert({ name, input: snapshot() });
   $('save-msg').textContent = error ? 'Could not save. Please try again.' : `Saved: ${name}`;
 });
 async function sendConsent(args) {
-  const { error } = await sb.rpc('record_consent', args);
+  const { error } = await sb.rpc('lanai_record_consent', args);
   $('consent-msg').textContent = error ? 'Could not save. Please try again.' : 'Saved.';
 }
 $('save-consent').addEventListener('click', () => {
@@ -151,10 +151,10 @@ async function recordTerms() {
   if (!freshSignIn || !sb || !session || !session.user || termsFor === session.user.id) return;
   termsFor = session.user.id;
   try {
-    const last = await sb.from('terms_acceptances').select('terms_version').order('accepted_at', { ascending: false }).limit(1);
+    const last = await sb.from('lanai_terms_acceptances').select('terms_version').order('accepted_at', { ascending: false }).limit(1);
     if (last.error) throw last.error;
     const args = G.termsPayload(last.data && last.data[0] ? last.data[0].terms_version : null);
-    if (args) { const r = await sb.rpc('record_terms_acceptance', args); if (r.error) throw r.error; }
+    if (args) { const r = await sb.rpc('lanai_record_terms_acceptance', args); if (r.error) throw r.error; }
   } catch { termsFor = null; }
 }
 

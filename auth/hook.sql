@@ -1,9 +1,9 @@
 -- Supabase Auth "Before User Created" hook (Dashboard > Authentication > Hooks > Before User Created > Postgres function
--- public.hook_before_user_created). Refuses an account when the provider gave no email, did not verify it, or the domain
+-- public.lanai_hook_before_user_created). Refuses an account when the provider gave no email, did not verify it, or the domain
 -- (or a parent domain) is in auth/blocked-domains.txt. Mirrors gate.js checkSignIn(); `npm run check:auth` keeps the list in sync.
 -- Run once per project in the SQL editor. Not applied automatically: enabling the hook is a dashboard step.
 
-create or replace function public.hook_before_user_created(event jsonb)
+create or replace function public.lanai_hook_before_user_created(event jsonb)
 returns jsonb
 language plpgsql
 stable
@@ -98,5 +98,5 @@ $$;
 -- Only the auth service may call it.
 grant usage on schema public to supabase_auth_admin;
 grant usage on schema public to supabase_auth_admin;
-grant execute on function public.hook_before_user_created(jsonb) to supabase_auth_admin;
-revoke execute on function public.hook_before_user_created(jsonb) from authenticated, anon, public;
+grant execute on function public.lanai_hook_before_user_created(jsonb) to supabase_auth_admin;
+revoke execute on function public.lanai_hook_before_user_created(jsonb) from authenticated, anon, public;
