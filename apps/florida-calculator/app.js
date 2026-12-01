@@ -16,12 +16,17 @@ let sb = null;
 for (const [key, c] of Object.entries(COUNTIES)) $('county').add(new Option(c.name, key));
 $('closingDate').value = new Date().toISOString().slice(0, 10);
 
-// Restore saved inputs (this device only).
+$('millage').value = COUNTIES[$('county').value].millage;
+
+// Restore saved inputs (this device only). DEFAULTS is the page as we fill it: a value that differs is the user's answer.
 const fields = [...$('f').elements].filter((el) => el.id);
 const snapshot = () => Object.fromEntries(fields.map((el) => [el.id, el.type === 'checkbox' ? el.checked : el.value]));
-const restore = (saved) => { for (const el of fields) if (el.id in saved) el[el.type === 'checkbox' ? 'checked' : 'value'] = saved[el.id]; };
+const DEFAULTS = snapshot();
+// A saved closing date already past is stale, not an answer: keep today's.
+const restore = (saved) => {
+  for (const el of fields) if (el.id in saved && !(el.id === 'closingDate' && saved[el.id] < DEFAULTS.closingDate)) el[el.type === 'checkbox' ? 'checked' : 'value'] = saved[el.id];
+};
 try { restore(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch { /* ponytail: bad saved state, start fresh */ }
-if (!$('millage').value) $('millage').value = COUNTIES[$('county').value].millage;
 
 $('county').addEventListener('change', () => { $('millage').value = COUNTIES[$('county').value].millage; });
 $('zip').addEventListener('input', () => {
@@ -69,7 +74,55 @@ function render() {
   if (i.exemptions.senior || i.exemptions.seniorLongTerm)
     notes.push('Senior exemptions are local options; this assumes every non-school levy adopted them, so it is an upper bound.');
   $('notes').textContent = notes.join(' ');
+  flow(i, r);
   if (window.lanaiFirstTotal) window.lanaiFirstTotal();
+}
+
+// ---- Guided flow (spec 10, R4-R7): section state, live totals, accuracy meter, biggest unanswered section. ----
+const STEPS = [...document.querySelectorAll('details[data-step]')];
+const NAMES = { loan: 'price and loan', property: 'location', homestead: 'main home', monthly: 'monthly costs', closing: 'closing fees' };
+const ASK = { loan: 'Add your price and rate', property: 'Add your ZIP code', homestead: 'Tell us if you will live there', monthly: 'Add your HOA fee', closing: 'Add your quoted closing fees' };
+// What each section changes in the engine input, nudged 20% (homestead flips) to see how much it moves the total.
+const NUDGE = {
+  loan: (i) => ({ ...i, price: i.price * 1.2, rate: i.rate * 1.2 }),
+  property: (i) => ({ ...i, millage: i.millage * 1.2 }),
+  homestead: (i) => ({ ...i, homestead: !i.homestead }),
+  monthly: (i) => ({ ...i, hoa: i.hoa * 1.2, insurance: i.insurance * 1.2 }),
+  closing: (i) => ({ ...i, otherFees: i.otherFees * 1.2 }),
+};
+const isAnswer = (el) => String(el.type === 'checkbox' ? el.checked : el.value) !== String(DEFAULTS[el.id])
+  && !(el.id === 'millage' && Number(el.value) === COUNTIES[$('county').value].millage);
+const answered = (d) => [...d.querySelectorAll('input[id], select[id]')].some(isAnswer);
+
+function flow(i, r) {
+  $('t-monthly').textContent = money(r.monthly.total);
+  $('t-cash').textContent = money(r.cashToClose);
+  for (const l of document.querySelectorAll('#f label:not(.check)')) l.toggleAttribute('data-assumed', ![...l.querySelectorAll('input, select')].some(isAnswer));
+  const open = STEPS.filter((d) => !answered(d));
+  for (const d of STEPS) {
+    const done = !open.includes(d);
+    d.toggleAttribute('data-answered', done);
+    d.querySelector('.state').textContent = done ? 'Your answers ✓' : 'Our assumptions';
+  }
+  $('t-meter').value = STEPS.length - open.length;
+  $('t-meter-text').textContent = `${STEPS.length - open.length} of ${STEPS.length} sections are your answers`;
+  $('t-assumed').textContent = open.length ? `Still our assumptions: ${open.map((d) => NAMES[d.dataset.step]).join(', ')}.` : 'Every section is your own answer.';
+  // ponytail: one-year cost moved (monthly x12 + cash), reruns the engine once per open section; fine for 5 sections.
+  const moved = (d) => {
+    const n = calculate(NUDGE[d.dataset.step](i), RULES);
+    return { d, mo: Math.abs(n.monthly.total - r.monthly.total), cash: Math.abs(n.cashToClose - r.cashToClose) };
+  };
+  const top = open.map(moved).filter((m) => m.mo >= 1 || m.cash >= 1).sort((a, b) => (b.mo * 12 + b.cash) - (a.mo * 12 + a.cash))[0];
+  $('t-next').parentElement.hidden = !top;
+  if (top) {
+    $('t-next').dataset.step = top.d.dataset.step;
+    $('t-next').textContent = `${ASK[top.d.dataset.step]}: ±${top.mo >= 1 ? `${money(top.mo)}/mo` : `${money(top.cash)} at closing`}`;
+  }
+}
+const openStep = (d) => { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); d.querySelector('input, select')?.focus({ preventScroll: true }); };
+$('t-next').addEventListener('click', (e) => openStep(STEPS.find((d) => d.dataset.step === e.target.dataset.step)));
+for (const b of document.querySelectorAll('button.next')) {
+  b.addEventListener('click', () => openStep(STEPS[STEPS.indexOf(b.closest('details')) + 1]));
 }
 
 function ruleItem(r) {
@@ -89,8 +142,6 @@ window.FLCalc.loadRules().then((data) => {
 
 $('f').addEventListener('input', render);
 $('f').addEventListener('change', render);
-$('f').addEventListener('change', () => {
-});
 $('print').addEventListener('click', () => print());
 render();
 

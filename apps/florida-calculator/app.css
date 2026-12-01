@@ -2,47 +2,227 @@
    before this file (vendor/interlace, base.css and page/plain.css); nothing here declares a colour. */
 
 main {
-  max-width: 60rem;
+  max-width: 68rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 3rem 1.25rem 2rem;
 }
 
-.grid {
+/* Hero: eyebrow, one bold question, soft subtext. */
+.hero {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto 2.5rem;
+}
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--primary);
+  font-size: var(--text-ui-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.lede,
+.hint {
+  color: var(--muted-foreground);
+}
+.lede {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.hint {
+  font-size: var(--text-ui-sm);
+}
+
+/* The flow: five question cards beside a sticky estimate (below them on phones). */
+.flow {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
+  align-items: start;
 }
-@media (min-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 860px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+#f > details[data-step] {
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: 0 1.25rem;
+}
+#f > details[data-step][open] {
+  padding-bottom: 1.25rem;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+details[data-step] > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+details[data-step] > summary::-webkit-details-marker {
+  display: none;
+}
+.num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: var(--text-ui-sm);
+}
+details[open] > summary .num,
+details[data-answered] > summary .num {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.q {
+  flex: 1;
+}
+.state {
+  color: var(--muted-foreground);
+  font-size: var(--text-ui-sm);
+  font-weight: 400;
+}
+details[data-answered] > summary .state {
+  color: var(--success);
+}
+
+/* Fields: label above its input, roomy and touch-sized. */
+#f label {
+  display: block;
+  margin: 0 0 1rem;
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+#f label > input:not([type="checkbox"]),
+#f label > select,
+#f label > span {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.375rem;
+}
+#f label > span > input {
+  flex: 1;
+}
+#f label.ask {
+  font-size: 1.125rem;
+}
+#f label.ask input,
+#f label.ask select {
+  font-size: 1.25rem;
+  padding: 0.625rem 0.75rem;
+}
+#f label[data-assumed]::after {
+  content: "our assumption";
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: var(--text-ui-sm);
+  font-weight: 400;
+}
+#f label.check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+}
+select.unit {
+  width: 5rem !important;
+  flex: none;
+}
+details.more {
+  margin: 0 0 1rem;
+}
+details.more > summary {
+  color: var(--primary);
+  cursor: pointer;
+  font-size: var(--text-ui);
+  margin-bottom: 0.75rem;
+}
+button.next {
+  margin-top: 0.25rem;
+}
+
+/* The estimate. */
+#totals {
+  position: sticky;
+  top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: 1.25rem;
+}
+.kpi {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 0.5rem;
+  color: var(--muted-foreground);
+}
+.kpi strong {
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.meter {
+  margin: 1rem 0 0.5rem;
+  font-size: var(--text-ui-sm);
+}
+.meter progress {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.meter p {
+  margin: 0.25rem 0 0;
+}
+#t-next {
+  width: 100%;
+  text-align: left;
+}
+@media (max-width: 859px) {
+  #totals {
+    position: sticky;
+    top: auto;
+    bottom: 0;
+    z-index: 1;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 0.75rem 1rem;
+  }
+  /* Phones: the bar keeps only the two totals and the next best question; the rest sits in the steps. */
+  #totals > :not(.kpi, p:has(#t-next)) {
+    display: none;
+  }
+  #totals .kpi {
+    margin: 0;
+  }
+  #totals .kpi strong {
+    font-size: 1.125rem;
+  }
+  #totals p:has(#t-next) {
+    margin: 0.5rem 0 0;
   }
 }
 
-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.375rem 0;
-}
-label.check {
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-label:not(.check) > input:not([type="checkbox"]),
-label:not(.check) > select,
-label:not(.check) > span {
-  max-width: 55%;
-}
-label > input:not([type="checkbox"]),
-label > select {
-  width: 11rem;
-}
-input.short {
-  width: 7rem;
-}
-select.unit {
-  width: 4.5rem;
+h2.section {
+  margin: 3rem 0 1rem;
 }
 
 td:last-child {
@@ -158,7 +338,7 @@ details {
 }
 
 @media print {
-  #f,
+  .flow,
   #print {
     display: none;
   }
@@ -168,15 +348,13 @@ details {
 }
 
 .draft-banner {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  margin: 0;
-  background: var(--background);
+  max-width: 68rem;
+  margin: 0 auto;
+  font-size: var(--text-ui-sm);
 }
 
 footer {
-  max-width: 60rem;
+  max-width: 68rem;
   margin: 0 auto;
   padding: 1rem;
   border-top: 1px solid var(--border);

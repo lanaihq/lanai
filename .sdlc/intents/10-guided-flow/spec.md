@@ -1,6 +1,6 @@
 # Spec — a calculator people finish
 
-**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Phase 1 (R1, R2, R9) built; R4–R8 follow the baseline. Intent: [intent.md](intent.md).
+**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Phase 1 (R1, R2, R9) built. R4–R7 built 2026-12-01 ahead of the R3 baseline (the counter waits on the attorney; decision logged); R8 next. Intent: [intent.md](intent.md).
 
 ## Requirements
 
