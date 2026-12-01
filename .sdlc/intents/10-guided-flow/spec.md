@@ -1,6 +1,6 @@
 # Spec — a calculator people finish
 
-**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Phase 1 (R1, R2, R9) built; R4–R8 follow the baseline. Intent: [intent.md](intent.md).
+**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Phase 1 (R1, R2, R9) built; R4–R8 build now (reordered 2026-11-30, see R3). Intent: [intent.md](intent.md).
 
 ## Requirements
 
@@ -11,8 +11,10 @@
   `'self' https://*.supabase.co`.
 - **R2 Events.** `step_open {step}`, `step_answered {step}`, `first_total {ms}`, `estimate_done {own_share}` where
   `own_share` is the share of inputs the user entered (0–1, two decimals). Nothing else is sent.
-- **R3 Baseline.** R1–R2 ship on the current page and run for two weeks before R4 lands. The baseline numbers go into
-  this spec's Success section as a dated table.
+- **R3 Baseline (reordered 2026-11-30).** The counter only measures; it does not raise engagement, and it cannot send
+  until R9 has attorney sign-off, so a two-week wait would block R4–R8 on a lawyer. R4–R8 build now. Each event
+  carries `flow: "form" | "steps"`, and the deploy that turns counting on serves the old form to half of sessions
+  for two weeks: that half is the baseline, measured at the same time as the new flow.
 - **R4 Flow.** One page; each section (loan, property, homestead and exemptions, monthly costs, closing) is a
   `<details>` opened one at a time, each led by one plain question. Native `<details>` keeps it working without
   JavaScript and needs no step router.
@@ -48,7 +50,7 @@ check:site keeps the landing page script-free and gains a test that the R8 form 
 
 ## Success
 
-Set after the baseline (R3): each section answered by ≥ +20 points over baseline, `own_share ≥ 0.6` in half of
+Measured against the `flow: "form"` half (R3): each section answered by ≥ +20 points over it, `own_share ≥ 0.6` in half of
 completed sessions, median `first_total` under 10 s.
 
 ## Rejected alternatives
