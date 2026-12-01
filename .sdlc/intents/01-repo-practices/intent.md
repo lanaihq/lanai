@@ -22,7 +22,7 @@ Every contributor and agent working in lanaihq/lanai. The interlace audit's REPO
 ## Constraints
 
 - No new dependencies beyond the user's own packages, eslint and oxlint (PRINCIPLES rule 2).
-- Never `--no-verify`. Node 24 in `.nvmrc`, `engines >=22.13`.
+- Never `--no-verify`. Node 24 in `.nvmrc`, `engines >=22.18` (native .ts type stripping; raised 2026-11-30).
 
 ## Success criteria
 

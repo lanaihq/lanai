@@ -3,7 +3,7 @@
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "test": "tsx --test \"**/*.test.ts\"",
+    "test": "tsx --test \"**/*.test.{ts,js}\"",
     "build:legal": "tsx scripts/render-legal.ts",
     "check:legal": "tsx scripts/check-legal.ts",
     "check:law-sync": "tsx scripts/verify.ts --dry-run && tsx scripts/calendar.ts --dry-run && tsx scripts/watch.ts --dry-run && tsx scripts/calendar.ts --check",
@@ -27,7 +27,7 @@
   "type": "module",
   "description": "Lanai: what a home really costs, with the law behind every number. Florida first. Confidential, source-available under the Lanai Commercial License.",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.18"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
