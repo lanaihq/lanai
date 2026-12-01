@@ -6,7 +6,7 @@
 ## What is wanted
 
 Both apps style themselves with the Interlace UI: vendored `base.css` and `page/preflight.css` from `@interlace/ui` with
-the Lanai brand tokens, checked byte for byte against Interlace main by `interlace-vendored.mjs`, as whylikedis does.
+the Lanai brand tokens, checked byte for byte against Interlace main by `interlace-vendored.ts`, as whylikedis does.
 Gaps found while building (for example, the CSS assuming Tailwind, or a component missing as plain HTML) go upstream as
 interlace PRs or intents, and Lanai adopts what Interlace releases.
 

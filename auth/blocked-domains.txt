@@ -1,5 +1,5 @@
 # Domains that cannot create an account. One per line, lowercase. A listed domain also blocks its subdomains.
-# Read by apps/florida-calculator/gate.js (tests) and copied into auth/hook.sql by `node scripts/auth.mjs --write`.
+# Read by apps/florida-calculator/gate.js (tests) and copied into auth/hook.sql by `node scripts/auth.ts --write`.
 # Why: the report is gated by a real, reachable email. Relay and throwaway addresses defeat that.
 
 # Relay (privacy-forwarding) services

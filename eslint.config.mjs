@@ -10,9 +10,11 @@ import { configs as importNext } from 'eslint-plugin-import-next';
 import { configs as reliability } from 'eslint-plugin-reliability';
 import maintainability from 'eslint-plugin-maintainability';
 import operability from 'eslint-plugin-operability';
+import { parser as tsParser } from 'typescript-eslint';
 
 export default [
   { ignores: ['**/node_modules/**', '**/dist/**', '**/.claude/**'] },
+  { files: ['**/*.ts'], languageOptions: { parser: tsParser } },
   browserSecurity.recommended,
   secureCoding.recommended,
   conventions.recommended,
@@ -32,7 +34,7 @@ export default [
   },
   // Scripts and tests are CLIs: printing is their output.
   {
-    files: ['scripts/**', '**/*.test.mjs', 'evals/**'],
+    files: ['scripts/**', '**/*.test.ts', 'evals/**'],
     rules: { 'operability/no-console-log': 'off', 'operability/no-debug-code-in-production': 'off' },
   },
 ];

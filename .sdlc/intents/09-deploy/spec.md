@@ -4,7 +4,7 @@
 
 - **R1** `vercel.json` per app (clean URLs, security headers: CSP, HSTS, X-Content-Type-Options, Referrer-Policy).
 - **R2** DNS: A @ → Vercel, CNAME www and calculator.florida → `cname.vercel-dns.com`.
-- **R3** `scripts/check-live.mjs`: GET both URLs, expect 200, the page's `<title>`, and the headers of R1.
+- **R3** `scripts/check-live.ts`: GET both URLs, expect 200, the page's `<title>`, and the headers of R1.
 
 ## Design
 

@@ -36,7 +36,7 @@ Section state ("answered" = any field in it changed from its default) lives in `
 
 **Check:** `npm test && npm run check:site && npm run check:flow`
 
-`check:flow` (new, `scripts/check-flow.mjs` with mutation tests in `test/flow.test.mjs`) fails when:
+`check:flow` (new, `scripts/check-flow.ts` with mutation tests in `test/flow.test.ts`) fails when:
 
 - the page's steps are out of the R4 order (the `<details>` form of each step is checked once R4 lands);
 - `count.js` sends a property outside the R2 list, uses `document.cookie` or `localStorage`, or posts anywhere but

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { ROOT, APP, FOOTER, BANNER, pages, isDraft } from './render-legal.mjs';
+import { ROOT, APP, FOOTER, BANNER, pages, isDraft } from './render-legal.ts';
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const read = (root, f) => fs.readFileSync(path.join(root, f), 'utf8');

@@ -1,10 +1,10 @@
 // Shared CLI wrapper. A script calls main(import.meta.url, {...}); it runs only when that file is the entry point.
 // --dry-run : plan against a fixture, print JSON, exit 1 if the planned actions differ from the fixture's `expect`.
-// (default) : plan against live pages, then apply the actions with `gh` (needs GH_TOKEN; see gh.mjs).
+// (default) : plan against live pages, then apply the actions with `gh` (needs GH_TOKEN; see gh.ts).
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import { summary, loadRules } from './lib.mjs';
+import { summary, loadRules } from './lib.ts';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -24,7 +24,7 @@ export async function main(metaUrl, job) {
     }
     return;
   }
-  const { listOpen, apply } = await import('./gh.mjs');
+  const { listOpen, apply } = await import('./gh.ts');
   const { issues, prs } = listOpen();
   const rules = await loadRules(today);
   const actions = await job.live({ today, rules, openIssues: issues, openPrs: prs, args });

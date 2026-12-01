@@ -2,7 +2,7 @@
 // Edits are limited to a rule's `status`, the `asOf` stamp and watch-hashes.json (see lib.editRuleText).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { calc, editRuleText, HASH_FILE, RULES_DIR } from './lib.mjs';
+import { calc, editRuleText, HASH_FILE, RULES_DIR } from './lib.ts';
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts });
 const gh = (...args) => run('gh', args);

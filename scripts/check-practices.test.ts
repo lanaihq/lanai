@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { check, loadedLines, CONTEXT_BUDGET_LINES } from './check-practices.mjs';
+import { check, loadedLines, CONTEXT_BUDGET_LINES } from './check-practices.ts';
 
 test('the repo satisfies its own practices', () => {
   assert.deepEqual(check(), []);

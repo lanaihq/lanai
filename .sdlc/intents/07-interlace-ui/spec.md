@@ -3,7 +3,7 @@
 ## Requirements
 
 - **R1** `vendor/interlace/` holds the CSS files with a banner `/* @interlace/ui <version> <path> */`.
-- **R2** `scripts/interlace-vendored.mjs` fetches each file from interlace `origin/main` (`git show` when a checkout is
+- **R2** `scripts/interlace-vendored.ts` fetches each file from interlace `origin/main` (`git show` when a checkout is
   present, else raw GitHub) and exits 1 on any byte difference.
 - **R3** Verify the CSS works without Tailwind; if it does not, open an interlace intent/PR and record it.
 - **R4** `docs/interlace-feedback.md` lists each upstream item with its link and state.

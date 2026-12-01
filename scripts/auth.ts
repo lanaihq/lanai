@@ -1,4 +1,4 @@
-// Sign-in gate checks (intent 05). `node scripts/auth.mjs` verifies; `--write` regenerates the domain array in auth/hook.sql.
+// Sign-in gate checks (intent 05). `node scripts/auth.ts` verifies; `--write` regenerates the domain array in auth/hook.sql.
 // Checks: hook.sql list == blocked-domains.txt; Apple/GitHub/X absent; RLS on every table; consent unticked and separate;
 // no secrets in the gate files.
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ export function generate(hook, listText) {
 export function problems(files) {
   const bad = [];
   const { hook, list, html, gateJs, migrations, config = '', terms = '' } = files;
-  if (generate(hook, list) !== hook) bad.push('auth/hook.sql domain list differs from auth/blocked-domains.txt (run: node scripts/auth.mjs --write)');
+  if (generate(hook, list) !== hook) bad.push('auth/hook.sql domain list differs from auth/blocked-domains.txt (run: node scripts/auth.ts --write)');
   if (!/before_user_created/.test(hook) || !/email_verified/.test(hook)) bad.push('auth/hook.sql must check email_verified in hook_before_user_created');
   if (!/grant execute on function public\.hook_before_user_created\(jsonb\) to supabase_auth_admin/.test(hook)) bad.push('hook.sql must grant execute to supabase_auth_admin');
 

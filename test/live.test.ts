@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { problems, check, TARGETS, HEADERS } from '../scripts/check-live.mjs';
+import { problems, check, TARGETS, HEADERS } from '../scripts/check-live.ts';
 
 const good = { 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'permissions-policy': 'camera=()', 'content-security-policy': "default-src 'self'; script-src 'self'; frame-ancestors 'none'" };
-const res = (o = {}) => ({ status: 200, body: `<title>${TARGETS[0].marker}</title>`, headers: new Headers({ ...good, ...o.headers }), ...o, ...(o.headers ? { headers: new Headers({ ...good, ...o.headers }) } : {}) });
+const res = (o: { headers?: Record<string, string>; [k: string]: unknown } = {}) => ({ status: 200, body: `<title>${TARGETS[0].marker}</title>`, headers: new Headers({ ...good, ...o.headers }), ...o, ...(o.headers ? { headers: new Headers({ ...good, ...o.headers }) } : {}) });
 
 test('a good response passes', () => assert.deepEqual(problems(TARGETS[0], res()), []));
 test('wrong marker fails', () => assert.match(problems(TARGETS[1], res()).join(), /marker not found/));

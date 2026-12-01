@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Evaluates .sdlc/bands/control-bands.json against the repo. Exit 1 on a breach.
 import { readFileSync } from 'node:fs';
-import { loadedLines } from './check-practices.mjs';
+import { loadedLines } from './check-practices.ts';
 
 const { bands } = JSON.parse(readFileSync('.sdlc/bands/control-bands.json', 'utf8'));
 const observed = { 'context-lines': loadedLines('CLAUDE.md') };

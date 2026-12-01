@@ -31,7 +31,7 @@ export function problems({ html, count, vercel }) {
   if (/document\.cookie|localStorage|sessionStorage|indexedDB/.test(code)) bad.push('count.js must not use cookies or browser storage');
   if (/\blocation\b|referrer|\.value\b|\.href\b|\bURL\b/.test(code)) bad.push('count.js must not read the URL or a field value');
   if (/\bfetch\(|XMLHttpRequest|new Image|WebSocket|EventSource/.test(code)) bad.push('count.js must send only through sendBeacon');
-  if ((code.match(/sendBeacon\(/g) || []).length !== 1 || !code.includes(HELPER)) bad.push('count.js must keep the one send helper as pinned in check-flow.mjs');
+  if ((code.match(/sendBeacon\(/g) || []).length !== 1 || !code.includes(HELPER)) bad.push('count.js must keep the one send helper as pinned in check-flow.ts');
   if (!code.includes('const id = crypto.randomUUID();')) bad.push('the id must be random per page load');
   if (!/LANAI_COUNT\s*!==\s*'1'/.test(code)) bad.push('count.js must stay off unless LANAI_COUNT is "1"');
   if (!code.includes('!e.isTrusted')) bad.push('count.js must ignore programmatic changes (isTrusted)');

@@ -1,7 +1,7 @@
 // The calculator's anonymous step counter (intent 10, spec R1–R2): each drift trips its own check:flow message.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { problems, load } from '../scripts/check-flow.mjs';
+import { problems, load } from '../scripts/check-flow.ts';
 
 const base = load();
 test('the committed calculator passes check:flow', () => assert.deepEqual(problems(base), []));
@@ -9,7 +9,7 @@ test('the committed calculator passes check:flow', () => assert.deepEqual(proble
 const on = (part, f) => (s) => ({ ...s, [part]: f(s[part]) });
 const hdr = (key, value) => on('vercel', (v) => ({ ...v, headers: v.headers.map((h) => ({ ...h, headers: h.headers.map((x) => (x.key === key ? { ...x, value } : x)) })) }));
 const csp = (f) => (s) => hdr('Content-Security-Policy', f(s.vercel.headers[0].headers.find((x) => x.key === 'Content-Security-Policy').value))(s);
-const cases = {
+const cases: Record<string, [(b: any) => any, RegExp]> = {
   'steps reordered': [on('html', (h) => h.replace('data-step="loan"', 'data-step="x"').replace('data-step="property"', 'data-step="loan"').replace('data-step="x"', 'data-step="property"')), /in that order/],
   'a step dropped': [on('html', (h) => h.replace(' data-step="closing"', '')), /in that order/],
   'count.js not loaded': [on('html', (h) => h.replace('<script src="count.js"></script>', '')), /load count\.js/],

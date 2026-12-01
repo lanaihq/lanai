@@ -14,7 +14,7 @@ export const DOCS = [
   { route: '/privacy', md: 'legal/privacy.md', title: 'Privacy Notice' },
 ];
 
-// Shared by every page. check-legal.mjs requires these exact strings (whitespace-normalised) on each page.
+// Shared by every page. check-legal.ts requires these exact strings (whitespace-normalised) on each page.
 export const FOOTER = '<footer><p>Estimates, not advice: every figure is an estimate for your own planning, not financial, tax or legal advice.</p>'
   + '<p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p></footer>';
 export const BANNER = '<aside class="draft-banner" role="note" data-callout="warning"><strong>DRAFT — needs attorney sign-off.</strong> The Terms and Privacy Notice are drafts until a Florida attorney reviews them.</aside>';
@@ -107,7 +107,7 @@ export function pages(root = ROOT) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lanai ${d.title}</title>
-<!-- Generated from ${d.md} by scripts/render-legal.mjs. Do not edit; run npm run build:legal. -->
+<!-- Generated from ${d.md} by scripts/render-legal.ts. Do not edit; run npm run build:legal. -->
 ${STYLE}
 </head>
 <body class="interlace-plain">

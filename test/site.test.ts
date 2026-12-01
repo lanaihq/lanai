@@ -1,7 +1,7 @@
 // lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { problems, load, line, CALCULATOR } from '../scripts/check-site.mjs';
+import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
 
 const { html, exists } = load();
 const bad = (h) => problems(h, exists);
@@ -55,7 +55,7 @@ for (const [name, mutate] of Object.entries(cases)) {
 }
 
 // Each drift from docs/messaging.md must trip its own check, not just any check.
-const drift = {
+const drift: Record<string, [(h: string) => string, RegExp]> = {
   'title drifts': [(h) => h.replace('<title>Lanai — what a home', '<title>Lanai — what a Florida home'), /<title> must be the tagline/],
   'headline drifts': [(h) => h.replace('<h1>What a home', '<h1>What a Florida home'), /<h1> must be the headline/],
   'description drops the market': [(h) => h.replace('Florida first."', '"'), /must name the market/],

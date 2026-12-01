@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- **R1** `scripts/render-legal.mjs` turns the two Markdown files into static HTML (headings, lists, tables, links only;
+- **R1** `scripts/render-legal.ts` turns the two Markdown files into static HTML (headings, lists, tables, links only;
   stdlib, no Markdown library) and is run by `npm run build:legal`; output committed.
 - **R2** Footer links on both apps; DRAFT banner while the version string contains "DRAFT".
 - **R3** Test: rendered HTML is up to date with the Markdown (re-render and diff).

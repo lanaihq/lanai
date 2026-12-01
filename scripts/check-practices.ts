@@ -12,7 +12,7 @@ const code = (p) =>
   read(p)
     .replace(/^\s*\/\*[\s\S]*?\*\//gm, '')
     .split('\n')
-    .map((l) => (p.endsWith('.mjs') ? l.replace(/^\s*\/\/.*$/, '') : l.replace(/(^|\s)#.*$/, '')))
+    .map((l) => (/\.(m?js|ts)$/.test(p) ? l.replace(/^\s*\/\/.*$/, '') : l.replace(/(^|\s)#.*$/, '')))
     .join('\n');
 
 // Lines Claude Code loads at session start: CLAUDE.md plus every `@path` it imports (one level).
@@ -65,6 +65,11 @@ const WANT_DEV = {
   'eslint-plugin-reliability': 5,
   'eslint-plugin-maintainability': 4,
   'eslint-plugin-operability': 5,
+  // TypeScript toolchain for scripts/tests (tsx runs .ts; tsc typechecks; the parser lets eslint read .ts).
+  tsx: 4,
+  typescript: null,
+  '@types/node': 24,
+  'typescript-eslint': null,
 };
 
 function assertDevDependencies(dev) {

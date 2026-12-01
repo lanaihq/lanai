@@ -17,7 +17,7 @@
 
 ## Design
 
-`scripts/check-practices.mjs` (stdlib only) asserts every file in R1–R5 exists and parses, and that CLAUDE.md plus its
+`scripts/check-practices.ts` (stdlib only) asserts every file in R1–R5 exists and parses, and that CLAUDE.md plus its
 imports is at most 200 lines. `ci:local` = `npm run lint && npm test && npm run check:practices`.
 
 ## Verification

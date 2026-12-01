@@ -1,10 +1,10 @@
 // check:auth must fail on each unfixed state (intent 05, rule 4: a check is proven to fail).
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const root = path.join(__dirname, '..');
+const root = path.join(import.meta.dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const base = () => ({
   hook: read('auth', 'hook.sql'), list: read('auth', 'blocked-domains.txt'), html: read('apps', 'florida-calculator', 'index.html'),
@@ -12,7 +12,7 @@ const base = () => ({
   terms: read('legal', 'terms.md'),
   migrations: fs.readdirSync(path.join(root, 'supabase', 'migrations')).map((f) => read('supabase', 'migrations', f)).join('\n'),
 });
-const load = () => import('../scripts/auth.mjs');
+const load = () => import('../scripts/auth.ts');
 
 test('the committed gate passes every check', async () => {
   const { problems } = await load();

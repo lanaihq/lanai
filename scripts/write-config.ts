@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'apps', 'florida-calculator', 'config.js');
-const env = {};
+const env: Record<string, string> = {};
 for (const k of ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'LANAI_PROVIDERS', 'LANAI_COUNT']) if (process.env[k]) env[k] = process.env[k];
 if ((env.SUPABASE_ANON_KEY || '').startsWith('sb_secret_') || /service_role/i.test(JSON.stringify(env)) || /"role"\s*:\s*"service_role"/.test(Buffer.from((env.SUPABASE_ANON_KEY || '').split('.')[1] || '', 'base64url').toString()))
   throw new Error('SUPABASE_ANON_KEY looks like a service_role key; refusing to write it into a public file');

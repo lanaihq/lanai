@@ -1,10 +1,13 @@
 // Nightly: does every rule's official page still contain its quoted phrase? Reports one `rule-drift` issue per rule.
 // plan(rules, today, fetched) is pure. fetched = { pages: {url: html | {error}}, openIssues: [{number, labels}] }.
-// CLI: node scripts/verify.mjs [--dry-run]   (dry-run reads test/fixtures/verify.json, prints the plan, checks `expect`)
-import { norm, dedupe } from './lib.mjs';
-import { main } from './cli.mjs';
+// CLI: node scripts/verify.ts [--dry-run]   (dry-run reads test/fixtures/verify.json, prints the plan, checks `expect`)
+import { norm, dedupe } from './lib.ts';
+import { main } from './cli.ts';
 
-export function plan(rules, today, fetched = {}) {
+// What the fetch step hands to plan(): page text (or an error) by URL, and last run's hashes.
+type Fetched = { pages?: Record<string, string | { error: string }>; hashes?: Record<string, { sha256: string; checkedOn: string }>; openIssues?: any[]; openPrs?: any[] };
+
+export function plan(rules, today, fetched: Fetched = {}) {
   const pages = new Map();
   const page = (url) => {
     if (!pages.has(url)) {
@@ -35,9 +38,9 @@ export function plan(rules, today, fetched = {}) {
 }
 
 export async function fetchPages(rules, get = fetchText) {
-  const pages = {};
-  for (const url of new Set(rules.filter((r) => r.verify).map((r) => r.verify.url))) {
-    try { pages[url] = await get(url); } catch (err) { pages[url] = { error: err.message }; }
+  const pages: Record<string, string | { error: string }> = {};
+  for (const url of new Set<string>(rules.filter((r) => r.verify).map((r) => r.verify.url))) {
+    try { pages[url] = await get(url); } catch (err) { pages[url] = { error: (err as Error).message }; }
   }
   return pages;
 }

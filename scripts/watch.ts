@@ -4,18 +4,21 @@
 // Quarterly (--manual): one issue listing every rule with no machine-checkable phrase, for a person to check by hand.
 // Hashing flags every edit to a page, even a typo fix; see design.md section 3 for the noise ceiling.
 // plan(rules, today, fetched) is pure. fetched = { pages: {url: html | {error}}, hashes: {url: {sha256}}, openIssues, openPrs }.
-// CLI: node scripts/watch.mjs [--dry-run | --manual]
+// CLI: node scripts/watch.ts [--dry-run | --manual]
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
-import { norm, dedupe, quarterOf, HASH_FILE } from './lib.mjs';
-import { main } from './cli.mjs';
+import { norm, dedupe, quarterOf, HASH_FILE } from './lib.ts';
+import { main } from './cli.ts';
 
 export const contentHash = (html) =>
   createHash('sha256').update(norm(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' '))).digest('hex');
 
 const urlKey = (url) => `watch:${createHash('sha1').update(url).digest('hex').slice(0, 10)}`;
 
-export function plan(rules, today, fetched = {}) {
+// What the fetch step hands to plan(): page text (or an error) by URL, and last run's hashes.
+type Fetched = { pages?: Record<string, string | { error: string }>; hashes?: Record<string, { sha256: string; checkedOn: string }>; openIssues?: any[]; openPrs?: any[] };
+
+export function plan(rules, today, fetched: Fetched = {}) {
   const old = fetched.hashes || {};
   const byUrl = new Map();
   for (const r of rules) if (r.watch && r.status !== 'failed') byUrl.set(r.watch, [...(byUrl.get(r.watch) || []), r]);
@@ -56,7 +59,7 @@ export function plan(rules, today, fetched = {}) {
 }
 
 // Rules a script cannot check: law or market practice with no `verify` phrase.
-export function planManual(rules, today, fetched = {}) {
+export function planManual(rules, today, fetched: Fetched = {}) {
   const q = quarterOf(today);
   const manual = rules.filter((r) => !r.verify && ['law', 'adopted-not-yet-effective', 'market-practice'].includes(r.status));
   if (!manual.length) return [];
@@ -72,10 +75,10 @@ export function planManual(rules, today, fetched = {}) {
 }
 
 async function fetchAll(rules) {
-  const { fetchText } = await import('./verify.mjs');
-  const pages = {};
-  for (const url of new Set(rules.filter((r) => r.watch).map((r) => r.watch))) {
-    try { pages[url] = await fetchText(url); } catch (err) { pages[url] = { error: err.message }; }
+  const { fetchText } = await import('./verify.ts');
+  const pages: Record<string, string | { error: string }> = {};
+  for (const url of new Set<string>(rules.filter((r) => r.watch).map((r) => r.watch))) {
+    try { pages[url] = await fetchText(url); } catch (err) { pages[url] = { error: (err as Error).message }; }
   }
   return pages;
 }

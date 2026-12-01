@@ -1,14 +1,15 @@
 // Terms and Privacy pages: rendered from legal/*.md, linked from every page, and consistent with the code.
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+import os from 'node:os';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(import.meta.dirname, '..');
 let L;
-const load = async () => (L ||= await import('../scripts/render-legal.mjs'));
+const load = async () => (L ||= await import('../scripts/render-legal.ts'));
 let C;
-const check = async () => (C ||= await import('../scripts/check-legal.mjs'));
+const check = async () => (C ||= await import('../scripts/check-legal.ts'));
 
 test('markdown converter: the subset the legal files use', async () => {
   const { renderMarkdown } = await load();
@@ -57,7 +58,7 @@ test('check:legal passes on the repo', async () => {
 });
 
 function tree(mutate) {
-  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'legal-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'legal-'));
   for (const f of ['legal/terms.md', 'legal/privacy.md', 'apps/florida-calculator/gate.js', 'apps/florida-calculator/index.html']) {
     fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
     fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
@@ -68,7 +69,7 @@ const edit = (dir, f, fn) => { const p = path.join(dir, f); fs.writeFileSync(p, 
 
 test('check:legal fails on a stale page, a missing footer, a provider mismatch and a missing banner', async () => {
   const { runChecks } = await check();
-  const cases = [
+  const cases: [string, RegExp, (d: any) => any][] = [
     ['stale', /stale/i, (d) => edit(d, 'legal/terms.md', (t) => t.replace('Version 0.1', 'Version 0.2'))],
     ['footer', /footer/i, (d) => edit(d, 'apps/florida-calculator/index.html', (t) => t.replace(/<footer[\s\S]*<\/footer>/, ''))],
     ['provider', /provider/i, (d) => edit(d, 'apps/florida-calculator/gate.js', (t) => t.replace("label: 'LinkedIn'", "label: 'Okta'"))],

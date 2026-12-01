@@ -2,10 +2,10 @@
 
 ## Requirements
 
-- **R1** `scripts/verify.mjs`, `scripts/calendar.mjs`, `scripts/watch.mjs`, each with `--dry-run` that reads
+- **R1** `scripts/verify.ts`, `scripts/calendar.ts`, `scripts/watch.ts`, each with `--dry-run` that reads
   `test/fixtures/` and prints JSON of the issues/PRs it would open.
 - **R2** Workflows call them with `gh` using `GITHUB_TOKEN`; issues deduped by a `rule:<id>` label.
-- **R3** `calendar.mjs --check` exits 1 if any rule passes an `effective` or `sunset` date without a matching rules
+- **R3** `calendar.ts --check` exits 1 if any rule passes an `effective` or `sunset` date without a matching rules
   change.
 - **R4** Tests cover: drift found, no drift, 30-day warning, day-of PR, hash change, dedupe.
 

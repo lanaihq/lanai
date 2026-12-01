@@ -5,7 +5,7 @@
 // apps/florida-calculator/app.css and reads Interlace tokens only.
 //
 // Usage:
-//   node scripts/interlace-vendored.mjs [--write] [<interlace clone>]
+//   node scripts/interlace-vendored.ts [--write] [<interlace clone>]
 //
 // Source of truth: `git show origin/main:<path>` in the clone (argument or INTERLACE_CLONE) when given,
 // else raw.githubusercontent.com. Run `git fetch origin` in the clone first so origin/main is current.
@@ -152,7 +152,7 @@ async function main() {
   if (failures.length) {
     console.error(
       "\nThese files do not match Interlace main. Never edit them here; a change belongs in Interlace.\n" +
-        "Refresh with `node scripts/interlace-vendored.mjs --write`.\n\n" +
+        "Refresh with `node scripts/interlace-vendored.ts --write`.\n\n" +
         failures.map((f) => `  vendor/interlace/${f}`).join("\n"),
     );
     process.exit(1);

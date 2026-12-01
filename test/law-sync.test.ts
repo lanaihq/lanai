@@ -1,11 +1,11 @@
 // The law-sync jobs only report. These tests call each pure plan() directly (no network, no gh).
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const fx = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', n), 'utf8'));
-const load = (n) => import(`../scripts/${n}.mjs`);
+const fx = (n) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', n), 'utf8'));
+const load = (n) => import(`../scripts/${n}.ts`);
 
 test('verify: a drifted phrase opens one rule-drift issue; an unchanged page and a rule with no phrase do not', async () => {
   const { plan } = await load('verify');
