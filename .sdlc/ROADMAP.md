@@ -21,7 +21,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 13  | [Florida law inventory](intents/13-law-inventory/)        | `npm test && npm run check:law-inventory`              | Spec approval, LegiScan key, professional sign-off |
 | 14  | [Estimate for a specific Home](intents/14-home-estimate/) | `npm test && npm run check:home`                       | Spec approval, county data terms                   |
 | 15  | [Accounts and saved Homes](intents/15-accounts/)          | set in its spec                                        | Supabase Auth setup, privacy sign-off              |
-| 16  | [Consent and privacy v2](intents/16-consent/)             | `npm run check:legal`                                  | Attorney sign-off                                  |
+| 16  | [Consent and privacy v2](intents/16-consent/)             | `npm run check:consent -- --signed`                    | Counsel named, attorney sign-off                   |
 | 17  | [Rules package and MCP server](intents/17-rules-mcp/)     | set in its spec                                        | npm publish                                        |
 | 18  | [Hosted API and billing](intents/18-hosted-api/)          | `npm test && npm run check:api`                        | Lanai LLC, Stripe, attorney sign-off               |
 | 19  | [Guide workspace](intents/19-guide-workspace/)            | set in its spec                                        | Pricing                                            |
