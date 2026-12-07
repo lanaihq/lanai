@@ -14,9 +14,11 @@ export function listOpen() {
   return { issues, prs };
 }
 
+// Every scheduled check files under `post-submit` too, so the FAST-CI scout finds it (FAST-CI.md, post-submit).
 function applyIssue(a) {
-  for (const l of a.labels) gh('label', 'create', l, '--force', '--description', 'law-sync');
-  gh('issue', 'create', '--title', a.title, '--body', a.body, ...a.labels.flatMap((l) => ['--label', l]));
+  const labels = [...a.labels, 'post-submit'];
+  for (const l of labels) gh('label', 'create', l, '--force', '--description', 'law-sync');
+  gh('issue', 'create', '--title', a.title, '--body', a.body, ...labels.flatMap((l) => ['--label', l]));
 }
 
 function applyPr(a) {

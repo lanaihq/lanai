@@ -11,6 +11,8 @@
     "check:interlace": "tsx scripts/interlace-vendored.ts",
     "check:site": "tsx scripts/check-site.ts",
     "check:live": "tsx scripts/check-live.ts",
+    "check:vrt": "bash vrt/run.sh",
+    "vrt:update": "bash vrt/run.sh --update-snapshots",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "tsx scripts/check-practices.ts",
     "ci:local": "npm run lint && npm run typecheck && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset",
@@ -43,5 +45,9 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
-  }
+  },
+  "browserslist": [
+    "defaults",
+    "iOS >= 16"
+  ]
 }
