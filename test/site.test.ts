@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
 
-const { html, exists, vercel } = load();
-const bad = (h, v = vercel) => problems(h, exists, v);
+const { html, exists, vercel, engagement } = load();
+const bad = (h, v = vercel, e = engagement) => problems(h, exists, v, e);
 
 test('the committed page passes check:site', () => {
   assert.deepEqual(bad(html), []);
@@ -14,7 +14,10 @@ test('the committed page passes check:site', () => {
 test('the page has one h1, a main, a footer with Terms and Privacy, and the calculator CTA', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
-  assert.ok(html.includes(`<a class="cta" href="${CALCULATOR}">`));
+  assert.ok(html.includes(`href="${CALCULATOR}"`));
+  // ENG-2 (interlace engagement doctrine): one primary CTA per view, and it is the R8 price question.
+  assert.equal((html.match(/data-cta="primary"/g) || []).length, 1);
+  assert.match(html, /<form[^>]*class="ask"[\s\S]*<button[^>]*data-cta="primary"[\s\S]*<\/form>/);
   assert.match(html, /<footer>[\s\S]*href="\/terms"[\s\S]*href="\/privacy"[\s\S]*<\/footer>/);
 });
 
@@ -33,6 +36,12 @@ test('npm run check:site runs every check on the committed site', () => {
   assert.match(execFileSync(process.execPath, ['--import', 'tsx', 'scripts/check-site.ts'], { encoding: 'utf8' }), /check:site ok/);
 });
 
+test('ENGAGEMENT.md must declare the activation event and the primary CTA (ENG-2, ENG-8)', () => {
+  assert.match(bad(html, vercel, '').join(), /ENGAGEMENT\.md/);
+  assert.match(bad(html, vercel, engagement.replace(/^- \*\*Activation event:\*\*.*$/m, '')).join(), /Activation event/);
+  assert.match(bad(html, vercel, engagement.replace(/^- \*\*Primary CTA:\*\*.*$/m, '')).join(), /Primary CTA/);
+});
+
 test('/terms and /privacy resolve to the rendered legal pages', () => {
   assert.ok(exists('/terms') && exists('/privacy'));
   assert.ok(!exists('/missing'));
@@ -44,7 +53,8 @@ const cases = {
   'image without alt': (h) => h.replace('</main>', '<img src="/x.png"></main>'),
   'broken internal link': (h) => h.replace('href="/privacy"', 'href="/privacy-nope"'),
   'calculator link removed': (h) => h.replace(CALCULATOR, 'https://example.com'),
-  'calculator link not primary': (h) => h.replace('class="cta" ', ''),
+  'no primary CTA': (h) => h.replace(' data-cta="primary"', ''),
+  'a second primary CTA': (h) => h.replace(`<a href="${CALCULATOR}">`, `<a class="cta" data-cta="primary" href="${CALCULATOR}">`),
   'footer without Terms': (h) => h.replace('<a href="/terms">Terms</a> · ', ''),
   'disclaimer removed': (h) => h.replace('Estimates, not advice', 'Hello'),
   'tracker script': (h) => h.replace('</head>', '<script src="https://www.googletagmanager.com/gtag/js"></script></head>'),
@@ -54,7 +64,7 @@ const cases = {
   'stylesheet link with href first': (h) => h.replace('</head>', '<link href="https://fonts.example/f.css" rel="stylesheet"></head>'),
   'protocol-relative image': (h) => h.replace('</main>', '<img src="//t.example/p.gif" alt=""></main>'),
   'look-alike calculator host': (h) => h.replace('</main>', '<a href="https://calculator.florida.lanai.homes.evil.example">x</a></main>'),
-  'cta only in the footer': (h) => h.replace('<a class="cta" href="https://calculator.florida.lanai.homes">', '<a href="https://calculator.florida.lanai.homes">').replace('<p><a href="/terms">', '<p><a class="cta" href="https://calculator.florida.lanai.homes">Go</a> <a href="/terms">'),
+  'primary CTA only in the footer': (h) => h.replace(' data-cta="primary"', '').replace('<p><a href="/terms">', '<p><a data-cta="primary" href="/terms">'),
   'unexpected external link': (h) => h.replace('</main>', '<a href="https://evil.example">x</a></main>'),
   'empty link text': (h) => h.replace('</main>', '<a href="/terms"></a></main>'),
   'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
