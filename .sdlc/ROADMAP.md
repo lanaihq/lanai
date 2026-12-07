@@ -4,30 +4,31 @@ Opened 2026-11-29. Definition of done (Ofri, 2026-11-29): calculator.florida.lan
 lanai.homes shows what Lanai offers, and the repo runs on the Interlace practices and UI. Umbrella design:
 [design.md](design.md). Since 2026-12-06 intents 12 and on serve [GOALS.md](GOALS.md).
 
-| #   | Intent                                                | Check                                                  | Needs a human                      |
-| --- | ----------------------------------------------------- | ------------------------------------------------------ | ---------------------------------- |
-| 01  | [Interlace practices](intents/01-repo-practices/)     | `npm run ci:local`                                     | Merge                              |
-| 02  | [Engine port](intents/02-engine-port/)                | `npm test`                                             | Merge                              |
-| 03  | [Law sync GitHub Actions](intents/03-law-sync/)       | `npm test && npm run check:law-sync`                   | Merge                              |
-| 04  | [Every number explained](intents/04-explanations/)    | `npm test`                                             | Merge                              |
-| 05  | [Teaser and full report](intents/05-report-gate/)     | `npm test && npm run check:auth`                       | OAuth apps, secrets, merge         |
-| 06  | [Terms and Privacy pages](intents/06-legal-pages/)    | `npm test && npm run check:legal`                      | Attorney sign-off, merge           |
-| 07  | [Interlace UI](intents/07-interlace-ui/)              | `npm run check:interlace`                              | Interlace PR reviews, merge        |
-| 08  | [lanai.homes landing page](intents/08-landing-page/)  | `npm test && npm run check:site`                       | Merge                              |
-| 09  | [Live deploy](intents/09-deploy/)                     | `npm run check:live`                                   | Nameservers, parking redirect      |
-| 10  | [A calculator people finish](intents/10-guided-flow/) | `npm test && npm run check:site && npm run check:flow` | Spec approval, privacy sign-off    |
-| 11  | [Looks like a product](intents/11-visual-quality/)    | set in its spec                                        | Spec approval, screenshot sign-off |
-| 12  | [Practices and goals](intents/12-practices-goals/)    | `npm run check:practices && npm run check:vrt`         | Goals sign-off, VRT baselines      |
-| 13  | [Florida law inventory](intents/13-law-inventory/)    | set in its spec                                        | Spec approval                      |
-| 14  | [Estimate for a specific Home](intents/14-home-estimate/) | set in its spec                                    | Spec approval                      |
-| 15  | [Accounts and saved Homes](intents/15-accounts/)      | set in its spec                                        | Supabase Auth setup, privacy sign-off |
-| 16  | [Consent and privacy v2](intents/16-consent/)         | `npm run check:legal`                                  | Attorney sign-off                  |
-| 17  | [Rules package and MCP server](intents/17-rules-mcp/) | set in its spec                                        | npm publish                        |
-| 18  | [Hosted API and billing](intents/18-hosted-api/)      | set in its spec                                        | Lanai LLC, Stripe account          |
-| 19  | [Guide workspace](intents/19-guide-workspace/)        | set in its spec                                        | Pricing                            |
-| 20  | [Blind lead cards](intents/20-blind-leads/)           | set in its spec                                        | Attorney sign-off, pricing         |
-| 21  | [Accuracy loop](intents/21-accuracy-loop/)            | set in its spec                                        | Privacy sign-off                   |
-| 22  | [Demand data](intents/22-demand-data/)                | set in its spec                                        | Attorney sign-off                  |
+| #   | Intent                                                    | Check                                                  | Needs a human                         |
+| --- | --------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------- |
+| 01  | [Interlace practices](intents/01-repo-practices/)         | `npm run ci:local`                                     | Merge                                 |
+| 02  | [Engine port](intents/02-engine-port/)                    | `npm test`                                             | Merge                                 |
+| 03  | [Law sync GitHub Actions](intents/03-law-sync/)           | `npm test && npm run check:law-sync`                   | Merge                                 |
+| 04  | [Every number explained](intents/04-explanations/)        | `npm test`                                             | Merge                                 |
+| 05  | [Teaser and full report](intents/05-report-gate/)         | `npm test && npm run check:auth`                       | OAuth apps, secrets, merge            |
+| 06  | [Terms and Privacy pages](intents/06-legal-pages/)        | `npm test && npm run check:legal`                      | Attorney sign-off, merge              |
+| 07  | [Interlace UI](intents/07-interlace-ui/)                  | `npm run check:interlace`                              | Interlace PR reviews, merge           |
+| 08  | [lanai.homes landing page](intents/08-landing-page/)      | `npm test && npm run check:site`                       | Merge                                 |
+| 09  | [Live deploy](intents/09-deploy/)                         | `npm run check:live`                                   | Nameservers, parking redirect         |
+| 10  | [A calculator people finish](intents/10-guided-flow/)     | `npm test && npm run check:site && npm run check:flow` | Spec approval, privacy sign-off       |
+| 11  | [Looks like a product](intents/11-visual-quality/)        | set in its spec                                        | Spec approval, screenshot sign-off    |
+| 12  | [Practices and goals](intents/12-practices-goals/)        | `npm run check:practices && npm run check:vrt`         | Goals sign-off, VRT baselines         |
+| 13  | [Florida law inventory](intents/13-law-inventory/)        | set in its spec                                        | Spec approval                         |
+| 14  | [Estimate for a specific Home](intents/14-home-estimate/) | set in its spec                                        | Spec approval                         |
+| 15  | [Accounts and saved Homes](intents/15-accounts/)          | set in its spec                                        | Supabase Auth setup, privacy sign-off |
+| 16  | [Consent and privacy v2](intents/16-consent/)             | `npm run check:legal`                                  | Attorney sign-off                     |
+| 17  | [Rules package and MCP server](intents/17-rules-mcp/)     | set in its spec                                        | npm publish                           |
+| 18  | [Hosted API and billing](intents/18-hosted-api/)          | set in its spec                                        | Lanai LLC, Stripe account             |
+| 19  | [Guide workspace](intents/19-guide-workspace/)            | set in its spec                                        | Pricing                               |
+| 20  | [Blind lead cards](intents/20-blind-leads/)               | set in its spec                                        | Attorney sign-off, pricing            |
+| 21  | [Accuracy loop](intents/21-accuracy-loop/)                | set in its spec                                        | Privacy sign-off                      |
+| 22  | [Demand data](intents/22-demand-data/)                    | set in its spec                                        | Attorney sign-off                     |
+| 23  | [Verified data](intents/23-verified-data/)                | set in its spec                                        | Attorney sign-off                     |
 
 Order: each `sdlc/<slug>` branch stacks on the one before. The loop (`next.mjs lanaihq/lanai 01-… 09-…`) does one agent
 step per pass and commits a progress note, so any session can resume from git. Until the human merges, the domains alias
