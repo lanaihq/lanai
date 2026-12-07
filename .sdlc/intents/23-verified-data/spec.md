@@ -1,6 +1,6 @@
 # Spec — Verified data
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR3
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR3
 and KR5 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0003](../../../docs/adr/0003-buyer-data.md). Builds on
 intents 15, 16, 21 and 22. Terms: Buyer, Home, Estimate, Loan Estimate, Closing Disclosure, Demand data
 ([GLOSSARY.md](../../../GLOSSARY.md)).

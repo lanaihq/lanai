@@ -1,6 +1,6 @@
 # Spec — Buyer hooks
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR2,
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR2,
 KR4 and KR6 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0003](../../../docs/adr/0003-buyer-data.md) (no
 trackers). Terms: Buyer, Estimate, Confirmed Estimate, Citation ([GLOSSARY.md](../../../GLOSSARY.md)).
 

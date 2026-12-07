@@ -1,6 +1,6 @@
 # Spec — Report evals
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR1
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR1
 and KR3 in [../../GOALS.md](../../GOALS.md). Builds on intents 13 (Law inventory) and 21 (closings). Terms: Estimate,
 Cost line, Citation, Law version, Source fingerprint, Verified date, Reviewer, Closing Disclosure, Cash to close,
 Accuracy ([GLOSSARY.md](../../../GLOSSARY.md)).

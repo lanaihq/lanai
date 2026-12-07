@@ -1,6 +1,6 @@
 # Intent — lanai.homes and the calculator look like a product
 
-**Status:** proposed · **Opened:** 2026-11-30 · **Owner:** `@ofri-peretz` · Asked by Ofri in chat on 2026-11-30 ("the
+**Status:** approved · **Opened:** 2026-11-30 · **Owner:** `@ofri-peretz` · Asked by Ofri in chat on 2026-11-30 ("the
 entire interlace UI doesn't look good enough in lanai.homes"). Umbrella design: [../../design.md](../../design.md).
 
 ## What is wanted

@@ -1,6 +1,6 @@
 # Spec — Estimate for a specific Home
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR2
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR2
 in [../../GOALS.md](../../GOALS.md). Builds on intent 13's Law inventory. Terms: Home, Estimate, Confirmed Estimate,
 Cost line, Citation, Property appraiser, Just value, Assessed value, Taxable value, Millage, Homestead exemption,
 Non-ad valorem assessment, HOA, Condominium association ([GLOSSARY.md](../../../GLOSSARY.md)).

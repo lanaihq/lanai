@@ -1,6 +1,6 @@
 # Spec — lanai.homes and the calculator look like a product
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR2
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR2
 and KR6 in [../../GOALS.md](../../GOALS.md). Terms: Buyer, Estimate, Cost line, Citation, Cash to close, Monthly
 total, Teaser, Step ([GLOSSARY.md](../../../GLOSSARY.md)).
 
