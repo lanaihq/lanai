@@ -48,6 +48,9 @@ function checkContext(errors) {
   if (!/^@AGENTS\.md\s*$/m.test(read("CLAUDE.md")))
     errors.push("CLAUDE.md must import @AGENTS.md");
   const n = loadedLines("CLAUDE.md");
+  // One language: the agent is pointed at GLOSSARY.md (DDD, the domain-modeling skill).
+  if (!existsSync("GLOSSARY.md") || !read("CLAUDE.md").includes("GLOSSARY.md"))
+    errors.push("GLOSSARY.md must exist and CLAUDE.md must point to it");
   if (n > CONTEXT_BUDGET_LINES)
     errors.push(
       `CLAUDE.md plus imports is ${n} lines, budget ${CONTEXT_BUDGET_LINES}`,
@@ -78,6 +81,26 @@ function checkMeta(errors) {
     errors.push(".sdlc/checklist.yaml has no items");
   if (!existsSync(".sdlc/intents") || readdirSync(".sdlc/intents").length === 0)
     errors.push(".sdlc/intents is empty");
+}
+
+// Goals are measured or they are slogans: every key result row names a metric, baseline, target and date.
+// Every roadmap row links an intent folder that holds its intent.md, so the roadmap cannot outrun the intents.
+function checkGoals(errors) {
+  if (exists(errors, ".sdlc/GOALS.md")) {
+    // Row layout: | KRn | metric | baseline | target | date |
+    const rows = read(".sdlc/GOALS.md")
+      .split("\n")
+      .filter((l) => /^\|\s*KR\d+/.test(l))
+      .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+    if (!rows.length) errors.push(".sdlc/GOALS.md has no KR rows");
+    for (const [kr, ...cells] of rows)
+      if (cells.length < 4 || cells.slice(0, 4).some((c) => !c || /^-+$/.test(c)))
+        errors.push(`.sdlc/GOALS.md ${kr} needs metric, baseline, target and date`);
+  }
+  if (!existsSync(".sdlc/ROADMAP.md")) return;
+  for (const [, dir] of read(".sdlc/ROADMAP.md").matchAll(/\]\((intents\/[^)]+?)\/?\)/g))
+    if (!existsSync(`.sdlc/${dir}/intent.md`))
+      errors.push(`ROADMAP.md links ${dir} without an intent.md`);
 }
 
 const WANT_DEV = {
@@ -115,8 +138,12 @@ function checkPackage(errors) {
     for (const s of ["test", "lint", "ci:local", "check:practices"])
       if (!p.scripts?.[s]) throw new Error(`no script ${s}`);
     // Every local check runs before push. Network checks run in CI only: check:live probes the deployed
-    // domains, check:interlace compares against Interlace's main branch.
-    const online = ["check:live", "check:interlace"];
+    // domains, check:interlace compares against Interlace's main branch. check:vrt needs browsers and Linux
+    // baselines, so it runs in its own CI job (vrt.yml), like the other two.
+    const online = ["check:live", "check:interlace", "check:vrt"];
+    // One browser target for every frontend check (VRT engines, lint compat): browserslist in package.json.
+    if (!Array.isArray(p.browserslist) || !p.browserslist.length)
+      throw new Error("package.json needs a browserslist array");
     const runs = (s) =>
       new RegExp(`npm run ${s}(?![\\w:-])`).test(p.scripts["ci:local"]);
     const missed = Object.keys(p.scripts).filter(
@@ -196,6 +223,7 @@ function checkWorkflows(errors) {
     "hooks",
     "claude-code-review",
     "control-bands",
+    "vrt",
   ])
     exists(errors, `.github/workflows/${f}.yml`);
   const wf = (n) =>
@@ -232,11 +260,21 @@ export function check() {
     ".nvmrc",
     ".github/CODEOWNERS",
     ".github/pull_request_template.md",
+    // Planning skills (hookset init --claude): settle a plan, its terms and its decisions before code.
+    ...["plan", "grilling", "grill-me", "grill-with-docs", "domain-modeling"].map(
+      (s) => `.claude/skills/${s}/SKILL.md`,
+    ),
   ])
     exists(errors, f);
+  if (
+    existsSync(".github/pull_request_template.md") &&
+    !read(".github/pull_request_template.md").includes("hookset:pr-checklist v1")
+  )
+    errors.push("pull_request_template.md must carry the hookset PR checklist");
   for (const step of [
     checkContext,
     checkMeta,
+    checkGoals,
     checkPackage,
     checkLint,
     checkHooks,
