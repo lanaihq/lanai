@@ -103,6 +103,29 @@ function checkGoals(errors) {
       errors.push(`ROADMAP.md links ${dir} without an intent.md`);
 }
 
+// Every file that says **Needs professional sign-off** has a row in the register, so no open legal question
+// lives only in the file that raised it. Lines restating the rule itself ("legal text is ...") do not count.
+export const SIGN_OFFS = "docs/legal/sign-offs.md";
+export function unregisteredSignOffs(files, register) {
+  return files.filter(
+    ({ path, text }) =>
+      path !== SIGN_OFFS &&
+      text
+        .split("\n")
+        .some((l) => l.includes("Needs professional sign-off") && !/legal text|carry/i.test(l)) &&
+      !register.includes(`\`${path}\``),
+  ).map((f) => f.path);
+}
+function checkSignOffs(errors) {
+  const files = execFileSync("git", ["grep", "-l", "Needs professional sign-off"], { encoding: "utf8" })
+    .split("\n")
+    .filter((p) => p && !p.startsWith("scripts/check-practices"))
+    .map((path) => ({ path, text: read(path) }));
+  const register = existsSync(SIGN_OFFS) ? read(SIGN_OFFS) : "";
+  for (const p of unregisteredSignOffs(files, register))
+    errors.push(`${p} says Needs professional sign-off but has no row in ${SIGN_OFFS}`);
+}
+
 const WANT_DEV = {
   eslint: 9,
   oxlint: null,
@@ -279,6 +302,7 @@ export function check() {
     checkLint,
     checkHooks,
     checkWorkflows,
+    checkSignOffs,
   ])
     step(errors);
   return errors;
