@@ -27,6 +27,11 @@ products sell what it learns. Each one is built on data and leaves people's iden
 The law text stays free; the products charge for computation, freshness and reach. Prices are `(hypothesis)` until
 someone pays: Guide tiers $29, $79 and $299 a month are tested with pre-orders before intent 19 is built.
 
+The end state (Ofri, 2026-12-06): win the best-verified Florida home-cost data while building a base of paying
+customers, until a portal such as Zillow would rather buy Lanai than rebuild it. What a buyer pays for is what portals
+lack: costs verified against real documents and closings (intent 23), law kept current with its Citations
+(intents 13 and 17), and Buyers who consented to every use of their data (ADR 0003).
+
 ## Key results
 
 `npm run check:practices` fails if a row lacks a metric, baseline, target or date. Targets marked `(hypothesis)` are
