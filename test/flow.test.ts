@@ -31,6 +31,12 @@ const cases: Record<string, [(b: any) => any, RegExp]> = {
   'programmatic changes counted': [on('count', (c) => c.replace(' || !e.isTrusted', '')), /isTrusted/],
   'rewrite missing': [on('vercel', (v) => ({ ...v, rewrites: [] })), /\/ingest rewrite/],
   'posthog in CSP': [csp((v) => v.replace("connect-src 'self'", "connect-src 'self' https://us.i.posthog.com")), /CSP must not name posthog/],
+  'price param ignored': [on('app', (a) => a.replace("new URLSearchParams(location.search).get('price')", "null")), /read after DEFAULTS/],
+  'price read but not used': [on('app', (a) => a.replace("$('price').value = askedPrice;", 'void 0;')), /must fill the price/],
+  'price not bounded': [on('app', (a) => a.replace('askedPrice > 0 && askedPrice < 1e9', 'askedPrice')), /0 < price < 1e9/],
+  'price kept in the URL': [on('app', (a) => a.replace(/history\.replaceState\(/, 'void (')), /drop \?price=/],
+  'price read before the saved inputs': [on('app', (a) => { const line = a.split('\n').find((l) => l.includes(".get('price')")); return a.replace(line + '\n', '').replace('try { restore(', line + '\ntry { restore('); }), /after DEFAULTS and the saved inputs/],
+  'price read before DEFAULTS': [on('app', (a) => { const line = a.split('\n').find((l) => l.includes(".get('price')")); return a.replace(line + '\n', '').replace('const DEFAULTS', line + '\nconst DEFAULTS'); }), /after DEFAULTS/],
   'referrer sent': [hdr('Referrer-Policy', 'strict-origin-when-cross-origin'), /no-referrer/],
 };
 for (const [name, [mutate, re]] of Object.entries(cases)) {
