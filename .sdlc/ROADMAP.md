@@ -28,6 +28,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 20  | [Blind lead cards](intents/20-blind-leads/)               | set in its spec                                        | Attorney sign-off, pricing                         |
 | 21  | [Accuracy loop](intents/21-accuracy-loop/)                | set in its spec                                        | Privacy sign-off                                   |
 | 22  | [Demand data](intents/22-demand-data/)                    | set in its spec                                        | Attorney sign-off                                  |
+| 23  | [Verified data](intents/23-verified-data/)                | set in its spec                                        | Attorney sign-off                                  |
 
 Order: each `sdlc/<slug>` branch stacks on the one before. The loop (`next.mjs lanaihq/lanai 01-… 09-…`) does one agent
 step per pass and commits a progress note, so any session can resume from git. Until the human merges, the domains alias
