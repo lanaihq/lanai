@@ -20,7 +20,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 12  | [Practices and goals](intents/12-practices-goals/)        | `npm run check:practices && npm run check:vrt`         | Goals sign-off, VRT baselines         |
 | 13  | [Florida law inventory](intents/13-law-inventory/)        | set in its spec                                        | Spec approval                         |
 | 14  | [Estimate for a specific Home](intents/14-home-estimate/) | set in its spec                                        | Spec approval                         |
-| 15  | [Accounts and saved Homes](intents/15-accounts/)          | set in its spec                                        | Supabase Auth setup, privacy sign-off |
+| 15  | [Accounts and saved Homes](intents/15-accounts/)          | `npm test && npm run check:accounts`                   | Supabase Auth setup, privacy sign-off |
 | 16  | [Consent and privacy v2](intents/16-consent/)             | `npm run check:legal`                                  | Attorney sign-off                     |
 | 17  | [Rules package and MCP server](intents/17-rules-mcp/)     | set in its spec                                        | npm publish                           |
 | 18  | [Hosted API and billing](intents/18-hosted-api/)          | set in its spec                                        | Lanai LLC, Stripe account             |
