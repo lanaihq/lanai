@@ -12,13 +12,13 @@ export const ORDER = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
 export const LIMITS = { mainWords: 60, legendWords: 12, choices: 6, labelWords: 4 };
 
 const untag = (s) => s.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ');
-export const words = (s) => untag(s).split(/\s+/).filter((w) => /\w/.test(w)).length;
+export const words = (s) => untag(s).split(/\s/).filter((w) => /\w/.test(w)).length;
 
 export function steps(html) {
   return [...html.matchAll(/<fieldset\b([^>]*\bclass="step"[^>]*)>([\s\S]*?)<\/fieldset>/g)].map(([, attrs, body]) => ({
     id: /\bdata-step="([^"]*)"/.exec(attrs)?.[1] ?? '',
-    legends: [...body.matchAll(/<legend\b[^>]*>([\s\S]*?)<\/legend>/g)].map((m) => m[1]),
-    labels: [...body.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g), ...body.matchAll(/<button\b[^>]*\bname="[^"]*"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => m[1]),
+    legends: [...body.matchAll(/<legend\b[^>]*>[\s\S]*?<\/legend>/g)].map((m) => m[0]),
+    labels: [...body.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/g), ...body.matchAll(/<button\b[^>]*\bname="[^"]*"[^>]*>[\s\S]*?<\/button>/g)].map((m) => m[0]),
     answers: [...body.matchAll(/<input\b[^>]*\btype="(?:radio|checkbox)"[^>]*>/g)].map((m) => [/\bname="([^"]*)"/.exec(m[0])?.[1], /\bvalue="([^"]*)"/.exec(m[0])?.[1]]),
   }));
 }
