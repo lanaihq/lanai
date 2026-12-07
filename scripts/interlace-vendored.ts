@@ -44,12 +44,7 @@ export const FILES = [
 ];
 
 // File -> { pr, ref }: taken from an open Interlace pull request before it merged. Delete the entry once main has it.
-export const AHEAD = {
-  "page/plain.css": {
-    pr: "https://github.com/ofri-peretz/interlace/pull/342",
-    ref: "feat/ui-plain-html-baseline",
-  },
-};
+export const AHEAD = {};
 
 const args = process.argv.slice(2);
 const write = args.includes("--write");
