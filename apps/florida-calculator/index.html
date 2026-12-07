@@ -16,13 +16,64 @@
 <header class="hero">
   <p class="eyebrow">Florida home costs</p>
   <h1>What will this home really cost you?</h1>
-  <p class="lede">Five short questions. Your monthly payment and cash to close update as you answer, and every number is explained with the Florida law behind it.</p>
+  <p class="lede">Six quick questions, one tap each. Then your monthly payment and cash to close, with the Florida law behind every number.</p>
 </header>
 <noscript><p>This calculator needs JavaScript. The formulas and sources are in the <a href="https://github.com/lanaihq/lanai">repository</a>.</p></noscript>
 
+<form id="q" class="steps" method="get" autocomplete="off">
+  <fieldset class="step" data-step="q1">
+    <legend>What is the home's price?</legend>
+    <label><input type="radio" name="q1" value="300000"> $300k</label>
+    <label><input type="radio" name="q1" value="400000"> $400k</label>
+    <label><input type="radio" name="q1" value="500000"> $500k</label>
+    <label><input type="radio" name="q1" value="750000"> $750k</label>
+    <label><input type="radio" name="q1" value="1000000"> $1M</label>
+    <label>Type a price <input type="number" name="q1price" min="1" inputmode="numeric"></label>
+    <button type="submit">Next</button>
+  </fieldset>
+  <fieldset class="step" data-step="q2">
+    <legend>Will this be your main home?</legend>
+    <label><input type="radio" name="q2" value="yes"> Yes, I'll live there</label>
+    <label><input type="radio" name="q2" value="no"> No, second home</label>
+  </fieldset>
+  <fieldset class="step" data-step="q3">
+    <legend>Which county is it in?</legend>
+    <label><input type="radio" name="q3" value="miami-dade"> Miami-Dade</label>
+    <label><input type="radio" name="q3" value="broward"> Broward</label>
+    <label><input type="radio" name="q3" value="palm-beach"> Palm Beach</label>
+    <label><input type="radio" name="q3" value="hillsborough"> Hillsborough</label>
+    <label><input type="radio" name="q3" value="orange"> Orange</label>
+    <label><input type="radio" name="q3" value="other"> Another county</label>
+    <select name="q3c" class="other-county" aria-label="County"><option value="">Pick a county</option><option value="alachua">Alachua</option><option value="baker">Baker</option><option value="bay">Bay</option><option value="bradford">Bradford</option><option value="brevard">Brevard</option><option value="broward">Broward</option><option value="calhoun">Calhoun</option><option value="charlotte">Charlotte</option><option value="citrus">Citrus</option><option value="clay">Clay</option><option value="collier">Collier</option><option value="columbia">Columbia</option><option value="desoto">DeSoto</option><option value="dixie">Dixie</option><option value="duval">Duval</option><option value="escambia">Escambia</option><option value="flagler">Flagler</option><option value="franklin">Franklin</option><option value="gadsden">Gadsden</option><option value="gilchrist">Gilchrist</option><option value="glades">Glades</option><option value="gulf">Gulf</option><option value="hamilton">Hamilton</option><option value="hardee">Hardee</option><option value="hendry">Hendry</option><option value="hernando">Hernando</option><option value="highlands">Highlands</option><option value="hillsborough">Hillsborough</option><option value="holmes">Holmes</option><option value="indian-river">Indian River</option><option value="jackson">Jackson</option><option value="jefferson">Jefferson</option><option value="lafayette">Lafayette</option><option value="lake">Lake</option><option value="lee">Lee</option><option value="leon">Leon</option><option value="levy">Levy</option><option value="liberty">Liberty</option><option value="madison">Madison</option><option value="manatee">Manatee</option><option value="marion">Marion</option><option value="martin">Martin</option><option value="miami-dade">Miami-Dade</option><option value="monroe">Monroe</option><option value="nassau">Nassau</option><option value="okaloosa">Okaloosa</option><option value="okeechobee">Okeechobee</option><option value="orange">Orange</option><option value="osceola">Osceola</option><option value="palm-beach">Palm Beach</option><option value="pasco">Pasco</option><option value="pinellas">Pinellas</option><option value="polk">Polk</option><option value="putnam">Putnam</option><option value="st-johns">St. Johns</option><option value="st-lucie">St. Lucie</option><option value="santa-rosa">Santa Rosa</option><option value="sarasota">Sarasota</option><option value="seminole">Seminole</option><option value="sumter">Sumter</option><option value="suwannee">Suwannee</option><option value="taylor">Taylor</option><option value="union">Union</option><option value="volusia">Volusia</option><option value="wakulla">Wakulla</option><option value="walton">Walton</option><option value="washington">Washington</option></select>
+  </fieldset>
+  <fieldset class="step" data-step="q4">
+    <legend>How much will you put down?</legend>
+    <label><input type="radio" name="q4" value="3.5"> 3.5%</label>
+    <label><input type="radio" name="q4" value="5"> 5%</label>
+    <label><input type="radio" name="q4" value="10"> 10%</label>
+    <label><input type="radio" name="q4" value="20"> 20%</label>
+    <label><input type="radio" name="q4" value="unsure"> Not sure</label>
+  </fieldset>
+  <fieldset class="step" data-step="q5">
+    <legend>What kind of home is it?</legend>
+    <label><input type="radio" name="q5" value="house"> House</label>
+    <label><input type="radio" name="q5" value="condo"> Condo or townhouse</label>
+  </fieldset>
+  <fieldset class="step" data-step="q6">
+    <legend>Do any of these apply to you?</legend>
+    <label><input type="checkbox" name="q6" value="senior"> 65 or older</label>
+    <label><input type="checkbox" name="q6" value="vet"> Disabled veteran</label>
+    <label><input type="checkbox" name="q6" value="disabled"> Disabled</label>
+    <label><input type="checkbox" name="q6" value="widow"> Widow or widower</label>
+    <label><input type="checkbox" name="q6" value="responder"> Disabled first responder</label>
+    <label><input type="checkbox" name="q6" value="none"> None</label>
+    <button type="submit" data-variant="primary">See my numbers</button>
+  </fieldset>
+</form>
+
 <div class="flow">
 <form id="f" autocomplete="off">
-  <details name="step" data-step="loan" open>
+  <details name="step" data-section="loan" open>
     <summary><span class="num">1</span><span class="q">The home and your loan</span><span class="state"></span></summary>
     <label class="ask">What is the home's price? <span class="money"><input type="number" id="price" value="500000" min="0" step="1000" inputmode="numeric"></span></label>
     <label>How much will you put down? <span><input type="number" id="down" class="short" value="20" min="0" step="any">
@@ -34,7 +85,7 @@
     </details>
     <button type="button" class="next" data-variant="primary">Next: where is the home?</button>
   </details>
-  <details name="step" data-step="property">
+  <details name="step" data-section="property">
     <summary><span class="num">2</span><span class="q">Where is the home?</span><span class="state"></span></summary>
     <label class="ask">ZIP code <input type="text" id="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 33139"></label>
     <label>County <select id="county"></select></label>
@@ -46,7 +97,7 @@
     </details>
     <button type="button" class="next" data-variant="primary">Next: will you live there?</button>
   </details>
-  <details name="step" data-step="homestead">
+  <details name="step" data-section="homestead">
     <summary><span class="num">3</span><span class="q">Will this be your main home?</span><span class="state"></span></summary>
     <label class="ask">Main home (homestead) <select id="homestead"><option value="1">Yes, I'll live there</option><option value="0">No, second home or rental</option></select></label>
     <label>Florida resident since <input type="date" id="residentSince"></label>
@@ -66,7 +117,7 @@
     </details>
     <button type="button" class="next" data-variant="primary">Next: monthly costs</button>
   </details>
-  <details name="step" data-step="monthly">
+  <details name="step" data-section="monthly">
     <summary><span class="num">4</span><span class="q">What else will you pay each month?</span><span class="state"></span></summary>
     <label class="ask">HOA or condo fee ($/month) <input type="number" id="hoa" value="800" min="0" step="10"></label>
     <label>Home insurance ($/month) <input type="number" id="insurance" value="150" min="0" step="10"></label>
@@ -76,7 +127,7 @@
     </details>
     <button type="button" class="next" data-variant="primary">Next: closing</button>
   </details>
-  <details name="step" data-step="closing">
+  <details name="step" data-section="closing">
     <summary><span class="num">5</span><span class="q">Closing fees you've been quoted</span><span class="state"></span></summary>
     <label class="ask">Lender, appraisal, recording and escrow fees ($) <input type="number" id="otherFees" value="6000" min="0" step="100"></label>
     <p class="hint">Florida's taxes and title insurance are worked out for you. This is everything else on your quote.</p>
@@ -94,6 +145,10 @@
   </div>
   <p hidden><button type="button" id="t-next"></button></p>
   <p class="hint" id="t-assumed"></p>
+  <div id="teaser" hidden>
+    <p class="hint" id="t-quick"></p>
+    <p class="teaser"><button type="button" data-variant="primary" data-go="gate">Save this Home</button> <button type="button" data-go="report">See every line</button> <button type="button" data-go="advanced">Fine-tune</button></p>
+  </div>
   <p class="hint">Estimates, not financial, tax or legal advice. We are not a lender or a mortgage broker.</p>
 </aside>
 </div>
@@ -138,6 +193,8 @@
 <script src="gate.js"></script>
 <script src="config.js"></script>
 <script src="count.js"></script>
+<script src="quick.js"></script>
+<script src="steps.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
