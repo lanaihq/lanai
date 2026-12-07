@@ -88,6 +88,9 @@ const cases = {
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
   'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
+test('a tag between words still reads as a space: "As<br>seen" is a testimonial', () => {
+  assert.deepEqual(bad(html.replace('</main>', '<p>As<br>seen on TV.</p></main>')), ['looks like an invented stat or testimonial']);
+});
 for (const [name, mutate] of Object.entries(cases)) {
   test(`check:site fails when: ${name}`, () => {
     const mutated = mutate(html);

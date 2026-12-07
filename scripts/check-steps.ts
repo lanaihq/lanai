@@ -65,7 +65,7 @@ export function load(root = ROOT) {
   };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bad = problems(load());
   if (bad.length) { console.error('check:steps failed\n- ' + bad.join('\n- ')); process.exit(1); }
   console.log('check:steps ok');
