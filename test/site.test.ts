@@ -2,7 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { problems, load, line, CALCULATOR, ROOT } from '../scripts/check-site.ts';
 
 const { html, exists, vercel, engagement } = load();
 const bad = (h, v = vercel, e = engagement) => problems(h, exists, v, e);
@@ -37,9 +40,25 @@ test('npm run check:site runs every check on the committed site', () => {
 });
 
 test('ENGAGEMENT.md must declare the activation event and the primary CTA (ENG-2, ENG-8)', () => {
-  assert.match(bad(html, vercel, '').join(), /ENGAGEMENT\.md/);
+  assert.match(engagement, /Primary CTA/, 'load() reads apps/site/ENGAGEMENT.md');
+  assert.match(bad(html, vercel, '').join(), /ENGAGEMENT\.md is missing/);
   assert.match(bad(html, vercel, engagement.replace(/^- \*\*Activation event:\*\*.*$/m, '')).join(), /Activation event/);
   assert.match(bad(html, vercel, engagement.replace(/^- \*\*Primary CTA:\*\*.*$/m, '')).join(), /Primary CTA/);
+});
+
+test('the calculator link may end with a slash', () => {
+  assert.deepEqual(bad(html.replaceAll(`href="${CALCULATOR}"`, `href="${CALCULATOR}/"`)), []);
+});
+
+test('load() reports a missing ENGAGEMENT.md as empty, so check:site names it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lanai-site-'));
+  try {
+    fs.mkdirSync(path.join(root, 'apps/site'), { recursive: true });
+    for (const f of ['index.html', 'vercel.json']) fs.copyFileSync(path.join(ROOT, 'apps/site', f), path.join(root, 'apps/site', f));
+    assert.equal(load(root).engagement, '');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('/terms and /privacy resolve to the rendered legal pages', () => {
@@ -52,9 +71,6 @@ const cases = {
   'no main': (h) => h.replace('<main>', '<div>').replace('</main>', '</div>'),
   'image without alt': (h) => h.replace('</main>', '<img src="/x.png"></main>'),
   'broken internal link': (h) => h.replace('href="/privacy"', 'href="/privacy-nope"'),
-  'calculator link removed': (h) => h.replace(CALCULATOR, 'https://example.com'),
-  'no primary CTA': (h) => h.replace(' data-cta="primary"', ''),
-  'a second primary CTA': (h) => h.replace(`<a href="${CALCULATOR}">`, `<a class="cta" data-cta="primary" href="${CALCULATOR}">`),
   'footer without Terms': (h) => h.replace('<a href="/terms">Terms</a> · ', ''),
   'disclaimer removed': (h) => h.replace('Estimates, not advice', 'Hello'),
   'tracker script': (h) => h.replace('</head>', '<script src="https://www.googletagmanager.com/gtag/js"></script></head>'),
@@ -104,6 +120,9 @@ const drift: Record<string, [(h: string) => string, RegExp]> = {
   'title drifts': [(h) => h.replace('<title>Lanai — what a home', '<title>Lanai — what a Florida home'), /<title> must be the tagline/],
   'headline drifts': [(h) => h.replace('<h1>What a home', '<h1>What a Florida home'), /<h1> must be the headline/],
   'description drops the market': [(h) => h.replace('Florida first."', '"'), /must name the market/],
+  'calculator link removed': [(h) => h.replaceAll(`href="${CALCULATOR}"`, 'href="/terms"'), /missing the link to/],
+  'no primary CTA': [(h) => h.replace(' data-cta="primary"', ''), /data-cta="primary", found 0/],
+  'a second primary CTA': [(h) => h.replace(`<a href="${CALCULATOR}">`, `<a class="cta" data-cta="primary" href="${CALCULATOR}">`), /data-cta="primary", found 2/],
   'description drops the promise': [(h) => h.replace('what a home really costs each', 'what a Florida home costs each'), /tagline's promise/],
 };
 for (const [name, [mutate, re]] of Object.entries(drift)) {
