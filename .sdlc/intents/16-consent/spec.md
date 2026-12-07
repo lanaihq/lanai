@@ -1,6 +1,6 @@
 # Spec — Consent and privacy v2
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR4
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR4
 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0003](../../../docs/adr/0003-buyer-data.md). Terms: Buyer, Guide,
 Estimate, Teaser, Full report, Closing Disclosure, Blind lead card, Demand data ([GLOSSARY.md](../../../GLOSSARY.md)).
 

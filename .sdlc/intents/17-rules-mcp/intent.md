@@ -1,6 +1,6 @@
 # Intent — Rules package and MCP server
 
-**Status:** proposed · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR5 in [../../GOALS.md](../../GOALS.md).
+**Status:** approved · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR5 in [../../GOALS.md](../../GOALS.md).
 
 ## What is wanted
 

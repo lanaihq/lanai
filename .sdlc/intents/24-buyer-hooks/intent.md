@@ -1,6 +1,6 @@
 # Intent — Buyer hooks
 
-**Status:** proposed · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR2, KR4 and KR6 in [../../GOALS.md](../../GOALS.md).
+**Status:** approved · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR2, KR4 and KR6 in [../../GOALS.md](../../GOALS.md).
 
 ## What is wanted
 

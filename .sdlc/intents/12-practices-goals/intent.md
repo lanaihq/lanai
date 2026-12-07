@@ -1,6 +1,6 @@
 # Intent — Interlace practices, goals and VRT
 
-**Status:** proposed · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR7 in [../../GOALS.md](../../GOALS.md).
+**Status:** approved · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR7 in [../../GOALS.md](../../GOALS.md).
 
 ## What is wanted
 

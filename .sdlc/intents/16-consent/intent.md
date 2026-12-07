@@ -1,6 +1,6 @@
 # Intent — Consent and privacy v2
 
-**Status:** proposed · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR4 in [../../GOALS.md](../../GOALS.md).
+**Status:** approved · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR4 in [../../GOALS.md](../../GOALS.md).
 
 ## What is wanted
 

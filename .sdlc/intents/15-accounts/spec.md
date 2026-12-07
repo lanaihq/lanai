@@ -1,6 +1,6 @@
 # Spec — Accounts and saved Homes
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR4
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR4
 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0003](../../../docs/adr/0003-buyer-data.md),
 [ADR 0004](../../../docs/adr/0004-auth-billing.md). Builds on intent 05 (sign-in gate) and intent 16 (consent). Terms:
 Buyer, Guide, Home, Estimate, Teaser, Full report ([GLOSSARY.md](../../../GLOSSARY.md)).

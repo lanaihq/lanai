@@ -1,6 +1,6 @@
 # Spec — Blind lead cards
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR5
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR5
 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0003](../../../docs/adr/0003-buyer-data.md) rule 1 (blind cards,
 identity only on the Buyer's click). Builds on intents 15, 16 and 19. Terms: Buyer, Guide, Blind lead card, Estimate
 ([GLOSSARY.md](../../../GLOSSARY.md)).

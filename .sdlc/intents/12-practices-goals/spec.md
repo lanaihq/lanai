@@ -1,6 +1,6 @@
 # Spec — Interlace practices, goals and VRT
 
-**Status:** proposed 2026-12-07, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR7 in
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR7 in
 [../../GOALS.md](../../GOALS.md). Terms: Buyer, Guide, Estimate, Cost line ([GLOSSARY.md](../../../GLOSSARY.md)).
 
 Most of the intent is on main already: the grill-me, grill-with-docs, plan and domain-modeling skills, `GLOSSARY.md`,

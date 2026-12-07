@@ -1,6 +1,6 @@
 # Intent — Every Florida law that touches a Home's cost
 
-**Status:** proposed · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR1 in [../../GOALS.md](../../GOALS.md).
+**Status:** approved · **Opened:** 2026-12-06 · **Owner:** `@ofri-peretz` · Serves KR1 in [../../GOALS.md](../../GOALS.md).
 
 ## What is wanted
 
