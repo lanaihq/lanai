@@ -55,3 +55,13 @@ _Avoid_: lead (implies contact details are sold).
 **Demand data**: counts of Estimates grouped by area, price band, Home type and Buyer origin, released only for groups of
 at least 10 Buyers.
 _Avoid_: user data, buyer data.
+
+**Session law**: an act the Legislature passed, numbered by year and chapter (`ch. 2026-239`) in the Laws of Florida.
+It amends statutes and states its own effective date.
+_Avoid_: new law (says nothing about when it applies).
+
+**Rule notice**: a Florida Administrative Register notice about an agency rule: development, proposed rule, change or
+withdrawal. A filed rule takes effect 20 days after filing unless it names a later date.
+
+**TRIM**: Truth in Millage, the yearly process in which each taxing authority proposes, hears and adopts its millage.
+The TRIM notice is the first place a Buyer sees next year's tax.

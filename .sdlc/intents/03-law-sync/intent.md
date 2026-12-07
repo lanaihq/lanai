@@ -7,7 +7,7 @@
 
 Scheduled workflows keep every rule current without a person remembering to look: `verify.yml` (nightly phrase check,
 one `rule-drift` issue per rule), `calendar.yml` (daily; an issue 30 days before an `effective` or `sunset` date and a
-PR on the day), `watch.yml` (weekly page-hash diff into `rules/watch-hashes.json`, `law-watch` issues), and a quarterly
+PR on the day), `watch.yml` (daily page-hash diff, weekly until 2026-12-06, into `rules/watch-hashes.json`, `law-watch` issues), and a quarterly
 issue for each manual rule.
 
 ## Why now

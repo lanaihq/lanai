@@ -5,7 +5,10 @@ grill-with-docs is adapted from the skill of that name in <https://github.com/ma
 
 grill-me, grilling and domain-modeling are vendored from
 <https://github.com/mattpocock/skills> at commit c31e1691f9d22911b0819d8bf8e4624fdf190a9f. Changes: one
-provenance comment, and a `text` language on three code fences so markdownlint passes. License:
+provenance comment, and a `text` language on three code fences so markdownlint passes.
+
+teach is vendored from `skills/productivity/teach/` in the same repository at commit
+3e16bfae7f8810fc16e49adce5e7fe0773c79762. Changes: one provenance comment, and Prettier formatting. License:
 
 ```text
 MIT License
