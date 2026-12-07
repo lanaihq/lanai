@@ -6,6 +6,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: write
 concurrency:
   group: verify
   cancel-in-progress: false
@@ -20,6 +21,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
-      - run: node scripts/verify.ts
+      - run: node scripts/verify.ts | tee /tmp/verify.out
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Dispatch Scout
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if grep -qE 'issue:(create|comment):[a-z-]+\+data-refresh' /tmp/verify.out; then
+            gh workflow run scout.yml --repo "$GITHUB_REPOSITORY"
+          fi

@@ -11,7 +11,7 @@ test('verify: a drifted phrase opens one rule-drift issue; an unchanged page and
   const { plan } = await load('verify');
   const f = fx('verify.json');
   const got = plan(f.rules, f.today, { ...f, openIssues: [] });
-  assert.deepEqual(got.filter((a) => a.rule === 'drifted').map((a) => [a.op, a.labels]), [['create', ['rule-drift', 'rule:drifted']]]);
+  assert.deepEqual(got.filter((a) => a.rule === 'drifted').map((a) => [a.op, a.labels]), [['create', ['rule-drift', 'data-refresh', 'rule:drifted']]]);
   assert.ok(!got.some((a) => a.rule === 'steady' || a.rule === 'manual-only'));
   assert.equal(plan(f.rules.filter((r) => r.id === 'steady'), f.today, f).length, 0, 'no drift, no issue');
   const down = plan(f.rules.slice(0, 1), f.today, { pages: { 'https://example.test/a': { error: 'HTTP 503' } } });

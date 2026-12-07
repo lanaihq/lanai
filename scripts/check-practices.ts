@@ -3,6 +3,10 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const { validate } = createRequire(import.meta.url)("../apps/florida-calculator/test/schema-validate.js");
+const RULES = "apps/florida-calculator/rules";
 
 export const CONTEXT_BUDGET_LINES = 200;
 
@@ -290,6 +294,28 @@ function checkWorkflows(errors) {
     errors.push("evals/ has no *.eval.json case");
 }
 
+// Spec 26: every Data source cites its law, is public, and says how it is read.
+export function sourceErrors(file, schema = json(`${RULES}/schema.json`)) {
+  const errors = validate({ ...schema, $ref: "#/$defs/sourcesFile" }, file).map((e) => `sources.json ${e}`);
+  for (const s of file.sources || [])
+    if (!s.extract === !s.hash) errors.push(`sources.json ${s.id}: needs exactly one of extract or hash`);
+  return errors;
+}
+
+// Scout holds the Claude token: no event an outsider can raise may start it, and it never sees the DB.
+export function scoutErrors(text) {
+  const errors = [];
+  const on = text.match(/^on:(.*)\n((?:[ \t].*\n|\n)*)/m);
+  if (!on || on[1].trim()) errors.push("scout.yml: `on:` must be a block of schedule and workflow_dispatch only");
+  else
+    for (const [, key] of on[2].matchAll(/^  ([\w-]+):/gm))
+      if (key !== "schedule" && key !== "workflow_dispatch") errors.push(`scout.yml: trigger ${key} is not allowed`);
+  if (text.includes("LANAI_REFRESH_DB_URL")) errors.push("scout.yml: must not reference LANAI_REFRESH_DB_URL");
+  return errors;
+}
+const checkScout = (errors) => errors.push(...scoutErrors(read(".github/workflows/scout.yml")));
+const checkSources = (errors) => errors.push(...sourceErrors(json(`${RULES}/sources.json`)));
+
 export function check() {
   const errors = [];
   for (const f of [
@@ -321,6 +347,8 @@ export function check() {
     checkHooks,
     checkWorkflows,
     checkSignOffs,
+    checkSources,
+    checkScout,
   ])
     step(errors);
   return errors;

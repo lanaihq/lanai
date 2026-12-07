@@ -1,0 +1,65 @@
+{
+  "$comment": "Non-statute Data sources (spec 26). Public pages only; a confidential source needs a keyed hash and its own spec. refresh.ts reads `extract` (one capture group, matched on lowercased page text) or `hash` (whole page).",
+  "sources": [
+    {
+      "id": "hb7031e-2026",
+      "url": "https://www.flsenate.gov/Session/Bill/2026E/7031E",
+      "citation": "HB 7031-E (2026), ch. 2026-239, Laws of Fla.",
+      "asOf": "2026-12-07",
+      "rules": ["hb7031e-2026"],
+      "extract": "chapter no\\.\\s*\\[?(\\d{4}-\\d+)",
+      "public": true,
+      "cadence": "weekly"
+    },
+    {
+      "id": "estoppel-cap",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.116.html",
+      "citation": "s. 718.116(8)(f), F.S.",
+      "asOf": "2026-12-07",
+      "rules": [],
+      "extract": "estoppel certificate, which may not exceed (\\$\\d[\\d,]*\\d.{0,300}?additional fee of \\$\\d[\\d,]*\\d.{0,200}?may not exceed \\$\\d[\\d,]*\\d)",
+      "public": true,
+      "cadence": "weekly"
+    },
+    {
+      "id": "citizens-pif",
+      "url": "https://www.citizensfla.com/policies-in-force",
+      "citation": "s. 627.351(6), F.S.; Citizens Property Insurance Corp., Policies in Force page",
+      "asOf": "2026-12-07",
+      "rules": [],
+      "extract": "policies in force as of ([a-z]+ \\d{1,2}, \\d{4}: [\\d,]+)",
+      "public": true,
+      "cadence": "weekly"
+    },
+    {
+      "id": "condo-records-1021",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.111.html",
+      "citation": "s. 718.111(12)(g)1., F.S.; HB 1021 (2024)",
+      "asOf": "2026-12-07",
+      "rules": [],
+      "extract": "managing a condominium with (\\d+) or more units",
+      "public": true,
+      "cadence": "weekly"
+    },
+    {
+      "id": "oir-cancellations",
+      "url": "https://www.floir.gov/property-casualty/market-overview",
+      "citation": "s. 624.307, F.S.; Florida OIR, Property & Casualty Market Overview page",
+      "asOf": "2026-12-07",
+      "rules": [],
+      "extract": "hash",
+      "public": true,
+      "cadence": "weekly"
+    },
+    {
+      "id": "stellar-vendor-fee",
+      "url": "https://www.stellarmls.com/data-delivery",
+      "citation": "Stellar MLS, Data Delivery page (publisher page, market practice)",
+      "asOf": "2026-12-07",
+      "rules": [],
+      "extract": "a fee of (\\$\\d[\\d,]*) per product annually",
+      "public": true,
+      "cadence": "weekly"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "today": "2026-12-07",
+  "canary": "CANARY-CONFIDENTIAL-7f3a",
+  "sources": [
+    { "id": "fee-changed", "url": "https://example.test/fee", "citation": "s. 1(8)(a), F.S.", "asOf": "2026-12-01", "rules": ["estoppel"], "extract": "exceed (\\$[\\d,]+)", "public": true, "cadence": "weekly" },
+    { "id": "units-same", "url": "https://example.test/units", "citation": "s. 2(12)(g), F.S.", "asOf": "2026-12-01", "rules": ["records"], "extract": "(\\d+) or more units", "public": true, "cadence": "weekly" },
+    { "id": "pif-open", "url": "https://example.test/pif", "citation": "s. 3(6), F.S.", "asOf": "2026-12-01", "rules": ["citizens"], "extract": "([\\d,]+) policies", "public": true, "cadence": "weekly" },
+    { "id": "rate-open", "url": "https://example.test/rate", "citation": "s. 4, F.S.", "asOf": "2026-12-01", "rules": ["nonrenewal"], "extract": "rate ([\\d.]+%)", "public": true, "cadence": "weekly" },
+    { "id": "secret-feed", "url": "https://example.test/secret", "citation": "private feed", "asOf": "2026-12-01", "rules": ["estoppel"], "extract": "value (\\S+)", "public": false, "cadence": "weekly", "note": "CANARY-CONFIDENTIAL-7f3a" }
+  ],
+  "pages": {
+    "https://example.test/fee": "<p>The fee may not exceed $300 for a certificate.</p>",
+    "https://example.test/units": "<p>An association with 25 or more units must post</p>",
+    "https://example.test/pif": "<p>Citizens has 9,000 policies in force</p>",
+    "https://example.test/rate": "<p>The nonrenewal rate 3.1% this quarter</p>",
+    "https://example.test/secret": "<p>value CANARY-CONFIDENTIAL-7f3a</p>"
+  },
+  "state": {
+    "fee-changed": { "sha256": "7f4a734166303543fab10934c4d0c6dc1286d984e668b62a6f866adc722989c4", "value": "$250", "checkedOn": "2026-11-30" },
+    "units-same": { "sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569", "value": "25", "checkedOn": "2026-11-30" },
+    "pif-open": { "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "value": "8,000", "checkedOn": "2026-11-30" },
+    "rate-open": { "sha256": "0000000000000000000000000000000000000000000000000000000000000001", "value": "2.9%", "checkedOn": "2026-11-30" },
+    "secret-feed": { "sha256": "0000000000000000000000000000000000000000000000000000000000000002", "value": "CANARY-CONFIDENTIAL-7f3a", "checkedOn": "2026-11-30" }
+  },
+  "openIssues": [
+    { "number": 11, "state": "open", "labels": ["data-refresh", "source:pif-open", "sha:339fc4339b43"] },
+    { "number": 12, "state": "open", "labels": ["data-refresh", "source:rate-open", "sha:aaaaaaaaaaaa"] }
+  ],
+  "expect": [
+    "issue:create:data-refresh+source:fee-changed",
+    "issue:skip:data-refresh+source:pif-open",
+    "issue:comment:data-refresh+source:rate-open"
+  ]
+}
