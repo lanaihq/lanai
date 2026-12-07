@@ -1,6 +1,6 @@
 # Spec — a calculator people finish
 
-**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Phase 1 (R1, R2, R9) built. R4–R7 built 2026-12-01 ahead of the R3 baseline (the counter waits on the attorney; decision logged); R8 next. Intent: [intent.md](intent.md).
+**Status:** approved by Ofri in chat on 2026-11-30 ("Approve spec 10"). Built: R1, R2, R9 (phase 1), R4–R7 (2026-12-01) and R8 (2026-12-07). R3 (the counting deploy with the form/steps baseline) waits on the attorney: row 3 of [docs/legal/sign-offs.md](../../../docs/legal/sign-offs.md); counting stays off until then. Intent: [intent.md](intent.md).
 
 ## Requirements
 
