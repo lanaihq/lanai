@@ -139,3 +139,25 @@ test('rule ids fit in a GitHub label (rule:<id> <= 50 chars)', async () => {
   const { loadRules } = await load('lib');
   for (const r of await loadRules('2026-11-30')) assert.ok(`rule:${r.id}`.length <= 50, r.id);
 });
+
+// Spec 26: verify and watch issues carry the five data-refresh fields, run link included.
+test('verify and watch issue bodies carry the five fields and the run link', async () => {
+  const { fields } = await import('../scripts/lib.ts');
+  const v = await load('verify');
+  const rule = { id: 'r', title: 'R', citation: 's. 1', verify: { url: 'https://example.test/v', phrase: 'Fee is $5' } };
+  const tail = '\n\nRead the page, then update the rule (value, `fetchedOn`, quoted phrase) in a PR, or fix the phrase if only the wording moved. This job never edits a rule.';
+  const [gone] = v.plan([rule], '2026-12-07', { pages: { 'https://example.test/v': 'nothing' }, runUrl: 'R1' });
+  assert.equal(gone.body, fields({ url: 'https://example.test/v', citation: 's. 1', change: '"Fee is $5" → not on the page', rules: ['r'], checkedOn: '2026-12-07', runUrl: 'R1' }) + tail);
+  const [down] = v.plan([rule], '2026-12-07', { pages: { 'https://example.test/v': { error: 'HTTP 503' } } });
+  assert.equal(down.body, fields({ url: 'https://example.test/v', citation: 's. 1', change: '"Fee is $5" → page unreachable (HTTP 503)', rules: ['r'], checkedOn: '2026-12-07' }) + tail);
+
+  const w = await load('watch');
+  const url = 'https://example.test/w';
+  const cited = [{ id: 'a', citation: 'c1', watch: url, status: 'law' }, { id: 'b', citation: 'c2', watch: url, status: 'law' }];
+  const sha = w.contentHash('<p>new</p>');
+  const [issue] = w.plan(cited, '2026-12-07', { pages: { [url]: '<p>new</p>' }, hashes: { [url]: { sha256: 'abcdef0123456789', checkedOn: 'x' } }, runUrl: 'R2' });
+  assert.equal(issue.labels[1], 'data-refresh');
+  assert.equal(issue.match[1], 'data-refresh');
+  assert.equal(issue.body, fields({ url, citation: 'c1; c2', change: `page hash abcdef012345 → ${sha.slice(0, 12)}`, rules: ['a', 'b'], checkedOn: '2026-12-07', runUrl: 'R2' })
+    + '\n\nRead what changed. If a rule is affected, update it in a PR; this job never edits a rule. Merging the hash PR acknowledges the change.');
+});

@@ -33,7 +33,7 @@ export function dedupe(actions, { openIssues = [], openPrs = [] } = {}) {
 
 // One line per action, used by the --dry-run fixtures to assert what a run would do.
 // The five fields every data-refresh issue carries (spec 26). Callers pass only allowlisted public values.
-export const fields = ({ url, citation, change, rules, checkedOn, runUrl }) =>
+export const fields = ({ url, citation, change, rules, checkedOn, runUrl = undefined }) =>
   [`- **Source:** ${url}`, `- **Citation:** ${citation}`, `- **Old → new:** ${change}`,
     `- **Affected rules:** ${rules.map((r) => `\`${r}\``).join(', ') || 'none'}`, `- **Checked on:** ${checkedOn}`,
     ...(runUrl ? [`- **Run:** ${runUrl}`] : [])].join('\n');

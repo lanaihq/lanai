@@ -50,3 +50,31 @@ for (const [name, mutate] of Object.entries(cases)) {
     assert.ok(problems(mutate(base())).length > 0);
   });
 }
+
+// Every create form the lanai_ prefix rule reads, so a narrower pattern fails here (intent 26 touched it).
+const strays = {
+  'create table stray_t (id int)': 'stray_t',
+  'CREATE  TABLE  IF  NOT  EXISTS  public.stray_t (id int)': 'stray_t',
+  'create or replace function public.stray_f() returns int': 'stray_f',
+  'create  or  replace  function stray_f()': 'stray_f',
+  'create policy stray_p on public.lanai_scenarios': 'stray_p',
+  'create index stray_i on public.lanai_scenarios (id)': 'stray_i',
+  'create  unique  index stray_i on public.lanai_scenarios (id)': 'stray_i',
+  'create trigger stray_tr before insert on public.lanai_scenarios': 'stray_tr',
+  'create table "stray_q" (id int)': 'stray_q',
+  'create table lanaix.stray_s (id int)': 'stray_s',
+  'create\ttable\tstray_w (id int)': 'stray_w',
+};
+for (const [stmt, name] of Object.entries(strays)) {
+  test(`check:auth names the unprefixed object in: ${stmt}`, async () => {
+    const { problems } = await load();
+    const f = base();
+    assert.ok(problems({ ...f, migrations: `${f.migrations}\n${stmt};` }).includes(`${name} must start with lanai_`));
+  });
+}
+test('check:auth accepts an object in the private lanai schema', async () => {
+  const { problems } = await load();
+  const f = base();
+  const bad = problems({ ...f, migrations: `${f.migrations}\ncreate table lanai.kept (id int);\ncreate index lanai_kept_idx on lanai.kept (id);` });
+  assert.ok(!bad.some((m) => m.startsWith('kept ')), bad.join('\n'));
+});

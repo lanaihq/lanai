@@ -56,9 +56,11 @@ export function plan(sources, today, fetched: any = {}) {
     });
   }
   const q = quarterOf(today);
+  // Stryker disable next-line NumericLiteral: equivalent, an unrecorded source is 1 or 2 misses either way, under MISS_LIMIT
   for (const id of unreachable.filter((i) => (misses[i] || 0) + 1 >= MISS_LIMIT)) {
     const src = sources.find((s) => s.id === id);
     const line = `- [ ] Data source \`${id}\` could not be read ${MISS_LIMIT} runs in a row (${today}): ${src.url}`;
+    // Stryker disable next-line ArrayDeclaration: equivalent, planManual of a non-rule string returns [] like planManual([])
     const base = planManual(fetched.rules || [], today)[0];
     actions.push({
       kind: 'issue',
@@ -74,15 +76,15 @@ export function plan(sources, today, fetched: any = {}) {
   return Object.assign(dedupe(actions, fetched), { unreachable });
 }
 
+// Stryker disable next-line StringLiteral: equivalent, JSON.parse reads a Buffer as UTF-8 too
 const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : d);
 
 async function live({ today, rules, openIssues, openPrs, args }) {
   const { fetchText } = await import('./verify.ts');
   const { sources } = readJson(SOURCES_FILE, { sources: [] });
   const pages = {};
-  for (const s of sources) {
-    try { pages[s.url] ??= await fetchText(s.url); } catch (err) { pages[s.url] = { error: (err as Error).message }; }
-  }
+  // Stryker disable next-line ArrowFunction: equivalent, read() treats null and undefined alike as unreachable
+  for (const url of new Set<string>(sources.map((s) => s.url))) pages[url] = await fetchText(url).catch(() => null);
   const state = readJson(STATE_FILE, {});
   if (args.includes('--baseline')) {
     for (const s of sources) {
