@@ -88,6 +88,9 @@ const cases = {
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
   'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
+test('an unmarked price is named by its first 40 characters, even with a space after the $', () => {
+  assert.deepEqual(bad(html.replace('</main>', '<p>Full report $ 19 per month, billed yearly, cancel any time you like.</p></main>')), ['price without "(hypothesis)": $ 19 per month, billed yearly, cancel an']);
+});
 test('a tag between words still reads as a space: "As<br>seen" is a testimonial', () => {
   assert.deepEqual(bad(html.replace('</main>', '<p>As<br>seen on TV.</p></main>')), ['looks like an invented stat or testimonial']);
 });

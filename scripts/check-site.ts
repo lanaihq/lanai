@@ -80,9 +80,10 @@ export function problems(html, exists, vercel, engagement) {
   if (!desc.includes(promise)) bad.push(`meta description must say the tagline's promise: "${promise}"`);
 
   // Honest copy: no invented numbers, testimonials or unmarked pricing.
-  const text = doc.replace(ASK, '').replace(/<[^>]*>/g, ' '); // the pinned price buttons are choices, not pricing
+  const text = doc.replace(/<[^>]*>/g, ' ');
   if (/\b(testimonial|trusted by|as seen|\d[\d,]{2,}\+?\s*(users|customers|homeowners|buyers|downloads))\b/i.test(text)) bad.push('looks like an invented stat or testimonial');
-  for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0])) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
+  // ponytail: a pinned ASK price label ($300k…) is a choice, not pricing; the same label elsewhere is exempt too.
+  for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0]) && !ASK.includes(`>${m[0].trim()}<`)) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
   bad.push(...headerProblems(vercel));
   // ENG-2, ENG-8: the app declares its activation event and primary CTA in apps/site/ENGAGEMENT.md.
   if (!engagement) bad.push('apps/site/ENGAGEMENT.md is missing');
