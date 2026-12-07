@@ -1,9 +1,9 @@
 // lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
+import { problems, headerProblems, load, line, CALCULATOR } from '../scripts/check-site.ts';
 
-const { html, exists } = load();
+const { html, exists, vercel } = load();
 const bad = (h) => problems(h, exists);
 
 test('the committed page passes check:site', () => {
@@ -15,6 +15,13 @@ test('the page has one h1, a main, a footer with Terms and Privacy, and the calc
   assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
   assert.ok(html.includes(`<a class="cta" href="${CALCULATOR}">`));
   assert.match(html, /<footer>[\s\S]*href="\/terms"[\s\S]*href="\/privacy"[\s\S]*<\/footer>/);
+});
+
+test('the R8 form submits the price to the calculator, and the CSP allows it', () => {
+  assert.match(html, new RegExp(`<form method="get" action="${CALCULATOR}/?"`));
+  assert.deepEqual(headerProblems(vercel), []);
+  const csp = (f) => ({ ...vercel, headers: vercel.headers.map((h) => ({ ...h, headers: h.headers.map((x) => (x.key === 'Content-Security-Policy' ? { ...x, value: f(x.value) } : x)) })) });
+  assert.match(headerProblems(csp((v) => v.replace(/form-action [^;]*/, "form-action 'self'"))).join(), /form-action/);
 });
 
 test('/terms and /privacy resolve to the rendered legal pages', () => {
@@ -43,6 +50,13 @@ const cases = {
   'empty link text': (h) => h.replace('</main>', '<a href="/terms"></a></main>'),
   'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
   'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
+  'R8 form removed': (h) => h.replace(/<form[\s\S]*?<\/form>/, ''),
+  'R8 form posts': (h) => h.replace('<form method="get"', '<form method="post"'),
+  'R8 form to elsewhere': (h) => h.replace(/(<form[^>]*action=")[^"]*/, '$1https://example.com'),
+  'R8 form sends more': (h) => h.replace('</form>', '<input type="hidden" name="ref" value="x"></form>'),
+  'R8 step rejects round prices': (h) => h.replace('min="0" step="1000"', 'min="1" step="1000"'),
+  'R8 label empty': (h) => h.replace("What is the home's price? <input", '<input'),
+  'R8 input unlabelled': (h) => h.replace(/<label\b[^>]*>([\s\S]*?)<\/label>/, (_m, inner) => inner.replace(/^[^<]*/, '')),
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
   'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
