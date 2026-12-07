@@ -29,6 +29,42 @@ Cost line.
 
 **Law inventory**: the list of every Florida law that touches a Home's cost, each with a rule, a Citation and a test.
 
+**Rule**: the coded form of one law in `rules/*.json`: its value, Citation, Effective date and source link.
+
+**Statute**: a law passed by the Legislature, numbered in the Florida Statutes (s. 201.02, F.S.).
+
+**Administrative rule**: a regulation an agency adopts under a Statute, numbered in the Florida Administrative Code
+(Rule 69O-186.003, F.A.C.).
+_Avoid_: "rule" alone for it; in Lanai a Rule is the coded form.
+
+**Section**: the numbered part of a Statute or Administrative rule that a Citation points to.
+
+**Jurisdiction**: who makes the law: the state, a county or a municipality.
+
+**Millage**: a property tax rate in dollars per $1,000 of taxable value, set each year by every taxing authority over a
+Home.
+_Avoid_: mill rate, tax rate (too vague).
+
+**Effective date**: the first day a law applies. Most Florida laws start on July 1 or January 1.
+
+**Law version**: one wording of a law and the dates it is in force. An Estimate applies the Law version in force on the
+closing date.
+
+**Bill**: a proposed law. Not law until passed, signed and past its Effective date.
+_Avoid_: law, for a Bill.
+
+**Law change**: a new Law version, or a Section whose text changed at its source.
+
+**Change alert**: the issue Lanai opens when a Law change or a Bill touches a Section in the Law inventory.
+
+**Source fingerprint**: the SHA-256 of a Section's normalized text as last fetched. Lanai stores it and the link, never
+the text.
+_Avoid_: checksum, hash (in copy).
+
+**Verified date**: the last day the Source fingerprint matched the official source.
+
+**Reviewer**: the Florida attorney or title agent who signed off a Law inventory entry, with their role and date.
+
 **Closing costs**: one-time charges at closing (taxes, title, recording, lender fees).
 _Avoid_: using it for cash to close.
 

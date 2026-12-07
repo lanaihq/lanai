@@ -1,7 +1,9 @@
 # Spec — Every Florida law that touches a Home's cost
 
 **Status:** proposed 2026-12-06, waiting for Ofri (`spec-accepted` label). Intent: [intent.md](intent.md). Serves KR1 in
-[../../GOALS.md](../../GOALS.md). Terms: Law inventory, Citation, Cost line, Home ([GLOSSARY.md](../../../GLOSSARY.md)).
+[../../GOALS.md](../../GOALS.md). Terms: Law inventory, Citation, Cost line, Home, Rule, Statute, Administrative rule, Section,
+Jurisdiction, Millage, Effective date, Law version, Bill, Law change, Change alert, Source fingerprint, Verified date,
+Reviewer ([GLOSSARY.md](../../../GLOSSARY.md)).
 
 ## Requirements
 
