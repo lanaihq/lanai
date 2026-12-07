@@ -48,8 +48,8 @@ export function problems({ html, count, vercel, app }) {
   // R8: a price from the landing page (?price=) fills the first question after DEFAULTS and saved inputs, so it counts as an answer.
   const read = app.search(/new URLSearchParams\(location\.search\)\.get\('price'\)/);
   if (read < 0 || !/askedPrice > 0 && askedPrice < 1e9\) \$\('price'\)\.value = askedPrice;/.test(app)) bad.push("app.js must fill the price from ?price= (R8), only when 0 < price < 1e9");
-  if (!/history\.replaceState\(/.test(app)) bad.push('app.js must drop ?price= after reading it, so a reload keeps later edits');
   else if (read < app.indexOf('const DEFAULTS') || read < app.indexOf('restore(JSON.parse')) bad.push('?price= must be read after DEFAULTS and the saved inputs');
+  if (!/history\.replaceState\(/.test(app)) bad.push('app.js must drop ?price= after reading it, so a reload keeps later edits');
   return bad;
 }
 

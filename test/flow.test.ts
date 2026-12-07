@@ -35,6 +35,7 @@ const cases: Record<string, [(b: any) => any, RegExp]> = {
   'price read but not used': [on('app', (a) => a.replace("$('price').value = askedPrice;", 'void 0;')), /\?price=/],
   'price not bounded': [on('app', (a) => a.replace('askedPrice > 0 && askedPrice < 1e9', 'askedPrice')), /0 < price < 1e9/],
   'price kept in the URL': [on('app', (a) => a.replace(/history\.replaceState\(/, 'void (')), /drop \?price=/],
+  'price read before the saved inputs': [on('app', (a) => { const line = a.split('\n').find((l) => l.includes(".get('price')")); return a.replace(line + '\n', '').replace('try { restore(', line + '\ntry { restore('); }), /after DEFAULTS and the saved inputs/],
   'price read before DEFAULTS': [on('app', (a) => { const line = a.split('\n').find((l) => l.includes(".get('price')")); return a.replace(line + '\n', '').replace('const DEFAULTS', line + '\nconst DEFAULTS'); }), /after DEFAULTS/],
   'referrer sent': [hdr('Referrer-Policy', 'strict-origin-when-cross-origin'), /no-referrer/],
 };
