@@ -24,7 +24,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 16  | [Consent and privacy v2](intents/16-consent/)             | `npm run check:legal`                                  | Attorney sign-off                     |
 | 17  | [Rules package and MCP server](intents/17-rules-mcp/)     | set in its spec                                        | npm publish                           |
 | 18  | [Hosted API and billing](intents/18-hosted-api/)          | set in its spec                                        | Lanai LLC, Stripe account             |
-| 19  | [Guide workspace](intents/19-guide-workspace/)            | set in its spec                                        | Pricing                               |
+| 19  | [Guide workspace](intents/19-guide-workspace/)            | `npm test && npm run check:guide`                      | Pricing, Lanai LLC, Stripe            |
 | 20  | [Blind lead cards](intents/20-blind-leads/)               | set in its spec                                        | Attorney sign-off, pricing            |
 | 21  | [Accuracy loop](intents/21-accuracy-loop/)                | set in its spec                                        | Privacy sign-off                      |
 | 22  | [Demand data](intents/22-demand-data/)                    | set in its spec                                        | Attorney sign-off                     |
