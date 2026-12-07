@@ -55,3 +55,12 @@ _Avoid_: lead (implies contact details are sold).
 **Demand data**: counts of Estimates grouped by area, price band, Home type and Buyer origin, released only for groups of
 at least 10 Buyers.
 _Avoid_: user data, buyer data.
+
+**Data source**: one public page or dataset Lanai watches for changes (a statute, a bill, a published count), with its
+URL, Citation and the rules that use it. Listed in `apps/florida-calculator/rules/sources.json`.
+
+**Refresh issue**: the GitHub issue a Data source change opens: source, Citation, old and new value, affected rules, date.
+One open issue per Data source.
+
+**Scout**: the agent that turns a Refresh issue into a pull request and works it until it merges.
+_Avoid_: bot, agent (alone).
