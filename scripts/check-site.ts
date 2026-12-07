@@ -29,7 +29,7 @@ const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]
 export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <label>What is the home's price? <input type="number" name="price" min="0" step="1000" inputmode="numeric" placeholder="500000" required></label>\n  <button type="submit">See what it costs</button>\n</form>`;
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
-export function problems(html, exists) {
+export function problems(html, exists, vercel) {
   const bad = [];
   const doc = strip(html);
   if (!/^<!doctype html>/i.test(html.trim())) bad.push('missing <!doctype html>');
@@ -82,27 +82,29 @@ export function problems(html, exists) {
   const text = doc.replace(/<[^>]*>/g, ' ');
   if (/\b(testimonial|trusted by|as seen|\d[\d,]{2,}\+?\s*(users|customers|homeowners|buyers|downloads))\b/i.test(text)) bad.push('looks like an invented stat or testimonial');
   for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0])) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
+  bad.push(...headerProblems(vercel));
   return bad;
 }
 
 // The site CSP must let the R8 form submit to the calculator.
-export function headerProblems(vercel) {
-  const csp = (vercel.headers || []).flatMap((h) => h.headers).find((h) => h.key.toLowerCase() === 'content-security-policy')?.value ?? '';
-  const action = /form-action ([^;]*)/.exec(csp)?.[1].split(/\s+/) ?? [];
-  return action.includes(CALCULATOR) ? [] : [`the CSP form-action must allow ${CALCULATOR}`];
+function headerProblems(vercel) {
+  const csp = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
+  // ponytail: pinned as the last directive, like the R8 form; a look-alike host or a dropped origin both fail.
+  return csp.endsWith(`; form-action 'self' ${CALCULATOR}`) ? [] : [`the CSP must end with form-action 'self' ${CALCULATOR}`];
 }
 
 export function load(root = ROOT) {
   const site = path.join(root, SITE);
-  const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
+  const html = read('index.html');
   const exists = (p) => { const f = path.join(site, p); return fs.existsSync(f) && (fs.statSync(f).isFile() || fs.existsSync(path.join(f, 'index.html'))); };
-  const vercel = JSON.parse(fs.readFileSync(path.join(site, 'vercel.json'), 'utf8'));
+  const vercel = JSON.parse(read('vercel.json'));
   return { html, exists, vercel };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { html, exists, vercel } = load();
-  const bad = [...problems(html, exists), ...headerProblems(vercel)];
+  const bad = problems(html, exists, vercel);
   if (bad.length) { console.error('check:site failed\n- ' + bad.join('\n- ')); process.exit(1); }
   console.log('check:site ok');
 }

@@ -1,10 +1,10 @@
 // lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { problems, headerProblems, load, line, CALCULATOR } from '../scripts/check-site.ts';
+import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
 
 const { html, exists, vercel } = load();
-const bad = (h) => problems(h, exists);
+const bad = (h, v = vercel) => problems(h, exists, v);
 
 test('the committed page passes check:site', () => {
   assert.deepEqual(bad(html), []);
@@ -19,9 +19,9 @@ test('the page has one h1, a main, a footer with Terms and Privacy, and the calc
 
 test('the R8 form submits the price to the calculator, and the CSP allows it', () => {
   assert.match(html, new RegExp(`<form method="get" action="${CALCULATOR}/?"`));
-  assert.deepEqual(headerProblems(vercel), []);
   const csp = (f) => ({ ...vercel, headers: vercel.headers.map((h) => ({ ...h, headers: h.headers.map((x) => (x.key === 'Content-Security-Policy' ? { ...x, value: f(x.value) } : x)) })) });
-  assert.match(headerProblems(csp((v) => v.replace(/form-action [^;]*/, "form-action 'self'"))).join(), /form-action/);
+  assert.match(bad(html, csp((v) => v.replace(/form-action [^;]*/, "form-action 'self'"))).join(), /CSP must end with form-action/);
+  assert.match(bad(html, csp((v) => v + '.evil.example')).join(), /CSP must end with form-action/);
 });
 
 test('/terms and /privacy resolve to the rendered legal pages', () => {
