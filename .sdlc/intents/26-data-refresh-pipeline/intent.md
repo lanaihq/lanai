@@ -17,8 +17,10 @@ every change ends in a reviewed pull request:
 
 The first sources are the ones the market research ranked highest: the HB 7031-E tax-estimate rules, the estoppel
 certificate fee cap in s. 718.116(8), F.S., Citizens policies in force (s. 627.351(6), F.S.), the condo records rules
-from HB 1021 (2024) in s. 718.111(12), F.S., and every statute page a calculator rule cites. The statute pages are
-already watched by `scripts/watch.ts`; this intent routes them to the same issue and the same Scout.
+from HB 1021 (2024) in s. 718.111(12), F.S., and every statute page a calculator rule cites. Statute text is
+already checked by `scripts/verify.ts` (nightly, quoted phrase) and `scripts/watch.ts` (weekly, page hash). This
+intent extends them rather than duplicating them: their issues get the same fields and go to the same Scout. What is new
+is non-statute data with a source and an as-of date (published counts, fees, rates) and the Scout.
 
 ## Why now
 

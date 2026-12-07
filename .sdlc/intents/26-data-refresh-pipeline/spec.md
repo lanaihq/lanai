@@ -4,29 +4,58 @@
 
 ## Design
 
-Reuse the law-sync shape ([03-law-sync spec](../03-law-sync/spec.md)). `scripts/refresh.ts` exports a pure
-`plan(sources, today, fetched)` and calls `main()` from `scripts/cli.ts`, with the same `--dry-run` fixture test,
-`dedupe()` from `scripts/lib.ts` and `apply()` from `scripts/gh.ts`. Statute pages stay with `scripts/watch.ts`, which
-gets the same label and issue body. A Scout workflow works any issue labeled `data-refresh`, wherever it came from.
+Extend the law checks that already exist; don't build a parallel pipeline. Laws are already covered by two jobs:
+`scripts/verify.ts` runs nightly and opens one `rule-drift` issue per rule whose quoted phrase is gone from its
+official page, and `scripts/watch.ts` runs weekly and opens a `law-watch` issue and a hash PR when a rule's page
+changes. Both stay as they are, and they gain the `data-refresh` label and the five issue fields described below.
 
-- **Rejected:** a single new job that also replaces `watch.ts`. It rewrites code that works and has tests, and gains
-  nothing.
+Two pieces are new:
+
+1. **Non-statute data.** `scripts/refresh.ts` covers the published numbers the research collected that no statute
+   holds. It reuses the law-sync shape ([03-law-sync spec](../03-law-sync/spec.md)): a pure
+   `plan(sources, today, fetched)`, `main()` from `scripts/cli.ts`, the `--dry-run` fixture test, `dedupe()` from
+   `scripts/lib.ts` and `apply()` from `scripts/gh.ts`.
+2. **The Scout.** It works any issue labeled `data-refresh`, whether `verify.ts`, `watch.ts` or `refresh.ts` opened
+   it.
+
+- **Rejected:** a new job that also re-checks statutes. It duplicates `verify.ts` and `watch.ts`, which work and have
+  tests.
 - **Rejected:** starting the Scout on `issues: opened`. `trigger-guard` fails any workflow that holds the Claude
   token on an event an outsider can start, and a public issue is untrusted input to an agent.
 
+### How the collected laws and data are verified
+
+There are three layers, and each one catches what the one before it can't:
+
+1. **Machine checks.** `verify.ts` (nightly) confirms each rule's quoted phrase is still on its official page.
+   `watch.ts` (weekly) notices any edit to a rule's page. `refresh.ts` (new, weekly) notices a change to a published
+   number. Each opens one issue with a `data-refresh` label, and the Scout turns that issue into a PR. Pages that a
+   script can't read go to the quarterly `manual-check` issue (`watch.ts --manual`).
+2. **Evals** ([intent 25](../25-report-evals/intent.md)). Golden closings, a second independent computation from the
+   statute text, a check that each Citation is current, and property tests. These catch a rule that still matches its
+   page but computes the wrong number.
+3. **Human sign-off.** The law-inventory review in row 9 of
+   [docs/legal/sign-offs.md](../../../docs/legal/sign-offs.md). Any Scout PR that changes a rule waits for a human.
+
 ### Data sources
 
-`apps/florida-calculator/rules/sources.json` lists every Data source, and its schema check rejects an entry that is
-missing a field. Each entry has: `id`, `url` (public), `citation`, `rules` (ids of the rules that use it), `extract`
-(a regex with one capture group, or `hash` for the whole page), `public: true`, and `cadence`.
+`apps/florida-calculator/rules/sources.json` lists every non-statute Data source, and its schema check rejects an
+entry that is missing a field. Each entry has: `id`, `url` (public), `citation` (the statute it applies, or the
+publisher and page for market data), `asOf`, `rules` (ids of the rules that use it), `extract` (a regex with one
+capture group, or `hash` for the whole page), `public: true`, and `cadence`.
+
+The first sources are the ones the intent names. The law pages already in rules (HB 7031-E and ss. 718.111, 718.116)
+stay with `verify.ts` and `watch.ts`. Their published values (the estoppel dollar amounts, the date a bill takes
+effect) and the market data go in `sources.json`:
 
 | id                   | url                                                 | Citation                                | extract                                                |
 | -------------------- | --------------------------------------------------- | --------------------------------------- | ------------------------------------------------------ |
-| `hb7031e-2026`       | `https://www.flsenate.gov/Session/Bill/2026E/7031E` | HB 7031-E (2026), ch. 196, F.S.         | hash of the bill's history and version list            |
+| `hb7031e-2026`       | `https://www.flsenate.gov/Session/Bill/2026E/7031E` | HB 7031-E (2026), ch. 196, F.S.         | the effective date and chapter-law number              |
 | `estoppel-cap`       | s. 718.116, F.S., on `leg.state.fl.us`              | s. 718.116(8)(a)–(b), F.S.              | each dollar amount in (8)(a), plus any DBPR CPI notice |
 | `citizens-pif`       | Citizens' published policies-in-force page          | s. 627.351(6), F.S.                     | the latest count and the date it is "as of"            |
-| `condo-records-1021` | s. 718.111, F.S., on `leg.state.fl.us`              | s. 718.111(12)(g), F.S.; HB 1021 (2024) | hash of subsection (12)                                |
-| statute pages        | every rule's `watch` URL, as today                  | the rule's own `citation`               | `watch.ts` content hash                                |
+| `condo-records-1021` | s. 718.111, F.S., on `leg.state.fl.us`              | s. 718.111(12)(g), F.S.; HB 1021 (2024) | the unit-count threshold for the website requirement   |
+| `oir-cancellations`  | OIR's published cancellation and nonrenewal data    | s. 624.307, F.S.; OIR data page         | the latest rate per period                             |
+| `stellar-vendor-fee` | Stellar MLS's published vendor fee page             | publisher page (market practice)        | the listed fee and its effective date                  |
 
 The build step confirms each URL and regex against the live page and records them in the fixture. Version 1 accepts
 only sources with `public: true`. A confidential source would need a keyed hash, because a plain hash of a small
@@ -46,7 +75,7 @@ number can be guessed. That needs its own spec, and until then the schema check 
 A change opens an issue titled `Data refresh: <id> changed`, with these labels: `data-refresh`, `source:<id>`, and
 `rule:<id>` for each rule that uses the source. The body has five required fields: **Source** (URL), **Citation**,
 **Old → new** (the value, or the hash and the matched passage when `extract` is a hash), **Affected rules**, and
-**Checked on**. It also links the run. `watch.ts` issues add `data-refresh` and the same five fields.
+**Checked on**. It also links the run. `verify.ts` (`rule-drift`) and `watch.ts` (`law-watch`) issues add `data-refresh` and the same five fields.
 
 Dedup extends `dedupe()`, which matches on its labels:
 
@@ -120,7 +149,7 @@ Each step lists the files it touches and the command that proves it done. That c
 3. **The guard.** Add `assertPublic` in `scripts/gh.ts`, called from `apply()`. Test it with a seeded
    `postgres://u:p@h/db` and a seeded env value. Files: `scripts/gh.ts`, `scripts/gh.test.ts`. Proof:
    `npm test -- scripts/gh.test.ts`, red before `assertPublic` exists.
-4. **Sources.** Add `rules/sources.json` with the four sources above, a schema in `rules/schema.json` that
+4. **Sources.** Add `rules/sources.json` with the six sources above, a schema in `rules/schema.json` that
    `check:practices` enforces, and `refresh-state.json` with baselines. Files: those three, plus
    `scripts/check-practices.ts`. Proof: `npm run check:practices`, red on a source with no `citation`.
 5. **Workflow.** Add `.github/workflows/refresh.yml`, scheduled weekly at a different minute from `watch.yml`. It runs
@@ -128,8 +157,8 @@ Each step lists the files it touches and the command that proves it done. That c
    It no-ops green until `LANAI_REFRESH_DB_URL` exists, as `claude-code-review.yml` does for its token. Also add the
    migration SQL. Files: `refresh.yml`, `supabase/migrations/<date>_source_snapshots.sql`. Proof: `actionlint` passes,
    and `trigger-guard` passes.
-6. **`watch.ts` joins.** Its issues get the `data-refresh` label, the five fields, and the Scout dispatch. Files:
-   `scripts/watch.ts`, `test/fixtures/watch.json`, `.github/workflows/watch.yml`. Proof: `npm run check:law-sync`,
+6. **`verify.ts` and `watch.ts` join.** Their issues get the `data-refresh` label, the five fields, and the Scout dispatch. Files:
+   `scripts/verify.ts`, `scripts/watch.ts`, `test/fixtures/verify.json`, `test/fixtures/watch.json`, `.github/workflows/verify.yml`, `.github/workflows/watch.yml`. Proof: `npm run check:law-sync`,
    red until the fixture's `expect` gains the new label.
 7. **Scout.** Add `.github/workflows/scout.yml`, with the two passes above, the author filter, and the auto-merge
    rule. Files: `scout.yml`, plus a `trigger-guard`-style assertion in `check-practices.ts` that `scout.yml` has only
@@ -150,7 +179,7 @@ Each step lists the files it touches and the command that proves it done. That c
 
 - **Auto-merge for hash-only PRs.** Default: yes, after CI and the Claude review pass. A rule change always waits for
   a human.
-- **Cadence.** Default: weekly for all four sources, and daily for `citizens-pif` once Citizens' publishing schedule
+- **Cadence.** Default: weekly for every source, and daily for `citizens-pif` once Citizens' publishing schedule
   is confirmed.
 - **History store.** Default: the existing private `lanai` schema, append-only. The alternative is a plain JSON file
   in a private repo, which needs no secret but loses SQL.
