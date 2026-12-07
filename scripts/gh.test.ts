@@ -12,6 +12,8 @@ test('assertPublic stops the value of a secret-shaped env var', () => {
   assert.throws(() => assertPublic('connected to host-7f3a-seeded', env), /LANAI_REFRESH_DB_URL/);
   assert.throws(() => assertPublic('k-seeded-123', env), /SOME_KEY/);
   assert.doesNotThrow(() => assertPublic('run https://github.com/lanaihq/lanai/actions/runs/1', env));
+  // Only a name that ends in _URL is a public run link; a token whose name merely contains _URL is not.
+  assert.throws(() => assertPublic('t-seeded-456', { GITHUB_API_URL_TOKEN: 't-seeded-456' }), /GITHUB_API_URL_TOKEN/);
 });
 
 test('assertPublic stops JWTs, emails and Supabase keys, and lets an issue body through', () => {

@@ -15,7 +15,7 @@ export function listOpen() {
 }
 
 // Spec 26 guard: nothing confidential reaches a public issue, comment, PR or log line. Throws, never redacts.
-const SECRET_SHAPES = [/postgres(ql)?:\/\//i, /eyJ[A-Za-z0-9_-]{10,}\./, /[\w.+-]+@[\w-]+\.[\w.-]+/, /sb_secret_/, /service_role/];
+const SECRET_SHAPES = [/postgres(ql)?:\/\//i, /eyJ[A-Za-z0-9_-]{10,}\./, /[\w.+-]@[\w-]+\.\w/, /sb_secret_/, /service_role/];
 const PUBLIC_URL_VARS = /^(GITHUB|RUNNER|ACTIONS)_.*_URL$/; // run links point at github.com by design
 export function assertPublic(text, env = process.env) {
   if (SECRET_SHAPES.some((re) => re.test(text))) throw new Error('assertPublic: text is not public (secret-shaped value)');
