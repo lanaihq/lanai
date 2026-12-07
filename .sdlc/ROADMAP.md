@@ -29,7 +29,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 21  | [Accuracy loop](intents/21-accuracy-loop/)                | `npm test && npm run check:accuracy`                   | Privacy sign-off, 30 closings         |
 | 22  | [Demand data](intents/22-demand-data/)                    | set in its spec                                        | Attorney sign-off                     |
 | 23  | [Verified data](intents/23-verified-data/)                | set in its spec                                        | Attorney sign-off                     |
-| 24  | [Buyer hooks](intents/24-buyer-hooks/)                    | `learnings.md` row per hook                            | Five Buyer interviews                 |
+| 24  | [Buyer hooks](intents/24-buyer-hooks/)                    | `npm run check:buyer-hooks`                            | Five Buyer interviews                 |
 | 25  | [Report evals](intents/25-report-evals/)                  | `npm run check:evals`                                  | Reviewer for disagreements            |
 
 Order: each `sdlc/<slug>` branch stacks on the one before. The loop (`next.mjs lanaihq/lanai 01-… 09-…`) does one agent
