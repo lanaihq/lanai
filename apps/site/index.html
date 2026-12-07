@@ -18,6 +18,10 @@
   h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
   .lead { font-size: 1.15rem; }
   .cta { display: inline-block; margin: .75rem 0; padding: .75rem 1.25rem; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  .ask { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: 1rem 0 0; }
+  .ask label { display: grid; gap: .25rem; font-weight: 600; }
+  .ask input { font: inherit; padding: .6rem .75rem; border: 1px solid currentColor; border-radius: 6px; width: 12rem; }
+  .ask button { font: inherit; font-weight: 600; padding: .65rem 1.1rem; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: inherit; cursor: pointer; }
   .cta:hover { text-decoration: underline; }
   .note { color: var(--muted); font-size: .95rem; }
   a { color: var(--accent); }
@@ -33,6 +37,10 @@
 <main>
 <h1>What a home really costs, with the law behind every number</h1>
 <p class="lead">Lanai shows your monthly payment and your cash to close for a home or condo, starting with Florida, then explains each line and links it to the statute or rule it comes from.</p>
+<form method="get" action="https://calculator.florida.lanai.homes/" class="ask">
+  <label>What is the home's price? <input type="number" name="price" min="0" step="1000" inputmode="numeric" placeholder="500000" required></label>
+  <button type="submit">See what it costs</button>
+</form>
 <p><a class="cta" href="https://calculator.florida.lanai.homes">Open the Florida calculator</a></p>
 <p class="note">The totals are free to see. Signing in unlocks the full line-by-line report.</p>
 
