@@ -57,7 +57,8 @@
   addEventListener('DOMContentLoaded', () => {
     for (const k of ['q1', 'q1price', 'q2', 'q3', 'q3c', 'q4', 'q5']) if (params.has(k)) q.elements[k].value = params.get(k);
     if (params.has('q6')) for (const c of q.querySelectorAll('[name="q6"]')) c.checked = params.getAll('q6').includes(c.value);
-    if (params.has('price')) q.elements.q1price.value = params.get('price');
+    // lanai.homes: Enter in its typed price also sends the first price button (q1), so a typed price wins.
+    if (params.get('price')) { q.elements.q1price.value = params.get('price'); for (const r of q.elements.q1) r.checked = false; }
     if (ids.some((s) => params.has(s))) history.replaceState(null, '', location.pathname);
     $('teaser').hidden = false;
     const a = answers(), s = start(a);

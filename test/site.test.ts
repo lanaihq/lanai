@@ -39,7 +39,7 @@ test('/terms and /privacy resolve to the rendered legal pages', () => {
 });
 
 const cases = {
-  'second h1': (h) => h.replace('<h2>How it works', '<h1>Again</h1><h2>How it works'),
+  'second h1': (h) => h.replace('</main>', '<h1>Again</h1></main>'),
   'no main': (h) => h.replace('<main>', '<div>').replace('</main>', '</div>'),
   'image without alt': (h) => h.replace('</main>', '<img src="/x.png"></main>'),
   'broken internal link': (h) => h.replace('href="/privacy"', 'href="/privacy-nope"'),
@@ -57,7 +57,7 @@ const cases = {
   'cta only in the footer': (h) => h.replace('<a class="cta" href="https://calculator.florida.lanai.homes">', '<a href="https://calculator.florida.lanai.homes">').replace('<p><a href="/terms">', '<p><a class="cta" href="https://calculator.florida.lanai.homes">Go</a> <a href="/terms">'),
   'unexpected external link': (h) => h.replace('</main>', '<a href="https://evil.example">x</a></main>'),
   'empty link text': (h) => h.replace('</main>', '<a href="/terms"></a></main>'),
-  'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
+  'heading jump': (h) => h.replace('</main>', '<h3>Jump</h3></main>'),
   'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
   'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
@@ -77,8 +77,9 @@ const r8: Record<string, [(h: string) => string, RegExp]> = {
   'R8 form posts': [(h) => h.replace('<form method="get"', '<form method="post"'), /pinned R8 form/],
   'R8 form to elsewhere': [(h) => h.replace(/(<form[^>]*action=")[^"]*/, '$1https://example.com'), /pinned R8 form/],
   'R8 form sends more': [(h) => h.replace('</form>', '<input type="hidden" name="ref" value="x"></form>'), /pinned R8 form/],
-  'R8 step rejects round prices': [(h) => h.replace('min="0" step="1000"', 'min="1" step="1000"'), /pinned R8 form/],
-  'R8 label empty': [(h) => h.replace("What is the home's price? <input", '<input'), /pinned R8 form/],
+  'R8 step rejects round prices': [(h) => h.replace('name="price" min="1"', 'name="price" min="1" step="1000"'), /pinned R8 form/],
+  'R8 label empty': [(h) => h.replace('Type a price <input', '<input'), /pinned R8 form/],
+  'price button dropped': [(h) => h.replace('<button name="q1" value="750000">$750k</button>', ''), /pinned R8 form/],
   'R8 input unlabelled': [(h) => h.replace(/<label\b[^>]*>([\s\S]*?)<\/label>/, (_m, inner) => inner.replace(/^[^<]*/, '')), /pinned R8 form/],
 };
 for (const [name, [mutate, re]] of Object.entries(r8)) {
