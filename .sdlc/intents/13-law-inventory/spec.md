@@ -8,10 +8,13 @@
 - **R1 One inventory file.** `apps/florida-calculator/rules/inventory.json`, validated by a new `inventory` definition
   in `rules/schema.json`. It sits beside the rule files so intent 17 (rules package) ships it unchanged.
 - **R2 Entry shape.** Each entry has `id`, `law` (statute, F.A.C. rule, constitution article or county ordinance),
-  `section`, `citation` (the text a Buyer reads), `asOf` (YYYY-MM-DD, the day the source was last read), `source` (an
-  `https://` URL on an official site: leg.state.fl.us, flrules.org, floridarevenue.com, floir.com, a county site),
-  `costLines` (the Cost line keys it drives, as `calculate()` names them), `kind` and `rules` (the rule ids in
-  `rules/*.json` that implement it). No field may be empty.
+  `section`, `citation` (the text a Buyer reads), `source` (an `https://` URL on an official site: Online Sunshine
+  (leg.state.fl.us) for statutes, flrules.org for the F.A.C., floridarevenue.com, floir.com, a county site), `sha256`
+  (of the section's normalized text as last fetched), `effective` (YYYY-MM-DD), `verifiedOn` (the last day the fetched
+  hash matched), `reviewer` (`{name, role, date}`, or `null` until a professional signs, R15), `costLines` (the Cost line
+  keys it drives, as `calculate()` names them), `kind` and `rules` (the rule ids in `rules/*.json` that implement it).
+  Only `reviewer` may be empty. The repo stores the hash and the link, never the section text: the Department of State
+  claims copyright in the F.A.C.
 - **R3 Two kinds.** `math`: the law sets a number Lanai computes (a rate, a cap, an exemption). `explain`: the Cost line
   is a market price Lanai cannot compute (insurance premium, HOA dues), and the law is shown beside it as its Citation.
 - **R4 What "every" means.** In the denominator: the Florida Constitution Art. VII; Florida Statutes ch. 28, 193, 196,
@@ -20,26 +23,46 @@
   them), and laws that only require a disclosure and change no amount. Those excluded laws are listed in an
   `excluded` array with a one-line reason, so nobody adds them again.
 - **R5 Seed.** The build starts from the table under [Seed inventory](#seed-inventory). An entry marked _to verify_
-  gets its section, `asOf` and `source` from the official page before it is committed; one that cannot be verified is
+  gets its section, `source`, `sha256`, `effective` and `verifiedOn` from the official page before it is committed; one that cannot be verified is
   left out and listed in the PR.
 - **R6 Every Cost line has a Citation.** Each key in the `sources` map that `calculate()` returns names a rule that
   exists, has a `citation` and a `url`, and belongs to an inventory entry. Each rule with `usedInMath: true` belongs to
   an inventory entry.
 - **R7 Coverage metric.** An entry is covered when it has at least one rule, every rule it lists exists with a
-  `citation` and `url`, and a test under `apps/florida-calculator/test/` names each of those rule ids. For `math`
-  entries at least one rule has `usedInMath: true`. Coverage = covered entries ÷ entries, printed as
-  `law-inventory coverage: 23/97 (23.7%)`. This is KR1's number; the target is 100% by 2027-03-31.
+  `citation` and `url`, and a test under `apps/florida-calculator/test/` names each of those rule ids, and the entry is not stale (R14). For
+  `math` entries at least one rule has `usedInMath: true` and has a golden test (R13). Coverage = covered entries ÷
+  entries, printed for example as `law-inventory coverage: 18/96 (18.8%)`. This is KR1's number; the target is 100% by 2027-03-31.
 - **R8 Ratchet.** `.sdlc/bands/control-bands.json` gains a band `law-inventory-coverage` with a `min` set to the
   coverage the build reaches. The check fails below it; each PR that covers more raises it. GOALS.md KR1's baseline is
   set to the first measured value.
 - **R9 Legal text.** The `explain` strings added for new entries are orientation, marked **Needs professional
   sign-off** until a Florida attorney or CPA signs.
+- **R10 Law by closing date.** Rules are versioned by `effective` and `sunset` (most Florida laws start on July 1 or
+  January 1). An Estimate applies the version in force on the closing date; property tax uses January 1 of the tax
+  year. `loadRules(date)` already stamps `current`; the check fails when two versions of one rule overlap or leave a gap.
+- **R11 Re-fetch.** The law-sync Actions (intent 03, `check:law-sync`) read every inventory `source` on their daily
+  schedule, normalize the section text (strip markup, collapse whitespace) and hash it. Hash unchanged: `verifiedOn`
+  moves to today in a bot commit. Hash changed: one issue per entry (label `rule:<id>`), and the entry is stale until a
+  person updates its rules and hash. Official sources have no API, so this is an HTML fetch per section.
+- **R12 Bill watch.** `scripts/bills.ts` (weekly Action) asks the LegiScan API (free key, 30k queries a month; Open
+  States v3 as fallback) for Florida bills that amend a chapter in the inventory, and keeps one issue per bill from
+  filing until its effective date, when intent 03's calendar opens the rules PR. The key is a repository secret.
+- **R13 Golden tests from official examples.** Each `math` entry has at least one worked example taken from an
+  official source (DOR's documentary stamp examples, the premium table in Rule 69O-186.003), and the test names that
+  source's URL in a comment beside the numbers.
+- **R14 Staleness gate.** `check:law-inventory` fails when an entry's `verifiedOn` is more than 30 days old, when an
+  `effective` date has passed with no rule version in force from it, or when a `reviewer.date` is more than 365 days old.
+- **R15 Professional sign-off.** A Florida attorney or title agent reviews each entry and re-reviews it every year;
+  their name, role and date go into the entry's `reviewer`, never only in chat. Until then the entry is marked **Needs
+  professional sign-off** on the page.
+- **R16 Shown on the page.** Each Cost line shows "Florida law as of" followed by `verifiedOn` beside its Citation, plus a "Report
+  an error" link to a GitHub issue form prefilled with the rule id and no Buyer inputs.
 
 ## Design
 
 One JSON file plus one check script. The check reads `inventory.json`, `rules/*.json`, the `sources` map from a
-`calculate()` call on the golden inputs, and the test files; it prints the coverage and exits 1 on any R2, R6 or R8
-failure. Coverage below 100% is not a failure before 2027-03-31; the ratchet keeps it from falling.
+`calculate()` call on the golden inputs, and the test files; it prints the coverage and exits 1 on any R2, R6, R8, R10 or R14
+failure. Freshness runs on the existing law-sync Actions (R11) plus one new bill-watch Action (R12). Coverage below 100% is not a failure before 2027-03-31; the ratchet keeps it from falling.
 
 Rejected: inventory fields on each rule, because one law drives several rules and an uncovered law has no rule yet to
 hang a field on. Rejected: a Markdown table, because no check can read it reliably.
@@ -49,7 +72,7 @@ hang a field on. Rejected: a Markdown table, because no check can read it reliab
 Each step's command fails before the step and passes after it.
 
 1. **Schema.** `rules/schema.json` gains the `inventory` definition (R1, R2, R3, R4). `test/law-inventory.test.ts`
-   asserts that a missing `asOf`, an empty `source` or a non-official host fails validation.
+   asserts that a missing `sha256`, an empty `source` or a non-official host fails validation.
    Proof: `npx tsx --test test/law-inventory.test.ts`.
 2. **Seed.** `rules/inventory.json` holds the seed table with every _to verify_ entry checked (R5) and the 67 county
    millage entries. Proof: the step 1 test validates the real file.
@@ -59,6 +82,17 @@ Each step's command fails before the step and passes after it.
    entry; coverage drops below the band. Proof: `npm run check:law-inventory`.
 4. **Band and goal.** `control-bands.json` gets the band (R8); GOALS.md KR1 gets its baseline; ROADMAP row 13 already
    names the check. Proof: `npm run check:practices && npm run check:law-inventory`.
+5. **Freshness.** `scripts/verify.ts` hashes each inventory `source` and updates `sha256`/`verifiedOn` (R11);
+   `test/law-sync.test.ts` gains cases for hash unchanged, hash changed and source unreachable. The step 3 mutation
+   tests add: `verifiedOn` 31 days old; an `effective` date passed with no version; overlapping versions; a reviewer
+   date 366 days old (R10, R14). Proof: `npm test && npm run check:law-sync && npm run check:law-inventory`.
+6. **Golden examples.** `apps/florida-calculator/test/golden.test.js` gains one official worked example per covered
+   `math` entry, each with its source URL (R13). Proof: `npm test`, and the check counts an entry without one as
+   uncovered.
+7. **Bill watch.** `scripts/bills.ts` with `--dry-run` on fixtures, `test/bills.test.ts`, `.github/workflows/bills.yml`
+   (R12). Proof: `npx tsx scripts/bills.ts --dry-run`.
+8. **Page.** The calculator shows "Florida law as of" and "Report an error" per Cost line (R16); `check:flow` fails
+   when a Cost line lacks either. Proof: `npm run check:flow`, then `npm run vrt:update` for the intended change.
 
 ## Checks
 
@@ -69,7 +103,7 @@ mutation tests in step 3 prove each failure condition fires on its own.
 
 ## Seed inventory
 
-`asOf` 2026-11-29 is the date of the rule files that already hold the entry. _To verify_ means the build reads the
+As of 2026-11-29 is the date of the rule files that already hold the entry. _To verify_ means the build reads the
 section and date from the official source first (R5). Cost line keys in `code` exist in `calculate()` today; the others
 are new keys the entry asks for.
 
@@ -120,13 +154,17 @@ on today's code (several rules have `usedInMath: false`). The exact number is th
   inside it. Alternative: an entry per taxing authority (hundreds), which would bury KR1 in data entry.
 - **Federal law in KR1.** Default: out, as R4 says. NFIP and the Homeowners Protection Act still show as Citations
   where a Cost line uses them.
-- **Stale `asOf`.** Default: no age limit in this spec; intent 03's watch already flags changed sources. Add a
-  365-day limit to `calendar.ts --check` if the watch misses a change.
+- **Unsigned entries.** Default: they ship, marked **Needs professional sign-off** (R15), so KR1 is not blocked on a
+  reviewer's calendar. Alternative: an entry counts as covered only once signed.
+- **Who signs.** A Florida real estate attorney or a licensed title agent; Ofri names the person.
+- **Bot commits for `verifiedOn`.** Default: the daily job commits only when a date moves past a 7-day step, so the
+  log is not one commit per day. Alternative: keep `verifiedOn` in a generated file outside git history.
 - **Coverage below 100% after 2027-03-31.** Default: the band's `min` becomes 1.0 that day, so CI fails until the
   gap closes.
 
 ## Out of scope
 
-Computing insurance premiums or HOA dues (the `explain` entries cite the law, they do not price it); other states;
+Accuracy against real closings (intent 21, the Closing Disclosure calibration behind KR3); case law
+(CourtListener, later); computing insurance premiums or HOA dues (the `explain` entries cite the law, they do not price it); other states;
 county ordinances beyond millage and the Miami-Dade surtax; writing the new Cost lines into `calculate()` (intent 14
 uses this inventory to add them).
