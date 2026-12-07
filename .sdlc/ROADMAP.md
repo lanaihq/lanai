@@ -16,20 +16,20 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 08  | [lanai.homes landing page](intents/08-landing-page/)      | `npm test && npm run check:site`                       | Merge                                              |
 | 09  | [Live deploy](intents/09-deploy/)                         | `npm run check:live`                                   | Nameservers, parking redirect                      |
 | 10  | [A calculator people finish](intents/10-guided-flow/)     | `npm test && npm run check:site && npm run check:flow` | Spec approval, privacy sign-off                    |
-| 11  | [Looks like a product](intents/11-visual-quality/)        | set in its spec                                        | Spec approval, screenshot sign-off                 |
+| 11  | [Looks like a product](intents/11-visual-quality/)        | `npm run check:site && npm run check:look`             | Spec approval, screenshot sign-off                 |
 | 12  | [Practices and goals](intents/12-practices-goals/)        | `npm run check:practices && npm run check:vrt`         | Goals sign-off, VRT baselines                      |
 | 13  | [Florida law inventory](intents/13-law-inventory/)        | `npm test && npm run check:law-inventory`              | Spec approval, LegiScan key, professional sign-off |
-| 14  | [Estimate for a specific Home](intents/14-home-estimate/) | set in its spec                                        | Spec approval                                      |
+| 14  | [Estimate for a specific Home](intents/14-home-estimate/) | `npm test && npm run check:home`                       | Spec approval, county data terms                   |
 | 15  | [Accounts and saved Homes](intents/15-accounts/)          | set in its spec                                        | Supabase Auth setup, privacy sign-off              |
 | 16  | [Consent and privacy v2](intents/16-consent/)             | `npm run check:legal`                                  | Attorney sign-off                                  |
 | 17  | [Rules package and MCP server](intents/17-rules-mcp/)     | set in its spec                                        | npm publish                                        |
-| 18  | [Hosted API and billing](intents/18-hosted-api/)          | set in its spec                                        | Lanai LLC, Stripe account                          |
+| 18  | [Hosted API and billing](intents/18-hosted-api/)          | `npm test && npm run check:api`                        | Lanai LLC, Stripe, attorney sign-off               |
 | 19  | [Guide workspace](intents/19-guide-workspace/)            | set in its spec                                        | Pricing                                            |
 | 20  | [Blind lead cards](intents/20-blind-leads/)               | set in its spec                                        | Attorney sign-off, pricing                         |
-| 21  | [Accuracy loop](intents/21-accuracy-loop/)                | set in its spec                                        | Privacy sign-off                                   |
+| 21  | [Accuracy loop](intents/21-accuracy-loop/)                | `npm test && npm run check:accuracy`                   | Privacy sign-off, 30 closings                      |
 | 22  | [Demand data](intents/22-demand-data/)                    | set in its spec                                        | Attorney sign-off                                  |
 | 23  | [Verified data](intents/23-verified-data/)                | set in its spec                                        | Attorney sign-off                                  |
-| 24  | [Buyer hooks](intents/24-buyer-hooks/)                    | `learnings.md` row per hook                            | Five Buyer interviews                              |
+| 24  | [Buyer hooks](intents/24-buyer-hooks/)                    | `npm run check:buyer-hooks`                            | Five Buyer interviews                              |
 | 25  | [Report evals](intents/25-report-evals/)                  | `npm run check:evals`                                  | Reviewer for disagreements                         |
 
 Order: each `sdlc/<slug>` branch stacks on the one before. The loop (`next.mjs lanaihq/lanai 01-… 09-…`) does one agent
