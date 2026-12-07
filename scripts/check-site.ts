@@ -23,24 +23,10 @@ const noComments = (html) => { let prev; do { prev = html; html = html.replace(/
 const strip = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?(?:-->|$)/g, '').replace(/<style[\s\S]*?<\/style>/gi, ''); } while (html !== prev); return html; };
 const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]*>/g, ''); } while (text !== prev); return text; };
 
-// R8 (spec 10): the first question as a plain GET form to the calculator, so the page stays script-free.
-function formProblems(doc) {
-  const form = /<main[\s>][\s\S]*?(<form\b[^>]*>[\s\S]*?<\/form>)[\s\S]*<\/main>/i.exec(doc)?.[1] ?? '';
-  if (!form) return ['<main> must ask the first question as a <form> (spec 10 R8)'];
-  const bad = [];
-  const open = /<form\b[^>]*>/i.exec(form)?.[0] ?? '';
-  if (!/\smethod="get"/i.test(open)) bad.push('the R8 form must use method="get"');
-  if (!new RegExp(`\\saction="${CALCULATOR.replace(/\./g, '\\.')}/?"`).test(open)) bad.push(`the R8 form must submit to ${CALCULATOR}`);
-  const names = [...form.matchAll(/<(?:input|select|textarea)\b[^>]*\sname="([^"]*)"/gi)].map((m) => m[1]);
-  if (names.join() !== 'price') bad.push(`the R8 form must send only price, found ${names.join(', ') || 'nothing'}`);
-  const labelText = /<label\b[^>]*>([^<]*)<input\b[^>]*\sname="price"[^>]*>\s*<\/label>/i.exec(form)?.[1] ?? '';
-  if (!/\w/.test(labelText)) bad.push('the price input needs a <label> with text');
-  // step counts from min: min="1" step="1000" makes 500000 invalid, so the browser blocks a round price.
-  const input = /<input\b[^>]*\sname="price"[^>]*>/i.exec(form)?.[0] ?? '';
-  const min = /\smin="([^"]*)"/.exec(input)?.[1], step = /\sstep="([^"]*)"/.exec(input)?.[1];
-  if (step && step !== 'any' && Number(min ?? 0) % Number(step) !== 0) bad.push('the price input rejects round prices: min must be a multiple of step');
-  return bad;
-}
+// R8 (spec 10): the first question, pinned. A plain GET form to the calculator, so the page stays script-free;
+// it sends only the price; the label has text; min is a multiple of step (step counts from min, so min="1"
+// step="1000" would make 500000 invalid). Change the form here and in index.html together.
+export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <label>What is the home's price? <input type="number" name="price" min="0" step="1000" inputmode="numeric" placeholder="500000" required></label>\n  <button type="submit">See what it costs</button>\n</form>`;
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
 export function problems(html, exists) {
@@ -77,7 +63,8 @@ export function problems(html, exists) {
   const cta = links.find((l) => l.href === CALCULATOR || l.href === `${CALCULATOR}/`);
   if (!cta) bad.push(`missing the primary link to ${CALCULATOR}`);
   else if (!/\bcta\b/.test(cta.attrs) || !/<main[\s>][\s\S]*<a\b[^>]*\bcta\b[^>]*>[\s\S]*<\/main>/i.test(doc)) bad.push('the calculator link must be the primary call to action (class "cta") inside <main>');
-  bad.push(...formProblems(doc));
+  const main = doc.slice(doc.indexOf('<main'), doc.indexOf('</main>'));
+  if (!main.includes(ASK)) bad.push('<main> must ask the first question with the pinned R8 form (spec 10)');
   for (const p of ['/terms', '/privacy']) if (!links.some((l) => l.href === p && /<footer[\s>][\s\S]*<\/footer>/i.test(doc) && doc.slice(doc.indexOf('<footer')).includes(`href="${p}"`))) bad.push(`footer must link to ${p}`);
   if (!/Estimates, not advice/.test(doc.slice(doc.indexOf('<footer')))) bad.push('footer is missing the "Estimates, not advice" disclaimer');
 

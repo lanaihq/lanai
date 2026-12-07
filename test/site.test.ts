@@ -50,13 +50,6 @@ const cases = {
   'empty link text': (h) => h.replace('</main>', '<a href="/terms"></a></main>'),
   'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
   'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
-  'R8 form removed': (h) => h.replace(/<form[\s\S]*?<\/form>/, ''),
-  'R8 form posts': (h) => h.replace('<form method="get"', '<form method="post"'),
-  'R8 form to elsewhere': (h) => h.replace(/(<form[^>]*action=")[^"]*/, '$1https://example.com'),
-  'R8 form sends more': (h) => h.replace('</form>', '<input type="hidden" name="ref" value="x"></form>'),
-  'R8 step rejects round prices': (h) => h.replace('min="0" step="1000"', 'min="1" step="1000"'),
-  'R8 label empty': (h) => h.replace("What is the home's price? <input", '<input'),
-  'R8 input unlabelled': (h) => h.replace(/<label\b[^>]*>([\s\S]*?)<\/label>/, (_m, inner) => inner.replace(/^[^<]*/, '')),
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
   'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
@@ -65,6 +58,25 @@ for (const [name, mutate] of Object.entries(cases)) {
     const mutated = mutate(html);
     assert.notEqual(mutated, html, 'mutation applied');
     assert.ok(bad(mutated).length > 0);
+  });
+}
+
+// Each R8 break must trip the pinned-form check, not some other check.
+const r8: Record<string, [(h: string) => string, RegExp]> = {
+  'R8 form removed': [(h) => h.replace(/<form[\s\S]*?<\/form>/, ''), /pinned R8 form/],
+  'R8 form only outside main': [(h) => { const f = /<form[\s\S]*?<\/form>/.exec(h)[0]; return h.replace(f, '').replace('</header>', f + '</header>'); }, /pinned R8 form/],
+  'R8 form posts': [(h) => h.replace('<form method="get"', '<form method="post"'), /pinned R8 form/],
+  'R8 form to elsewhere': [(h) => h.replace(/(<form[^>]*action=")[^"]*/, '$1https://example.com'), /pinned R8 form/],
+  'R8 form sends more': [(h) => h.replace('</form>', '<input type="hidden" name="ref" value="x"></form>'), /pinned R8 form/],
+  'R8 step rejects round prices': [(h) => h.replace('min="0" step="1000"', 'min="1" step="1000"'), /pinned R8 form/],
+  'R8 label empty': [(h) => h.replace("What is the home's price? <input", '<input'), /pinned R8 form/],
+  'R8 input unlabelled': [(h) => h.replace(/<label\b[^>]*>([\s\S]*?)<\/label>/, (_m, inner) => inner.replace(/^[^<]*/, '')), /pinned R8 form/],
+};
+for (const [name, [mutate, re]] of Object.entries(r8)) {
+  test(`check:site fails when: ${name}`, () => {
+    const mutated = mutate(html);
+    assert.notEqual(mutated, html, 'mutation applied');
+    assert.match(bad(mutated).join('\n'), re);
   });
 }
 

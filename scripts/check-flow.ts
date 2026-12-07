@@ -46,9 +46,8 @@ export function problems({ html, count, vercel, app }) {
   if (/posthog/i.test(headers['content-security-policy'] || '')) bad.push('the CSP must not name posthog: events go through /ingest on our own host');
   if (headers['referrer-policy'] !== 'no-referrer') bad.push('Referrer-Policy must be no-referrer, so /ingest never receives the page URL');
   // R8: a price from the landing page (?price=) fills the first question after DEFAULTS and saved inputs, so it counts as an answer.
-  const read = app.search(/new URLSearchParams\(location\.search\)\.get\('price'\)/);
-  if (read < 0 || !/askedPrice > 0 && askedPrice < 1e9\) \$\('price'\)\.value = askedPrice;/.test(app)) bad.push("app.js must fill the price from ?price= (R8), only when 0 < price < 1e9");
-  else if (read < app.indexOf('const DEFAULTS') || read < app.indexOf('restore(JSON.parse')) bad.push('?price= must be read after DEFAULTS and the saved inputs');
+  if (!String(app.split('restore(JSON.parse')[1]).includes("new URLSearchParams(location.search).get('price')")) bad.push('?price= must be read after DEFAULTS and the saved inputs (R8)');
+  if (!/askedPrice > 0 && askedPrice < 1e9\) \$\('price'\)\.value = askedPrice;/.test(app)) bad.push('app.js must fill the price from ?price=, only when 0 < price < 1e9 (R8)');
   if (!/history\.replaceState\(/.test(app)) bad.push('app.js must drop ?price= after reading it, so a reload keeps later edits');
   return bad;
 }
