@@ -27,6 +27,13 @@ const restore = (saved) => {
   for (const el of fields) if (el.id in saved && !(el.id === 'closingDate' && saved[el.id] < DEFAULTS.closingDate)) el[el.type === 'checkbox' ? 'checked' : 'value'] = saved[el.id];
 };
 try { restore(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch { /* ponytail: bad saved state, start fresh */ }
+// R8: the landing page asks the price first (?price=). It wins over a saved price: the user just typed it.
+// Drop it from the address bar after reading, so a reload keeps the user's later edits.
+// Other params (OAuth ?code=, ?error=) stay for the code below.
+const askedPrice = Number(new URLSearchParams(location.search).get('price'));
+if (askedPrice > 0 && askedPrice < 1e9) $('price').value = askedPrice;
+const rest = new URLSearchParams(location.search);
+if (rest.has('price')) { rest.delete('price'); history.replaceState(null, '', location.pathname + (rest.size ? '?' + rest : '') + location.hash); }
 
 $('county').addEventListener('change', () => { $('millage').value = COUNTIES[$('county').value].millage; });
 $('zip').addEventListener('input', () => {
