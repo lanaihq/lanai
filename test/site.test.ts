@@ -1,10 +1,11 @@
 // lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
 
-const { html, exists } = load();
-const bad = (h) => problems(h, exists);
+const { html, exists, vercel } = load();
+const bad = (h, v = vercel) => problems(h, exists, v);
 
 test('the committed page passes check:site', () => {
   assert.deepEqual(bad(html), []);
@@ -15,6 +16,21 @@ test('the page has one h1, a main, a footer with Terms and Privacy, and the calc
   assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
   assert.ok(html.includes(`<a class="cta" href="${CALCULATOR}">`));
   assert.match(html, /<footer>[\s\S]*href="\/terms"[\s\S]*href="\/privacy"[\s\S]*<\/footer>/);
+});
+
+test('the R8 form submits the price to the calculator, and the CSP allows it', () => {
+  assert.match(html, new RegExp(`<form method="get" action="${CALCULATOR}/?"`));
+  const csp = (f) => ({ ...vercel, headers: vercel.headers.map((h) => ({ ...h, headers: h.headers.map((x) => (x.key === 'Content-Security-Policy' ? { ...x, value: f(x.value) } : x)) })) });
+  assert.match(bad(html, csp((v) => v.replace(/form-action [^;]*/, "form-action 'self'"))).join(), /CSP must end with form-action/);
+  assert.match(bad(html, csp((v) => v + '.evil.example')).join(), /CSP must end with form-action/);
+  // The CSP is found by its key, not by being the first header.
+  const first = { ...vercel, headers: vercel.headers.map((h) => ({ ...h, headers: [{ key: 'X-Before', value: 'x' }, ...h.headers] })) };
+  assert.deepEqual(bad(html, first), []);
+});
+
+test('npm run check:site runs every check on the committed site', () => {
+  // execFileSync waits for the child to exit, so nothing is left running.
+  assert.match(execFileSync(process.execPath, ['--import', 'tsx', 'scripts/check-site.ts'], { encoding: 'utf8' }), /check:site ok/);
 });
 
 test('/terms and /privacy resolve to the rendered legal pages', () => {
@@ -51,6 +67,25 @@ for (const [name, mutate] of Object.entries(cases)) {
     const mutated = mutate(html);
     assert.notEqual(mutated, html, 'mutation applied');
     assert.ok(bad(mutated).length > 0);
+  });
+}
+
+// Each R8 break must trip the pinned-form check, not some other check.
+const r8: Record<string, [(h: string) => string, RegExp]> = {
+  'R8 form removed': [(h) => h.replace(/<form[\s\S]*?<\/form>/, ''), /pinned R8 form/],
+  'R8 form only outside main': [(h) => { const f = /<form[\s\S]*?<\/form>/.exec(h)[0]; return h.replace(f, '').replace('</header>', f + '</header>'); }, /pinned R8 form/],
+  'R8 form posts': [(h) => h.replace('<form method="get"', '<form method="post"'), /pinned R8 form/],
+  'R8 form to elsewhere': [(h) => h.replace(/(<form[^>]*action=")[^"]*/, '$1https://example.com'), /pinned R8 form/],
+  'R8 form sends more': [(h) => h.replace('</form>', '<input type="hidden" name="ref" value="x"></form>'), /pinned R8 form/],
+  'R8 step rejects round prices': [(h) => h.replace('min="0" step="1000"', 'min="1" step="1000"'), /pinned R8 form/],
+  'R8 label empty': [(h) => h.replace("What is the home's price? <input", '<input'), /pinned R8 form/],
+  'R8 input unlabelled': [(h) => h.replace(/<label\b[^>]*>([\s\S]*?)<\/label>/, (_m, inner) => inner.replace(/^[^<]*/, '')), /pinned R8 form/],
+};
+for (const [name, [mutate, re]] of Object.entries(r8)) {
+  test(`check:site fails when: ${name}`, () => {
+    const mutated = mutate(html);
+    assert.notEqual(mutated, html, 'mutation applied');
+    assert.match(bad(mutated).join('\n'), re);
   });
 }
 
