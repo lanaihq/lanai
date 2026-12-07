@@ -1,0 +1,9 @@
+{
+  "$comment": "Mutation testing of scripts/*.ts. `npm run hook:mutation` (pre-push) mutates only the lines changed since the merge base with origin/main and fails on any surviving mutant. The suite runs under node:test via tsx, so each mutant runs the command, not Vitest.",
+  "mutate": ["scripts/*.ts", "!scripts/*.test.ts"],
+  "testRunner": "command",
+  "commandRunner": { "command": "sh scripts/mutation-test.sh" },
+  "thresholds": { "high": 90, "low": 70, "break": 100 },
+  "allowEmpty": true,
+  "reporters": ["clear-text"]
+}
