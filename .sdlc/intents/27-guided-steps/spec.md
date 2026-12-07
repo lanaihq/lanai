@@ -1,6 +1,6 @@
 # Spec: Step by step, one tap at a time
 
-**Status:** proposed; waits for `spec-accepted`. Intent: [intent.md](intent.md).
+**Status:** approved by Ofri in chat on 2026-12-07 ("Accept spec 27"); not built yet. Intent: [intent.md](intent.md).
 
 ## Design
 

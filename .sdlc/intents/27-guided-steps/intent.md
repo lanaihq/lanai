@@ -1,6 +1,6 @@
 # Intent: Step by step, one tap at a time
 
-**Status:** proposed · **Opened:** 2026-12-07 · **Owner:** `@ofri-peretz` · Asked by Ofri in chat on 2026-12-07.
+**Status:** accepted · **Opened:** 2026-12-07 · **Owner:** `@ofri-peretz` · Asked by Ofri in chat on 2026-12-07.
 Builds on intent 10 (guided flow), 15 (accounts) and 17 (MCP). Terms: [GLOSSARY.md](../../../GLOSSARY.md).
 
 ## Problem
