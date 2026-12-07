@@ -1,4 +1,4 @@
-// Weekly: hash each rule's `watch` page and compare with rules/watch-hashes.json.
+// Daily: hash each rule's `watch` page and compare with rules/watch-hashes.json.
 //   changed page -> an issue (`law-watch`, `rule:<id>` for every rule citing it) + a PR that records the new hash.
 //   first sight  -> a PR that records the baseline, no issue.
 // Quarterly (--manual): one issue listing every rule with no machine-checkable phrase, for a person to check by hand.

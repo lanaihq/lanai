@@ -62,7 +62,7 @@ Verified rates used in the calculator today:
 
 ## The daily drift plan
 
-One stdlib `fetch` job (intent 03's `watch.ts`, run daily instead of weekly) walks the Law inventory:
+One stdlib `fetch` job (intent 03's `watch.ts`, `watch.yml` daily at 07:00 UTC since this change) walks the Law inventory:
 
 1. **Statutes.** Fetch each entry's Online Sunshine section. Normalize (strip tags, collapse whitespace, keep from the
    section number to the end of the History note). Hash with SHA-256. Same hash: `verifiedOn` moves to today. New hash:
