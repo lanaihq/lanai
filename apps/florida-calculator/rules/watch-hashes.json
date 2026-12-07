@@ -1,1 +1,14 @@
-{}
+{
+  "http://www.leg.state.fl.us/statutes/": {
+    "sha256": "2c373cd5ae0355412788088429c7be36c827513e51e525709a571b0afe1c9ed8",
+    "checkedOn": "2026-12-07"
+  },
+  "https://guide.freddiemac.com/": {
+    "sha256": "1ad510b96375154db1c6411600249095b0afe9cbd467d3c54f6a8b6abc76099a",
+    "checkedOn": "2026-12-07"
+  },
+  "https://selling-guide.fanniemae.com/": {
+    "sha256": "b94816168ff82e2623e3c71cf00638594991f455d3329eecb81ea80a36cd5465",
+    "checkedOn": "2026-12-07"
+  }
+}
