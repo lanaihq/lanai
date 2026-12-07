@@ -27,7 +27,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 19  | [Guide workspace](intents/19-guide-workspace/)            | `npm test && npm run check:guide`                      | Pricing, Lanai LLC, Stripe                         |
 | 20  | [Blind lead cards](intents/20-blind-leads/)               | `npm test && npm run check:leads`                      | Attorney sign-off, pricing                         |
 | 21  | [Accuracy loop](intents/21-accuracy-loop/)                | `npm test && npm run check:accuracy`                   | Privacy sign-off, 30 closings                      |
-| 22  | [Demand data](intents/22-demand-data/)                    | set in its spec                                        | Attorney sign-off                                  |
+| 22  | [Demand data](intents/22-demand-data/)                    | `npm test && npm run check:demand`                     | Attorney sign-off                                  |
 | 23  | [Verified data](intents/23-verified-data/)                | set in its spec                                        | Attorney sign-off                                  |
 | 24  | [Buyer hooks](intents/24-buyer-hooks/)                    | `npm run check:buyer-hooks`                            | Five Buyer interviews                              |
 | 25  | [Report evals](intents/25-report-evals/)                  | `npm run check:evals`                                  | Reviewer for disagreements                         |
