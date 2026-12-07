@@ -1,6 +1,7 @@
 // lanai.homes landing page (intent 08, spec R3): one h1, a main, alt text, resolving links, the calculator CTA, no trackers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
 
 const { html, exists, vercel } = load();
@@ -22,6 +23,14 @@ test('the R8 form submits the price to the calculator, and the CSP allows it', (
   const csp = (f) => ({ ...vercel, headers: vercel.headers.map((h) => ({ ...h, headers: h.headers.map((x) => (x.key === 'Content-Security-Policy' ? { ...x, value: f(x.value) } : x)) })) });
   assert.match(bad(html, csp((v) => v.replace(/form-action [^;]*/, "form-action 'self'"))).join(), /CSP must end with form-action/);
   assert.match(bad(html, csp((v) => v + '.evil.example')).join(), /CSP must end with form-action/);
+  // The CSP is found by its key, not by being the first header.
+  const first = { ...vercel, headers: vercel.headers.map((h) => ({ ...h, headers: [{ key: 'X-Before', value: 'x' }, ...h.headers] })) };
+  assert.deepEqual(bad(html, first), []);
+});
+
+test('npm run check:site runs every check on the committed site', () => {
+  // execFileSync waits for the child to exit, so nothing is left running.
+  assert.match(execFileSync(process.execPath, ['--import', 'tsx', 'scripts/check-site.ts'], { encoding: 'utf8' }), /check:site ok/);
 });
 
 test('/terms and /privacy resolve to the rendered legal pages', () => {
