@@ -16,7 +16,7 @@ lanai.homes shows what Lanai offers, and the repo runs on the Interlace practice
 | 08  | [lanai.homes landing page](intents/08-landing-page/)      | `npm test && npm run check:site`                       | Merge                                 |
 | 09  | [Live deploy](intents/09-deploy/)                         | `npm run check:live`                                   | Nameservers, parking redirect         |
 | 10  | [A calculator people finish](intents/10-guided-flow/)     | `npm test && npm run check:site && npm run check:flow` | Spec approval, privacy sign-off       |
-| 11  | [Looks like a product](intents/11-visual-quality/)        | set in its spec                                        | Spec approval, screenshot sign-off    |
+| 11  | [Looks like a product](intents/11-visual-quality/)        | `npm run check:site && npm run check:look`             | Spec approval, screenshot sign-off    |
 | 12  | [Practices and goals](intents/12-practices-goals/)        | `npm run check:practices && npm run check:vrt`         | Goals sign-off, VRT baselines         |
 | 13  | [Florida law inventory](intents/13-law-inventory/)        | set in its spec                                        | Spec approval                         |
 | 14  | [Estimate for a specific Home](intents/14-home-estimate/) | set in its spec                                        | Spec approval                         |
