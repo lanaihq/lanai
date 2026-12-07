@@ -1,0 +1,231 @@
+{
+  "generatedFrom": "ofri-peretz/florida-mortgage-calculator @ bad547278988ffd158495cccaca0ab9a7325729c",
+  "scenarios": [
+    {
+      "name": "Miami-Dade condo, homestead, Amendment 3 year",
+      "input": {
+        "price": 650000,
+        "down": 20,
+        "downIsPercent": true,
+        "rate": 6.75,
+        "term": 30,
+        "county": "miami-dade",
+        "singleFamily": true,
+        "homestead": true,
+        "residentSince": "2020-01-01",
+        "closingDate": "2026-12-15",
+        "hoa": 850,
+        "insurance": 400,
+        "flood": 120,
+        "cushion": 100,
+        "otherFees": 2500,
+        "exemptions": {
+          "senior": false
+        }
+      },
+      "expected": {
+        "closingDate": "2026-12-15",
+        "loan": 520000,
+        "down": 130000,
+        "ltv": 0.8,
+        "monthly": {
+          "principalInterest": 3372.71,
+          "propertyTax": 900.42,
+          "insurance": 400,
+          "hoa": 850,
+          "flood": 120,
+          "specialAssessmentCushion": 100,
+          "pmi": 0,
+          "total": 5743.13
+        },
+        "propertyTax": {
+          "taxYear": 2027,
+          "assessed": 650000,
+          "millage": 19.9544,
+          "school": 6.623,
+          "gross": 12970.36,
+          "lines": [
+            {
+              "id": "const-2026-homestead",
+              "savings": 2165.29
+            }
+          ],
+          "annual": 10805.08,
+          "paidInNovember": 10372.88,
+          "notes": []
+        },
+        "closing": {
+          "noteDocStamps": 1820,
+          "intangibleTax": 1040,
+          "lenderTitle": 25,
+          "ownerTitle": 3325,
+          "otherFees": 2500
+        },
+        "buyerClosing": 8710,
+        "cashToClose": 138710,
+        "sellerCustomary": {
+          "deedDocStamps": 3900,
+          "ownerTitle": 0
+        },
+        "sources": {
+          "noteDocStamps": "note-doc-stamps",
+          "intangibleTax": "intangible-tax",
+          "lenderTitle": "title-rates",
+          "ownerTitle": "title-rates",
+          "deedDocStamps": "miami-dade-surtax-sfr",
+          "propertyTax": "const-2026-homestead"
+        }
+      }
+    },
+    {
+      "name": "Broward single-family, new resident, 10% down with PMI",
+      "input": {
+        "price": 720000,
+        "down": 10,
+        "downIsPercent": true,
+        "rate": 7,
+        "term": 30,
+        "county": "broward",
+        "singleFamily": true,
+        "homestead": true,
+        "residentSince": "2027-02-01",
+        "closingDate": "2027-06-01",
+        "hoa": 0,
+        "insurance": 600,
+        "flood": 0,
+        "cushion": 0,
+        "otherFees": 1800,
+        "exemptions": {
+          "widow": true
+        }
+      },
+      "expected": {
+        "closingDate": "2027-06-01",
+        "loan": 648000,
+        "down": 72000,
+        "ltv": 0.9,
+        "monthly": {
+          "principalInterest": 4311.16,
+          "propertyTax": 1042.67,
+          "insurance": 600,
+          "hoa": 0,
+          "flood": 0,
+          "specialAssessmentCushion": 0,
+          "pmi": 270,
+          "total": 6223.83
+        },
+        "propertyTax": {
+          "taxYear": 2028,
+          "assessed": 720000,
+          "millage": 18.5714,
+          "school": 6.4845,
+          "gross": 13371.41,
+          "lines": [
+            {
+              "id": "const-2026-homestead",
+              "savings": 766.46
+            },
+            {
+              "id": "widow-blind-disabled",
+              "savings": 92.86
+            }
+          ],
+          "annual": 12512.09,
+          "paidInNovember": 12011.61,
+          "notes": [
+            "new-resident"
+          ]
+        },
+        "closing": {
+          "noteDocStamps": 2268,
+          "intangibleTax": 1296,
+          "lenderTitle": 25,
+          "ownerTitle": 3675,
+          "otherFees": 1800
+        },
+        "buyerClosing": 9064,
+        "cashToClose": 81064,
+        "sellerCustomary": {
+          "deedDocStamps": 5040,
+          "ownerTitle": 0
+        },
+        "sources": {
+          "noteDocStamps": "note-doc-stamps",
+          "intangibleTax": "intangible-tax",
+          "lenderTitle": "title-rates",
+          "ownerTitle": "title-rates",
+          "deedDocStamps": "deed-doc-stamps",
+          "propertyTax": "const-2026-homestead"
+        }
+      }
+    },
+    {
+      "name": "Orange County investment, no homestead (county other, millage override)",
+      "input": {
+        "price": 410000,
+        "down": 25,
+        "downIsPercent": true,
+        "rate": 7.5,
+        "term": 30,
+        "county": "other",
+        "millage": 17.2,
+        "singleFamily": true,
+        "homestead": false,
+        "closingDate": "2026-09-01",
+        "hoa": 60,
+        "insurance": 350,
+        "flood": 0,
+        "cushion": 0,
+        "otherFees": 0
+      },
+      "expected": {
+        "closingDate": "2026-09-01",
+        "loan": 307500,
+        "down": 102500,
+        "ltv": 0.75,
+        "monthly": {
+          "principalInterest": 2150.08,
+          "propertyTax": 587.67,
+          "insurance": 350,
+          "hoa": 60,
+          "flood": 0,
+          "specialAssessmentCushion": 0,
+          "pmi": 0,
+          "total": 3147.75
+        },
+        "propertyTax": {
+          "taxYear": 2027,
+          "assessed": 410000,
+          "millage": 17.2,
+          "school": 6,
+          "gross": 7052,
+          "lines": [],
+          "annual": 7052,
+          "paidInNovember": 6769.92,
+          "notes": []
+        },
+        "closing": {
+          "noteDocStamps": 1076.25,
+          "intangibleTax": 615,
+          "lenderTitle": 25,
+          "ownerTitle": 0,
+          "otherFees": 0
+        },
+        "buyerClosing": 1716.25,
+        "cashToClose": 104216.25,
+        "sellerCustomary": {
+          "deedDocStamps": 2870,
+          "ownerTitle": 2125
+        },
+        "sources": {
+          "noteDocStamps": "note-doc-stamps",
+          "intangibleTax": "intangible-tax",
+          "lenderTitle": "title-rates",
+          "ownerTitle": "title-rates",
+          "deedDocStamps": "deed-doc-stamps",
+          "propertyTax": "trim"
+        }
+      }
+    }
+  ]
+}

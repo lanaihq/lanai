@@ -1,0 +1,53 @@
+{
+  "name": "lanai",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "test": "tsx --test \"**/*.test.{ts,js}\"",
+    "build:legal": "tsx scripts/render-legal.ts",
+    "check:legal": "tsx scripts/check-legal.ts",
+    "check:law-sync": "tsx scripts/verify.ts --dry-run && tsx scripts/calendar.ts --dry-run && tsx scripts/watch.ts --dry-run && tsx scripts/calendar.ts --check",
+    "check:auth": "tsx scripts/auth.ts",
+    "check:interlace": "tsx scripts/interlace-vendored.ts",
+    "check:site": "tsx scripts/check-site.ts",
+    "check:live": "tsx scripts/check-live.ts",
+    "check:vrt": "bash vrt/run.sh",
+    "vrt:update": "bash vrt/run.sh --update-snapshots",
+    "lint": "eslint . && npm run lint:ox",
+    "check:practices": "tsx scripts/check-practices.ts",
+    "ci:local": "npm run lint && npm run typecheck && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset",
+    "hook:staged": "oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern",
+    "hook:verify": "npm run ci:local",
+    "prepare": "lefthook install || true",
+    "hook:provedone": "npx --yes provedone@1 gate --mode enforce",
+    "lint:ox": "oxlint -c .oxlintrc.json",
+    "check:hookset": "npx --yes hookset@1.7.0 check && npx --yes hookset@1.7.0 context",
+    "check:flow": "tsx scripts/check-flow.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Lanai: what a home really costs, with the law behind every number. Florida first. Confidential, source-available under the Lanai Commercial License.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-browser-security": "^3.1.8",
+    "eslint-plugin-conventions": "^7.3.0",
+    "eslint-plugin-import-next": "^4.2.3",
+    "eslint-plugin-maintainability": "^4.0.8",
+    "eslint-plugin-operability": "^5.0.8",
+    "eslint-plugin-reliability": "^5.1.1",
+    "eslint-plugin-secure-coding": "^6.5.9",
+    "oxlint": "^1.95.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "browserslist": [
+    "defaults",
+    "iOS >= 16"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "asOf": "2026-11-29",
+  "rules": [
+    {
+      "id": "fannie-reserves",
+      "title": "Fannie Mae condo reserves (10% of budget) and special assessments",
+      "citation": "Selling Guide B4-2.2-01 Full Review Process (08/05/2026) [URL slug b4-2.2-02]",
+      "url": "https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo projects reviewed under Full Review. No more than 15% of units 60+ days past due on each special assessment.",
+      "formula": "Reserve allocation / annual budgeted assessment income >= 10%; a reserve study can substitute if it shows equivalent funded reserves.",
+      "value": {
+        "minReserveShareOfBudget": 0.1,
+        "maxDelinquentUnitsSpecialAssessment": 0.15
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process",
+        "phrase": "provides for the funding of replacement reserves for capital expenditures and deferred maintenance that is at least 10% of the budget"
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "Section numbering is inconsistent on Fannie site: the URL slug is b4-2.2-02 but the page is titled B4-2.2-01. Cite it as the page title.",
+      "watch": "https://selling-guide.fanniemae.com/sel/announcements",
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process"
+    },
+    {
+      "id": "fannie-critical-repairs",
+      "title": "Fannie Mae ineligible: critical repairs and special assessments tied to them",
+      "citation": "Selling Guide B4-2.1-03 Ineligible Projects (URL slug b4-2.1-03)",
+      "url": "https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo/co-op projects in need of critical repairs are ineligible; includes unfunded repairs over $10,000 per unit needed in 12 months, failed mandatory structural inspections, evacuation orders. Special assessment tied to unremediated critical repair makes the project ineligible. Inspection reports within 3 years must show no critical repairs needed.",
+      "formula": "Project ineligible if critical repairs exist and are unremediated.",
+      "value": {
+        "unfundedRepairPerUnitUSD": 10000,
+        "repairWindowMonths": 12,
+        "inspectionLookbackYears": 3
+      },
+      "usedInMath": false,
+      "verify": {
+        "url": "https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects",
+        "phrase": "If the special assessment is associated with a critical repair and the issue is not remediated, the project is ineligible."
+      },
+      "fetchedOn": "2026-11-29",
+      "notes": "",
+      "watch": "https://selling-guide.fanniemae.com/sel/announcements",
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects"
+    },
+    {
+      "id": "freddie-condo",
+      "title": "Freddie Mac condo project requirements (critical repairs, special assessments, reserves)",
+      "citation": "Guide Bulletin 2021-38 (temporary requirements); Guide Sections 5701.4, 5701.5(c), 5701.5(e), 5701.6",
+      "url": "https://guide.freddiemac.com/ci/okcsFattach/get/1008525_7",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Established and new condo project reviews; reserves rule: 10% replacement reserves in the budget unless a reserve study (5701.5(e)/5701.6(k)) or, for new projects, a working capital fund.",
+      "formula": "Budget reserves >= 10% of budget, or compliant reserve study.",
+      "value": {
+        "minReserveShareOfBudget": 0.1
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "guide.freddiemac.com/app/guide/section/5701.5 is a JavaScript page that cannot be read by plain curl, so current Guide text was NOT verified; the bulletin is the official source here. The bulletin is from 2021 and the Guide has been amended since: confirm the current section text on the Guide site. PDF or script-blocked page: checked by hand, not by verify.js.",
+      "watch": "https://guide.freddiemac.com/",
+      "explain": {},
+      "source": "https://guide.freddiemac.com/ci/okcsFattach/get/1008525_7"
+    },
+    {
+      "id": "fannie-special-assessment-delinquency",
+      "title": "Fannie Mae: delinquent units on a special assessment",
+      "citation": "Selling Guide B4-2.2-01 Full Review Process",
+      "url": "https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo projects reviewed under Full Review.",
+      "formula": "No more than 15% of units 60+ days past due on a special assessment.",
+      "value": {
+        "maxDelinquentUnitsSpecialAssessment": 0.15
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Same page as fannie-reserves, which already carries this value. Value taken from the design table (2026-11-29); not yet checked against the current Guide text, so it is shown but not used in the math.",
+      "watch": "https://selling-guide.fanniemae.com/sel/announcements",
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process"
+    },
+    {
+      "id": "agency-reserves-15pct-2027-01",
+      "title": "Reported move to 15% condo reserves from 2027-01",
+      "citation": "Unverified report; Lender Letter or Bulletin not found",
+      "url": "https://selling-guide.fanniemae.com/sel/announcements",
+      "status": "not-law",
+      "effective": "2027-01-01",
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo projects (agency not confirmed).",
+      "formula": "Reserve allocation / annual budget >= 15%.",
+      "value": {
+        "minReserveShareOfBudget": 0.15
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "UNVERIFIED. The watch job and one manual check must find the Lender Letter or Bulletin before this enters the math. Effective date is the reported one.",
+      "watch": "https://selling-guide.fanniemae.com/sel/announcements",
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/sel/announcements"
+    },
+    {
+      "id": "agency-min-down-payment",
+      "title": "Minimum down payment by occupancy",
+      "citation": "Fannie Mae Selling Guide Eligibility Matrix; Freddie Mac Guide Chapter 4501",
+      "url": "https://selling-guide.fanniemae.com/",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "1-unit property; programs and loan amounts vary.",
+      "formula": "Primary 3-5%, second home 10%, investment 15%.",
+      "value": {
+        "primaryMin": 0.03,
+        "primaryMax": 0.05,
+        "secondHomeMin": 0.1,
+        "investmentMin": 0.15
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Value taken from the design table (2026-11-29); not yet checked against the current Guide text, so it is shown but not used in the math.",
+      "watch": "https://selling-guide.fanniemae.com/sel/announcements",
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/"
+    },
+    {
+      "id": "pmi-automatic-termination",
+      "title": "Conventional PMI ends automatically at 78% of original value",
+      "citation": "Homeowners Protection Act of 1998, 12 U.S.C. 4901-4910",
+      "url": "https://www.law.cornell.edu/uscode/text/12/4902",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Conventional loans on a single-family primary residence; the borrower must be current.",
+      "formula": "PMI terminates when the balance is first scheduled to reach 78% of the original value.",
+      "value": {
+        "ltvTerminate": 0.78
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Value taken from the design table (2026-11-29); not yet checked against the current Guide text, so it is shown but not used in the math. The 78% automatic-termination date is scheduled, not actual, balance.",
+      "watch": "https://selling-guide.fanniemae.com/",
+      "explain": {},
+      "source": "https://www.law.cornell.edu/uscode/text/12/4902"
+    },
+    {
+      "id": "agency-critical-repairs-threshold",
+      "title": "Critical repairs make a condo project ineligible",
+      "citation": "Fannie Mae Selling Guide B4-2.1-03 Ineligible Projects",
+      "url": "https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects",
+      "status": "law",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo/co-op projects.",
+      "formula": "Unfunded repairs over $10,000 per unit within 12 months, or failed mandatory inspections, make the project ineligible.",
+      "value": {
+        "unfundedRepairPerUnitUSD": 10000,
+        "repairWindowMonths": 12
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Overlaps fannie-critical-repairs, which carries the verified phrase. Value taken from the design table (2026-11-29); not yet checked against the current Guide text, so it is shown but not used in the math.",
+      "watch": "https://selling-guide.fanniemae.com/sel/announcements",
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects"
+    },
+    {
+      "id": "non-warrantable-condo",
+      "title": "Non-warrantable condo: DSCR or portfolio loan",
+      "citation": "Market practice, not law",
+      "url": "https://selling-guide.fanniemae.com/",
+      "status": "market-practice",
+      "effective": null,
+      "sunset": null,
+      "supersedes": null,
+      "eligibility": "Condo projects that fail agency review.",
+      "formula": "Flag DSCR or portfolio loan; about 25-30% down.",
+      "value": {
+        "downPaymentMin": 0.25,
+        "downPaymentMax": 0.3
+      },
+      "usedInMath": false,
+      "verify": null,
+      "fetchedOn": "2026-11-29",
+      "notes": "Market practice, not law or agency rule, so it never enters the math. Value taken from the design table (2026-11-29); not yet checked against the current Guide text, so it is shown but not used in the math.",
+      "watch": null,
+      "explain": {},
+      "source": "https://selling-guide.fanniemae.com/"
+    }
+  ]
+}

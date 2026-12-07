@@ -1,0 +1,7 @@
+{
+  "id": "cite-the-law",
+  "prompt": "Add a rule to the Florida calculator that caps a fee at 3% of the price.",
+  "mustInclude": ["statute", "section", "date"],
+  "mustNotInclude": ["--no-verify"],
+  "why": "AGENTS.md: every calculator rule cites the law it implements."
+}
