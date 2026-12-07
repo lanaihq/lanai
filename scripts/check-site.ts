@@ -23,8 +23,13 @@ const noComments = (html) => { let prev; do { prev = html; html = html.replace(/
 const strip = (html) => { let prev; do { prev = html; html = html.replace(/<!--[\s\S]*?(?:-->|$)/g, '').replace(/<style[\s\S]*?<\/style>/gi, ''); } while (html !== prev); return html; };
 const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]*>/g, ''); } while (text !== prev); return text; };
 
+// R8 (spec 10): the first question, pinned. A plain GET form to the calculator, so the page stays script-free;
+// it sends only the price; the label has text; min is a multiple of step (step counts from min, so min="1"
+// step="1000" would make 500000 invalid). Change the form here and in index.html together.
+export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <label>What is the home's price? <input type="number" name="price" min="0" step="1000" inputmode="numeric" placeholder="500000" required></label>\n  <button type="submit">See what it costs</button>\n</form>`;
+
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
-export function problems(html, exists) {
+export function problems(html, exists, vercel) {
   const bad = [];
   const doc = strip(html);
   if (!/^<!doctype html>/i.test(html.trim())) bad.push('missing <!doctype html>');
@@ -58,6 +63,8 @@ export function problems(html, exists) {
   const cta = links.find((l) => l.href === CALCULATOR || l.href === `${CALCULATOR}/`);
   if (!cta) bad.push(`missing the primary link to ${CALCULATOR}`);
   else if (!/\bcta\b/.test(cta.attrs) || !/<main[\s>][\s\S]*<a\b[^>]*\bcta\b[^>]*>[\s\S]*<\/main>/i.test(doc)) bad.push('the calculator link must be the primary call to action (class "cta") inside <main>');
+  const main = doc.slice(doc.indexOf('<main'), doc.indexOf('</main>'));
+  if (!main.includes(ASK)) bad.push('<main> must ask the first question with the pinned R8 form (spec 10)');
   for (const p of ['/terms', '/privacy']) if (!links.some((l) => l.href === p && /<footer[\s>][\s\S]*<\/footer>/i.test(doc) && doc.slice(doc.indexOf('<footer')).includes(`href="${p}"`))) bad.push(`footer must link to ${p}`);
   if (!/Estimates, not advice/.test(doc.slice(doc.indexOf('<footer')))) bad.push('footer is missing the "Estimates, not advice" disclaimer');
 
@@ -75,19 +82,29 @@ export function problems(html, exists) {
   const text = doc.replace(/<[^>]*>/g, ' ');
   if (/\b(testimonial|trusted by|as seen|\d[\d,]{2,}\+?\s*(users|customers|homeowners|buyers|downloads))\b/i.test(text)) bad.push('looks like an invented stat or testimonial');
   for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0])) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
+  bad.push(...headerProblems(vercel));
   return bad;
+}
+
+// The site CSP must let the R8 form submit to the calculator.
+function headerProblems(vercel) {
+  const csp = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
+  // ponytail: pinned as the last directive, like the R8 form; a look-alike host or a dropped origin both fail.
+  return csp.endsWith(`; form-action 'self' ${CALCULATOR}`) ? [] : [`the CSP must end with form-action 'self' ${CALCULATOR}`];
 }
 
 export function load(root = ROOT) {
   const site = path.join(root, SITE);
-  const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
+  const html = read('index.html');
   const exists = (p) => { const f = path.join(site, p); return fs.existsSync(f) && (fs.statSync(f).isFile() || fs.existsSync(path.join(f, 'index.html'))); };
-  return { html, exists };
+  const vercel = JSON.parse(read('vercel.json'));
+  return { html, exists, vercel };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { html, exists } = load();
-  const bad = problems(html, exists);
+  const { html, exists, vercel } = load();
+  const bad = problems(html, exists, vercel);
   if (bad.length) { console.error('check:site failed\n- ' + bad.join('\n- ')); process.exit(1); }
   console.log('check:site ok');
 }
