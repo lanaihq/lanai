@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // check:site (intent 08). Static checks on apps/site: structure and accessibility basics, internal links resolve,
-// the calculator link, no scripts or third-party loads (no trackers), pricing marked (hypothesis).
+// the calculator link, one primary CTA and ENGAGEMENT.md (ENG-2, ENG-8), no scripts or third-party loads (no trackers), pricing marked (hypothesis).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,10 +26,10 @@ const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]
 // R8 (spec 10): the first question, pinned. A plain GET form to the calculator, so the page stays script-free;
 // Step 1 of intent 27: a tapped price goes as q1, a typed one as price; the label has text; no step attribute (step
 // counts from min, so min="1" step="1000" would make 500000 invalid). Change the form here and in index.html together.
-export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <fieldset class="step" data-step="q1">\n    <legend>What is the home's price?</legend>\n    <button name="q1" value="300000">$300k</button>\n    <button name="q1" value="400000">$400k</button>\n    <button name="q1" value="500000">$500k</button>\n    <button name="q1" value="750000">$750k</button>\n    <button name="q1" value="1000000">$1M</button>\n    <label>Type a price <input type="number" name="price" min="1" inputmode="numeric" placeholder="500000"></label>\n    <button>See what it costs</button>\n  </fieldset>\n</form>`;
+export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <fieldset class="step" data-step="q1">\n    <legend>What is the home's price?</legend>\n    <button name="q1" value="300000">$300k</button>\n    <button name="q1" value="400000">$400k</button>\n    <button name="q1" value="500000">$500k</button>\n    <button name="q1" value="750000">$750k</button>\n    <button name="q1" value="1000000">$1M</button>\n    <label>Type a price <input type="number" name="price" min="1" inputmode="numeric" placeholder="500000"></label>\n    <button type="submit" class="cta" data-cta="primary">See what it costs</button>\n  </fieldset>\n</form>`;
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
-export function problems(html, exists, vercel) {
+export function problems(html, exists, vercel, engagement) {
   const bad = [];
   const doc = strip(html);
   if (!/^<!doctype html>/i.test(html.trim())) bad.push('missing <!doctype html>');
@@ -60,10 +60,11 @@ export function problems(html, exists, vercel) {
     if (/^(?:https?:)?\/\/(?!(?:calculator\.florida\.lanai\.homes(?:[/?#]|$)|github\.com\/))/.test(l.href)) bad.push(`unexpected external link: ${l.href}`);
     if (l.href.startsWith('http:')) bad.push(`link is not https: ${l.href}`);
   }
-  const cta = links.find((l) => l.href === CALCULATOR || l.href === `${CALCULATOR}/`);
-  if (!cta) bad.push(`missing the primary link to ${CALCULATOR}`);
-  else if (!/\bcta\b/.test(cta.attrs) || !/<main[\s>][\s\S]*<a\b[^>]*\bcta\b[^>]*>[\s\S]*<\/main>/i.test(doc)) bad.push('the calculator link must be the primary call to action (class "cta") inside <main>');
+  if (!links.some((l) => l.href === CALCULATOR || l.href === `${CALCULATOR}/`)) bad.push(`missing the link to ${CALCULATOR}`);
   const main = doc.slice(doc.indexOf('<main'), doc.indexOf('</main>'));
+  // ENG-2 (interlace ENGAGEMENT_PHILOSOPHY.md): one primary CTA per view. Here it is the R8 form's button (pinned in ASK),
+  // so the page leads with the price question and every other action is secondary.
+  if (count(doc, /data-cta="primary"/g) !== 1) bad.push(`need exactly one data-cta="primary", found ${count(doc, /data-cta="primary"/g)}`);
   if (!main.includes(ASK)) bad.push('<main> must ask the first question with the pinned R8 form (spec 10)');
   for (const p of ['/terms', '/privacy']) if (!links.some((l) => l.href === p && /<footer[\s>][\s\S]*<\/footer>/i.test(doc) && doc.slice(doc.indexOf('<footer')).includes(`href="${p}"`))) bad.push(`footer must link to ${p}`);
   if (!/Estimates, not advice/.test(doc.slice(doc.indexOf('<footer')))) bad.push('footer is missing the "Estimates, not advice" disclaimer');
@@ -83,6 +84,9 @@ export function problems(html, exists, vercel) {
   if (/\b(testimonial|trusted by|as seen|\d[\d,]{2,}\+?\s*(users|customers|homeowners|buyers|downloads))\b/i.test(text)) bad.push('looks like an invented stat or testimonial');
   for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0])) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
   bad.push(...headerProblems(vercel));
+  // ENG-2, ENG-8: the app declares its activation event and primary CTA in apps/site/ENGAGEMENT.md.
+  if (!engagement) bad.push('apps/site/ENGAGEMENT.md is missing');
+  else for (const label of ['Activation event', 'Primary CTA']) if (!new RegExp(`^- \\*\\*${label}:\\*\\* \\S`, 'm').test(engagement)) bad.push(`ENGAGEMENT.md must declare - **${label}:** …`);
   return bad;
 }
 
@@ -99,12 +103,13 @@ export function load(root = ROOT) {
   const html = read('index.html');
   const exists = (p) => { const f = path.join(site, p); return fs.existsSync(f) && (fs.statSync(f).isFile() || fs.existsSync(path.join(f, 'index.html'))); };
   const vercel = JSON.parse(read('vercel.json'));
-  return { html, exists, vercel };
+  const engagement = fs.existsSync(path.join(site, 'ENGAGEMENT.md')) ? read('ENGAGEMENT.md') : '';
+  return { html, exists, vercel, engagement };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { html, exists, vercel } = load();
-  const bad = problems(html, exists, vercel);
+  const { html, exists, vercel, engagement } = load();
+  const bad = problems(html, exists, vercel, engagement);
   if (bad.length) { console.error('check:site failed\n- ' + bad.join('\n- ')); process.exit(1); }
   console.log('check:site ok');
 }

@@ -18,7 +18,7 @@ import operability from 'eslint-plugin-operability';
 import { parser as tsParser } from 'typescript-eslint';
 
 export default [
-  { ignores: ['**/node_modules/**', '**/dist/**', '**/.claude/**', 'vrt/**'] },
+  { ignores: ['**/node_modules/**', '**/dist/**', '**/.claude/**', '.oxmutate-tmp/**', 'vrt/**'] },
   { files: ['**/*.ts'], languageOptions: { parser: tsParser } },
   browserSecurity.recommended,
   secureCoding.recommended,
