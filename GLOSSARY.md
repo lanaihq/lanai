@@ -92,6 +92,15 @@ _Avoid_: lead (implies contact details are sold).
 at least 10 Buyers.
 _Avoid_: user data, buyer data.
 
+**Data source**: one public page or dataset Lanai watches for changes (a statute, a bill, a published count), with its
+URL, Citation and the rules that use it. Listed in `apps/florida-calculator/rules/sources.json`.
+
+**Refresh issue**: the GitHub issue a Data source change opens: source, Citation, old and new value, affected rules, date.
+One open issue per Data source.
+
+**Scout**: the agent that turns a Refresh issue into a pull request and works it until it merges.
+_Avoid_: bot, agent (alone).
+
 ## Loan and closing
 
 Lanai is not a lender or broker; these terms name what a Buyer's lender and closing agent use.
