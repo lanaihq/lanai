@@ -79,7 +79,81 @@ Sources: [PostHog MCP FAQ](https://posthog.com/docs/model-context-protocol/faq.m
 [Implementing MCP tools](https://posthog.com/handbook/engineering/ai/implementing-mcp-tools.md),
 [How AI agents behave: 63M MCP tool calls](https://posthog.com/blog/how-ai-agents-behave).
 
-## 5. Tensions, flagged not dropped
+## 5. Positioning: alongside Zillow, not against it
+
+A buyer finds the home on Zillow, Redfin or Realtor.com and keeps browsing there. Lanai does not compete for browsing
+time. It wins the visit a buyer makes with one question the portal answers badly: _what will this home really cost me
+each month, and why?_ The visit is short and ends with a number the buyer trusts and can show their agent or lender.
+Success is answered questions and returning Estimates, not minutes on site.
+
+What Lanai gives that the portals do not give free or easily
+([landscape report](../reports/Florida%20real%20estate%20data%20landscape.md)):
+
+| Buyer question                              | What portals show today                                          | What Lanai shows                                                                                   |
+| ------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| My property tax after I buy                 | The seller's bill, capped by the seller's Save Our Homes         | Reassessed tax on the next January 1, portability and homestead, each line citing its statute      |
+| My insurance                                | One generic line in a payment estimate; climate scores withdrawn | A wind and flood range against the regulator's averages, and what changes it (roof, mitigation)    |
+| This condo's hidden costs                   | The HOA fee                                                      | Milestone, SIRS and special-assessment checks (SB 4-D, HB 913), estoppel limits, buyer review days |
+| CDD and other non-ad valorem charges        | Often missing                                                    | The CDD and assessment lines from the tax roll                                                     |
+| Cash to close                               | A generic percentage                                             | Doc stamps (Miami-Dade surtax included), title and closing lines with their law                    |
+| What changed in the law since I last looked | Nothing                                                          | `florida_law_changes_since`, dated                                                                 |
+
+The tax gap narrows on Feb 1, 2027: HB 7031-E makes listing platforms show a post-sale tax estimate or link to the
+appraiser's estimator. Lanai's edge is then the whole monthly cost with a citation per line, the condo and insurance
+lines no portal shows, and the answer arriving inside the buyer's assistant through the MCP. The free calculator and the
+law tools stay free (§3), so the clear value never sits behind a wall.
+
+Borrowed from Zillow as concepts, not competed with: one number per home (their Zestimate, our Estimate total), a
+shareable page per home, saved homes with alerts. Lanai takes no Zillow data and scrapes no portal: the buyer types or
+pastes the address.
+
+## 6. Product practices taken from PostHog
+
+| PostHog practice                                                                   | Lanai                                                                                                                                             |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Activation is the set of actions that predicts use three months later, per product | Buyer: an Estimate for a real address with one cost line opened to its citation. Guide: a shared report. MCP: a key making calls in a second week |
+| Activation must be reached by many, not a perfect few                              | Measure the share of visits that reach it from the no-ID counts (15); move the definition if it is too narrow                                     |
+| Ship behind a flag, measure, then delete the flag                                  | A static flags file in the repo (no runtime dependency); every flag names its removal step in the spec                                            |
+| Engineers own the product metric                                                   | Each intent's Outcome names the metric it moves, checked by a command                                                                             |
+| Dogfood, but not instead of talking to users                                       | Ofri runs his own Estimates; each release adds five buyer or agent conversations to the intent                                                    |
+| Docs are product                                                                   | The MCP docs page and tool descriptions are tested by evals (18, R13)                                                                             |
+| Free tier generous, pricing public                                                 | Laws and the calculator free forever; tier prices public once tested **(hypothesis)**                                                             |
+
+Sources: [PostHog handbook: feature success](https://posthog.com/handbook/small-teams/feature-success),
+[Measuring feature success](https://posthog.com/product-engineers/measuring-feature-success),
+[Dogfooding](https://posthog.com/product-engineers/dogfooding),
+[Feature flag mistakes](https://newsletter.posthog.com/p/dont-make-these-classic-feature-flag).
+
+## 7. Security practices taken from Clerk, applied to Supabase Auth
+
+Sign-in stays on Supabase Auth (ADR 0004); Clerk sets the bar it must meet.
+
+| Clerk practice                                                              | Lanai on Supabase Auth                                                                                  |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 60-second session JWT, refreshed in the background; tokens reset at sign-in | Short access-token expiry, refresh-token rotation with reuse detection                                  |
+| Session cookie SameSite=Lax; a navigation never mutates                     | Lax cookies; every write is a POST with the token; no GET changes state                                 |
+| Bot protection on sign-up (Turnstile)                                       | CAPTCHA on sign-up and magic-link requests                                                              |
+| Breached-password check (HaveIBeenPwned)                                    | Lanai has no passwords (magic link and Google), so none to breach; keep it that way                     |
+| Rate limits, 429 with Retry-After, lockout                                  | Supabase auth rate limits on; the same 429 shape as the MCP (18, R11)                                   |
+| Enumeration protection                                                      | The magic-link screen says the same thing whether the email exists or not                               |
+| Step-up reverification before sensitive actions                             | Re-sign-in before creating an API key, sharing a client report or deleting an account                   |
+| MFA with backup codes                                                       | TOTP required for Guide accounts, which hold client data                                                |
+| Revocable sessions, new-device alerts                                       | A sessions list with "sign out everywhere"; email on a new device                                       |
+| Webhooks verified, payload untrusted until checked, dedupe on message ID    | Stripe signature check and dedupe on the event ID (18)                                                  |
+| MCP sign-in is OAuth with per-capability scopes                             | OAuth for the hosted MCP, scoped keys as fallback (18, R10)                                             |
+| SOC 2 Type 2, third-party pen tests                                         | Not before revenue; a pen test before the Data tier (28) ships                                          |
+| (Supabase-specific)                                                         | Row-level security on every table in schema `lanai`; the security advisors show no errors before Deploy |
+
+Each row becomes a numbered step with a failing check in spec 15 (accounts) or 18 (API) when that spec is built.
+
+Sources: [How Clerk protects your users](https://clerk.com/articles/clerk-security-how-we-protect-your-users),
+[CSRF protection](https://clerk.com/docs/guides/secure/best-practices/csrf-protection),
+[Reverification](https://clerk.com/docs/guides/secure/reverification.md),
+[Bot protection](https://clerk.com/docs/guides/protect/bot-protection.md),
+[Enumeration protection](https://clerk.com/docs/guides/protect/user-enumeration-protection.md),
+[Webhooks](https://clerk.com/docs/webhooks/overview), [Clerk MCP](https://clerk.com/docs/mcp/overview).
+
+## 8. Tensions, flagged not dropped
 
 - **Hosted MCP vs "packages never services".** The rules stay in the npm package (ADR 0002); the hosted server only
   wraps it with auth, metering and aggregates. The free path stays local.
@@ -92,3 +166,4 @@ Sources: [PostHog MCP FAQ](https://posthog.com/docs/model-context-protocol/faq.m
 - Ofri: merge PR #47 and accept its Deploy; find counsel for intent 16.
 - Agent: amend spec 17 (stdio) and spec 18 (HTTP) with §4 as numbered steps and checks, then submit for acceptance.
 - Agent: add rows 27 and 28 to `.sdlc/ROADMAP.md`.
+- Agent: fold §6 activation metrics into spec 15 and §7 security rows into specs 15 and 18 as checked steps.
