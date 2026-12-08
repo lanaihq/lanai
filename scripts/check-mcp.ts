@@ -16,8 +16,8 @@ export const TOOLS = ['florida_home_cost_estimate', 'florida_law_changes_since',
 export const NOTE = 'verify with your closing agent';
 // R1: the package carries the engine and every rule file, by path reference to the calculator.
 export const PACKED = {
-  [RULES]: ['calc.js', 'explain.js', 'index.js', 'input-schema.json', 'rules/agencies.json', 'rules/florida-counties.json', 'rules/florida-statutes.json', 'rules/schema.json'],
-  [MCP]: ['server.js'],
+  [RULES]: ['calc.js', 'explain.js', 'index.js', 'input-schema.json', 'rules/agencies.json', 'rules/florida-counties.json', 'rules/florida-statutes.json', 'rules/schema.json', 'LICENSE'],
+  [MCP]: ['server.js', 'LICENSE'],
 };
 
 // R4: every object that holds a number also holds its citation and verifiedOn, and the result carries the note.
