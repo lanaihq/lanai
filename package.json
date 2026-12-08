@@ -67,5 +67,8 @@
   "browserslist": [
     "defaults",
     "iOS >= 16"
+  ],
+  "workspaces": [
+    "packages/*"
   ]
 }

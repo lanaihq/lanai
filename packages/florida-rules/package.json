@@ -1,0 +1,29 @@
+{
+  "name": "@lanai/florida-rules",
+  "version": "0.1.0",
+  "description": "Florida home-cost rules with the law behind every number: the Lanai calculator's engine, rule files and citations.",
+  "type": "commonjs",
+  "main": "index.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "index.js",
+    "calc.js",
+    "explain.js",
+    "schema-validate.js",
+    "input-schema.json",
+    "rules/*.json",
+    "!rules/watch-hashes.json"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lanaihq/lanai.git",
+    "directory": "packages/florida-rules"
+  },
+  "scripts": {
+    "prepack": "node links.js copy",
+    "postpack": "node links.js link"
+  }
+}
