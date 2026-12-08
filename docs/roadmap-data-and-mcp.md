@@ -109,20 +109,24 @@ pastes the address.
 
 ## 6. Product practices taken from PostHog
 
-| PostHog practice                                                                   | Lanai                                                                                                                                             |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Activation is the set of actions that predicts use three months later, per product | Buyer: an Estimate for a real address with one cost line opened to its citation. Guide: a shared report. MCP: a key making calls in a second week |
-| Activation must be reached by many, not a perfect few                              | Measure the share of visits that reach it from the no-ID counts (15); move the definition if it is too narrow                                     |
-| Ship behind a flag, measure, then delete the flag                                  | A static flags file in the repo (no runtime dependency); every flag names its removal step in the spec                                            |
-| Engineers own the product metric                                                   | Each intent's Outcome names the metric it moves, checked by a command                                                                             |
-| Dogfood, but not instead of talking to users                                       | Ofri runs his own Estimates; each release adds five buyer or agent conversations to the intent                                                    |
-| Docs are product                                                                   | The MCP docs page and tool descriptions are tested by evals (18, R13)                                                                             |
-| Free tier generous, pricing public                                                 | Laws and the calculator free forever; tier prices public once tested **(hypothesis)**                                                             |
+| PostHog practice                                                                                   | Lanai                                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Activation is the set of actions that predicts use three months later, per product                 | Buyer: an Estimate for a real address with one cost line opened to its citation. Guide: a shared report. MCP: a key making calls in a second week           |
+| Activation must be reached by many, not a perfect few                                              | Measure the share of visits that reach it from the no-ID counts (15); move the definition if it is too narrow                                               |
+| Ship behind a flag, measure, then delete the flag                                                  | A static flags file in the repo (no runtime dependency); every flag names its removal step in the spec                                                      |
+| Engineers own the product metric                                                                   | Each intent's Outcome names the metric it moves, checked by a command                                                                                       |
+| Dogfood, but not instead of talking to users                                                       | Ofri runs his own Estimates; each release adds five buyer or agent conversations to the intent                                                              |
+| Docs are product                                                                                   | The MCP docs page and tool descriptions are tested by evals (18, R13)                                                                                       |
+| Product engineers talk to users and do support; explore problems, never ask "would you use this?"  | The engineer on an intent answers its support mail and runs its five conversations                                                                          |
+| Generous free tier; usage-based paid tiers; public prices; free users keep their price on a change | Laws and calculator free forever; free key at 1,000 calls a month; Guide and Data prices public once tested, with notice before any change **(hypothesis)** |
 
 Sources: [PostHog handbook: feature success](https://posthog.com/handbook/small-teams/feature-success),
 [Measuring feature success](https://posthog.com/product-engineers/measuring-feature-success),
 [Dogfooding](https://posthog.com/product-engineers/dogfooding),
-[Feature flag mistakes](https://newsletter.posthog.com/p/dont-make-these-classic-feature-flag).
+[Feature flag mistakes](https://newsletter.posthog.com/p/dont-make-these-classic-feature-flag),
+[Per-product activation](https://posthog.com/handbook/growth/growth-engineering/per-product-activation),
+[Feature pricing](https://posthog.com/handbook/engineering/feature-pricing.md),
+[Talk to users](https://newsletter.posthog.com/p/talk-to-users).
 
 ## 7. Security practices taken from Clerk, applied to Supabase Auth
 
