@@ -25,5 +25,8 @@
   "scripts": {
     "prepack": "node links.js copy",
     "postpack": "node links.js link"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

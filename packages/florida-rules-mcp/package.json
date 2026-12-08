@@ -27,5 +27,8 @@
   "scripts": {
     "prepack": "rm LICENSE && cp ../../LICENSE LICENSE",
     "postpack": "rm LICENSE && ln -s ../../LICENSE LICENSE"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

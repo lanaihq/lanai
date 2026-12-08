@@ -256,6 +256,19 @@ function checkHooks(errors) {
   exists(errors, "commitlint.config.mjs");
 }
 
+// Spec 17 step 5: the rules packages publish only from a rules-v* tag, after a human approves, with npm provenance.
+export function publishProblems(yml) {
+  const checks: [RegExp, string][] = [
+    [/tags: \[["']?rules-v\*/, "publish.yml must run on a rules-v* tag"],
+    [/environment: npm/, "publish.yml must wait for the npm environment's approval"],
+    [/--provenance -w packages\/florida-rules$/m, "publish.yml must publish @lanai/florida-rules with --provenance"],
+    [/--provenance -w packages\/florida-rules-mcp$/m, "publish.yml must publish @lanai/florida-rules-mcp with --provenance"],
+  ];
+  return checks
+    .filter(([re]) => !re.test(yml))
+    .map(([, m]) => m);
+}
+
 function checkWorkflows(errors) {
   for (const f of [
     "ci",
@@ -271,6 +284,7 @@ function checkWorkflows(errors) {
     existsSync(`.github/workflows/${n}.yml`)
       ? code(`.github/workflows/${n}.yml`)
       : "";
+  errors.push(...publishProblems(wf("publish")));
   if (!wf("ci").includes("npm run ci:local"))
     errors.push("ci.yml must run npm run ci:local");
   if (!/hookset-check\.yml@hookset@\d/.test(wf("hooks")))
