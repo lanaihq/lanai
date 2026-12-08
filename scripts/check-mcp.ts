@@ -65,31 +65,38 @@ export function connect(file: string) {
   return { rpc, send, call, close: () => child.kill() };
 }
 
-export async function run() {
-  const missing = [RULES, MCP].filter((p) => !fs.existsSync(path.join(ROOT, p, 'package.json'))).map((p) => `${p} is missing`);
+// The tools against the golden scenarios: names, Citations on every number, and the estimate equal to calculate().
+export async function toolProblems(mcp, scenarios, expected) {
+  const bad = [];
+  const names = (await mcp.rpc('tools/list', {})).result.tools.map((t) => t.name).sort();
+  if (names.join() !== TOOLS.join()) bad.push(`tools must be ${TOOLS.join(', ')}, found ${names.join(', ')}`);
+  for (const s of scenarios) {
+    const estimate = await mcp.call(TOOLS[0], { inputs: s.input });
+    bad.push(...problems(`${TOOLS[0]} ${s.name}`, estimate));
+    bad.push(...differences(s.name, estimate.lines, await expected(s.input)));
+    bad.push(...problems(`${TOOLS[2]} ${s.name}`, await mcp.call(TOOLS[2], { costLine: 'deedDocStamps', inputs: s.input })));
+  }
+  const changes = await mcp.call(TOOLS[1], { since: '2026-01-01' });
+  if (!changes.changes?.length) bad.push(`${TOOLS[1]} found no change since 2026-01-01`);
+  bad.push(...problems(TOOLS[1], changes));
+  return bad;
+}
+
+export async function run(root = ROOT) {
+  const missing = [RULES, MCP].filter((p) => !fs.existsSync(path.join(root, p, 'package.json'))).map((p) => `${p} is missing`);
   if (missing.length) return missing;
   const bad = [];
   for (const pkg of [RULES, MCP]) {
-    const [packed] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '-w', pkg], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    const [packed] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '-w', pkg], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
     bad.push(...packProblems(pkg, packed.files.map((f) => f.path)));
   }
-  const calc = require(path.join(ROOT, 'apps/florida-calculator/calc.js'));
-  const golden = require(path.join(ROOT, 'apps/florida-calculator/test/golden.json'));
-  const mcp = connect(path.join(ROOT, MCP, 'server.js'));
+  const calc = require(path.join(root, 'apps/florida-calculator/calc.js'));
+  const golden = require(path.join(root, 'apps/florida-calculator/test/golden.json'));
+  const mcp = connect(path.join(root, MCP, 'server.js'));
   try {
     await mcp.rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'check-mcp', version: '0' } });
     mcp.send({ method: 'notifications/initialized' });
-    const names = (await mcp.rpc('tools/list', {})).result.tools.map((t) => t.name).sort();
-    if (names.join() !== TOOLS.join()) bad.push(`tools must be ${TOOLS.join(', ')}, found ${names.join(', ')}`);
-    for (const s of golden.scenarios) {
-      const estimate = await mcp.call(TOOLS[0], { inputs: s.input });
-      bad.push(...problems(`${TOOLS[0]} ${s.name}`, estimate));
-      bad.push(...differences(s.name, estimate.lines, calc.calculate(s.input, await calc.loadRules(s.input.closingDate))));
-      bad.push(...problems(`${TOOLS[2]} ${s.name}`, await mcp.call(TOOLS[2], { costLine: 'deedDocStamps', inputs: s.input })));
-    }
-    const changes = await mcp.call(TOOLS[1], { since: '2026-01-01' });
-    if (!changes.changes?.length) bad.push(`${TOOLS[1]} found no change since 2026-01-01`);
-    bad.push(...problems(TOOLS[1], changes));
+    bad.push(...(await toolProblems(mcp, golden.scenarios, async (input) => calc.calculate(input, await calc.loadRules(input.closingDate)))));
   } finally {
     mcp.close();
   }

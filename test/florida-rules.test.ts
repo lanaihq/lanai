@@ -1,6 +1,7 @@
 // @lanai/florida-rules (intent 17, R1, R2): the package runs the calculator's own files and cites every line.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -9,7 +10,10 @@ const calc = require('../apps/florida-calculator/calc.js');
 const golden = require('../apps/florida-calculator/test/golden.json');
 
 test('the package uses the calculator files themselves (R1)', () => {
-  assert.equal(require.resolve('../packages/florida-rules/calc.js'), require.resolve('../apps/florida-calculator/calc.js'));
+  // ponytail: contents, not paths; the oxmutate sandbox rewrites the links to absolute ones.
+  for (const f of ['calc.js', 'explain.js', 'rules/florida-statutes.json']) {
+    assert.equal(fs.readFileSync(new URL(`../packages/florida-rules/${f}`, import.meta.url), 'utf8'), fs.readFileSync(new URL(`../apps/florida-calculator/${f}`, import.meta.url), 'utf8'), f);
+  }
 });
 
 test('estimate matches calculate() and cites every line (R2)', async () => {
