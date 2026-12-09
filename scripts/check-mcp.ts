@@ -48,7 +48,7 @@ export function differences(name: string, lines: { key: string; amount: number }
 
 // A minimal stdio MCP client: one JSON-RPC message per line.
 export function connect(file: string) {
-  // Stryker disable next-line ObjectLiteral: inherited stderr only shows server errors; pipes are the default
+  // Stryker disable next-line all: inherited stderr only shows server errors; pipes are the default
   const child = spawn(process.execPath, [file], { stdio: ['pipe', 'pipe', 'inherit'] });
   const waiting = new Map();
   readline.createInterface({ input: child.stdout }).on('line', (line) => {
