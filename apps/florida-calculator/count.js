@@ -24,5 +24,12 @@
   });
   // app.js calls this after the first total renders.
   window.lanaiFirstTotal = () => { window.lanaiFirstTotal = null; send('first_total', { ms: Math.round(performance.now()) }); };
+  // Sign-in funnel (intent 15, R5): once per page load each, never the email or the user id. app.js calls lanaiSigninDone
+  // on a fresh sign-in.
+  let prompted = false;
+  document.addEventListener('click', (e) => {
+    if (!prompted && e.target.closest?.('[data-go="gate"]')) { prompted = true; send('signin_prompt', {}); }
+  });
+  window.lanaiSigninDone = () => { window.lanaiSigninDone = null; send('signin_done', {}); };
   addEventListener('pagehide', () => { send('estimate_done', { own_share: Math.round((touched.size / fields.length) * 100) / 100 }); }, { once: true });
 })();

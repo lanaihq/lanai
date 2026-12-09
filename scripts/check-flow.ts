@@ -15,6 +15,9 @@ export const SENDS = [
   "send('step_answered', { step })",
   "send('first_total', { ms: Math.round(performance.now()) })",
   "send('estimate_done', { own_share: Math.round((touched.size / fields.length) * 100) / 100 })",
+  // Intent 15 R5: the sign-in funnel, with no email and no user id.
+  "send('signin_prompt', {})",
+  "send('signin_done', {})",
 ];
 export const HELPER = "const send = (event, properties) => navigator.sendBeacon('/ingest/i/v0/e/', JSON.stringify({ api_key: TOKEN, event, distinct_id: id, properties: { ...properties, $process_person_profile: false } }));";
 
