@@ -96,6 +96,7 @@
       "number": 9,
       "labels": [
         "law-watch",
+        "data-refresh",
         "watch:5c54552ae8",
         "rule:r-open"
       ]
@@ -103,8 +104,8 @@
   ],
   "openPrs": [],
   "expect": [
-    "issue:create:law-watch+watch:62592191fe",
-    "issue:skip:law-watch+watch:5c54552ae8",
+    "issue:create:law-watch+data-refresh+watch:62592191fe",
+    "issue:skip:law-watch+data-refresh+watch:5c54552ae8",
     "pr:open:watch/hashes",
     "issue:create:manual-check:2026-Q4"
   ]

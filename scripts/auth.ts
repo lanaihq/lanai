@@ -38,8 +38,9 @@ export function problems(files) {
   const tables = [...migrations.matchAll(/create table (?:if not exists )?(public\.\w+)/gi)].map((m) => m[1]);
   // One shared database for now (Ofri, 2026-12-01): every Lanai object carries the lanai_ prefix, so it can be split out later.
   // ponytail: catches the create forms these migrations use; extend the list for views, types or sequences when one appears.
-  for (const m of migrations.matchAll(/create\s+(?:or\s+replace\s+)?(?:table|function|policy|(?:unique\s+)?index|trigger)\s+(?:if\s+not\s+exists\s+)?(?:public\.)?"?(\w+)/gi)) {
-    if (!m[1].startsWith('lanai_')) bad.push(`${m[1]} must start with lanai_`);
+  for (const m of migrations.matchAll(/create\s+(?:or\s+replace\s+)?(?:table|function|policy|(?:unique\s+)?index|trigger)\s+(?:if\s+not\s+exists\s+)?(?:(\w+)\.)?"?(\w+)/gi)) {
+    // An object in the private lanai schema is already split out (intent 26).
+    if (m[1] !== 'lanai' && !m[2].startsWith('lanai_')) bad.push(`${m[2]} must start with lanai_`);
   }
   if (!tables.includes('public.lanai_scenarios') || !tables.includes('public.lanai_consents')) bad.push('migrations must create public.lanai_scenarios and public.lanai_consents');
   for (const t of tables) {

@@ -7,7 +7,7 @@
 // CLI: node scripts/watch.ts [--dry-run | --manual]
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
-import { norm, dedupe, quarterOf, HASH_FILE } from './lib.ts';
+import { norm, dedupe, quarterOf, HASH_FILE, fields, runUrl } from './lib.ts';
 import { main } from './cli.ts';
 
 export const contentHash = (html) =>
@@ -16,7 +16,7 @@ export const contentHash = (html) =>
 const urlKey = (url) => `watch:${createHash('sha1').update(url).digest('hex').slice(0, 10)}`;
 
 // What the fetch step hands to plan(): page text (or an error) by URL, and last run's hashes.
-type Fetched = { pages?: Record<string, string | { error: string }>; hashes?: Record<string, { sha256: string; checkedOn: string }>; openIssues?: any[]; openPrs?: any[] };
+type Fetched = { pages?: Record<string, string | { error: string }>; hashes?: Record<string, { sha256: string; checkedOn: string }>; openIssues?: any[]; openPrs?: any[]; runUrl?: string };
 
 export function plan(rules, today, fetched: Fetched = {}) {
   const old = fetched.hashes || {};
@@ -32,14 +32,14 @@ export function plan(rules, today, fetched: Fetched = {}) {
     if (before === sha256) continue;
     next[url] = { sha256, checkedOn: today };
     if (!before) continue; // baseline
-    const labels = ['law-watch', urlKey(url), ...cited.map((r) => `rule:${r.id}`)];
+    const labels = ['law-watch', 'data-refresh', urlKey(url), ...cited.map((r) => `rule:${r.id}`)];
     issues.push({
       kind: 'issue',
       url,
       labels,
-      match: ['law-watch', urlKey(url)],
+      match: ['law-watch', 'data-refresh', urlKey(url)],
       title: `Law watch: page changed ${url}`,
-      body: `The page content hash changed (checked ${today}).\n\n- Page: ${url}\n- Rules citing it: ${cited.map((r) => `\`${r.id}\``).join(', ')}\n\n`
+      body: `${fields({ url, citation: cited.map((r) => r.citation).join('; '), change: `page hash ${before.slice(0, 12)} → ${sha256.slice(0, 12)}`, rules: cited.map((r) => r.id), checkedOn: today, runUrl: fetched.runUrl })}\n\n`
         + 'Read what changed. If a rule is affected, update it in a PR; this job never edits a rule. '
         + 'Merging the hash PR acknowledges the change.',
     });
@@ -89,6 +89,6 @@ await main(import.meta.url, {
   live: async ({ today, rules, openIssues, openPrs, args }) => {
     if (args.includes('--manual')) return planManual(rules, today, { openIssues, openPrs });
     const hashes = fs.existsSync(HASH_FILE) ? JSON.parse(fs.readFileSync(HASH_FILE, 'utf8')) : {};
-    return plan(rules, today, { pages: await fetchAll(rules), hashes, openIssues, openPrs });
+    return plan(rules, today, { pages: await fetchAll(rules), hashes, openIssues, openPrs, runUrl: runUrl() });
   },
 });

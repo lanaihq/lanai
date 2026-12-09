@@ -21,11 +21,28 @@ export function dedupe(actions, { openIssues = [], openPrs = [] } = {}) {
   return actions.map((a) => {
     if (a.kind === 'pr') return { ...a, op: openPrs.some((p) => p.head === a.branch) ? (a.refresh ? 'update' : 'skip') : 'open' };
     const hit = openIssues.find((i) => (i.state !== 'closed' || a.matchClosed) && a.match.every((l) => i.labels.includes(l)));
-    return hit ? { ...a, op: 'skip', number: hit.number } : { ...a, op: 'create' };
+    if (!hit) return { ...a, op: 'create' };
+    // `version` (e.g. sha:<12 hex>) marks what the open issue already reports: a new version is a comment, not a new issue.
+    if (a.version && hit.state !== 'closed' && !hit.labels.includes(a.version)) {
+      const removeLabels = a.replaces ? hit.labels.filter((l) => l.startsWith(a.replaces)) : [];
+      return { ...a, op: 'comment', number: hit.number, removeLabels };
+    }
+    return { ...a, op: 'skip', number: hit.number };
   });
 }
 
 // One line per action, used by the --dry-run fixtures to assert what a run would do.
+// The five fields every data-refresh issue carries (spec 26). Callers pass only allowlisted public values.
+export const fields = ({ url, citation, change, rules, checkedOn, runUrl = undefined }) =>
+  [`- **Source:** ${url}`, `- **Citation:** ${citation}`, `- **Old → new:** ${change}`,
+    `- **Affected rules:** ${rules.map((r) => `\`${r}\``).join(', ') || 'none'}`, `- **Checked on:** ${checkedOn}`,
+    ...(runUrl ? [`- **Run:** ${runUrl}`] : [])].join('\n');
+
+// The Actions run that produced an issue, when running in Actions.
+export const runUrl = (env = process.env) =>
+  env.GITHUB_SERVER_URL && env.GITHUB_REPOSITORY && env.GITHUB_RUN_ID
+    ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : undefined;
+
 export const summary = (a) => (a.kind === 'pr' ? `pr:${a.op}:${a.branch}` : `issue:${a.op}:${a.match.join('+')}`);
 
 // Edit one rule file's text without reformatting it. Only `status` and the top-level `asOf` can change here:

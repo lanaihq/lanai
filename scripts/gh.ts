@@ -14,14 +14,34 @@ export function listOpen() {
   return { issues, prs };
 }
 
+// Spec 26 guard: nothing confidential reaches a public issue, comment, PR or log line. Throws, never redacts.
+const SECRET_SHAPES = [/postgres(ql)?:\/\//i, /eyJ[A-Za-z0-9_-]{10,}\./, /[\w.+-]@[\w-]+\.\w/, /sb_secret_/, /service_role/];
+const PUBLIC_URL_VARS = /^(GITHUB|RUNNER|ACTIONS)_.*_URL$/; // run links point at github.com by design
+export function assertPublic(text, env = process.env) {
+  if (SECRET_SHAPES.some((re) => re.test(text))) throw new Error('assertPublic: text is not public (secret-shaped value)');
+  for (const [name, value] of Object.entries(env)) {
+    if (!/_(URL|KEY|TOKEN)$/.test(name) || PUBLIC_URL_VARS.test(name) || !value || value.length < 8) continue;
+    if (text.includes(value)) throw new Error(`assertPublic: text is not public (contains the value of ${name})`);
+  }
+  return text;
+}
+
 // Every scheduled check files under `post-submit` too, so the FAST-CI scout finds it (FAST-CI.md, post-submit).
 function applyIssue(a) {
+  assertPublic(`${a.title}\n${a.body}\n${a.comment}`); // ponytail: an absent comment checks the word "undefined", harmless
+  if (a.op === 'comment') {
+    gh('label', 'create', a.version, '--force', '--description', 'law-sync');
+    gh('issue', 'comment', String(a.number), '--body', a.comment);
+    gh('issue', 'edit', String(a.number), '--add-label', a.version, ...a.removeLabels.flatMap((l) => ['--remove-label', l]));
+    return;
+  }
   const labels = [...a.labels, 'post-submit'];
   for (const l of labels) gh('label', 'create', l, '--force', '--description', 'law-sync');
   gh('issue', 'create', '--title', a.title, '--body', a.body, ...labels.flatMap((l) => ['--label', l]));
 }
 
 function applyPr(a) {
+  assertPublic(`${a.title}\n${a.body}`);
   run('git', ['config', 'user.name', 'github-actions[bot]']);
   run('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
   run('git', ['checkout', '-B', a.branch]);

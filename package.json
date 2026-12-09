@@ -15,7 +15,7 @@
     "vrt:update": "bash vrt/run.sh --update-snapshots",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "tsx scripts/check-practices.ts",
-    "ci:local": "npm run lint && npm run typecheck && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset && npm run check:steps",
+    "ci:local": "npm run lint && npm run typecheck && npm test && npm run check:practices && npm run check:law-sync && npm run check:data-refresh && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset && npm run check:steps",
     "hook:staged": "oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern",
     "hook:verify": "npm run ci:local",
     "prepare": "lefthook install || true",
@@ -25,6 +25,7 @@
     "check:flow": "tsx scripts/check-flow.ts",
     "typecheck": "tsc --noEmit",
     "hook:mutation": "git fetch -q origin main; oxmutate run --since $(git merge-base origin/main HEAD)",
+    "check:data-refresh": "tsx scripts/refresh.ts --dry-run",
     "check:steps": "tsx scripts/check-steps.ts"
   },
   "version": "0.0.0",
@@ -59,7 +60,7 @@
     "oxlint-plugin-reliability": "^5.2.0",
     "oxlint-plugin-secure-coding": "^6.5.13",
     "oxlint-plugin-supabase-security": "^2.0.6",
-    "oxmutate": "^2.19.3",
+    "oxmutate": "^2.19.6",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
