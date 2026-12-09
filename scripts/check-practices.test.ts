@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { check, loadedLines, CONTEXT_BUDGET_LINES, unregisteredSignOffs, publishProblems } from './check-practices.ts';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { check, loadedLines, CONTEXT_BUDGET_LINES, unregisteredSignOffs, publishProblems, checkWorkflows } from './check-practices.ts';
 
 test('the repo satisfies its own practices', () => {
   assert.deepEqual(check(), []);
@@ -29,5 +32,18 @@ test('publish.yml must tag, wait for approval and publish both packages with pro
   assert.deepEqual(publishProblems(lines.join('\n')), []);
   const all = publishProblems('');
   assert.equal(all.length, 4);
+  assert.ok(all.every((m) => m.startsWith('publish.yml must')));
   lines.forEach((_, i) => assert.deepEqual(publishProblems(lines.filter((_, j) => j !== i).join('\n')), [all[i]]));
+});
+
+test('a checkout without publish.yml fails the workflow check', () => {
+  const cwd = process.cwd();
+  process.chdir(mkdtempSync(join(tmpdir(), 'wf-')));
+  try {
+    const errors = [];
+    checkWorkflows(errors);
+    assert.ok(errors.includes('publish.yml must run on a rules-v* tag'));
+  } finally {
+    process.chdir(cwd);
+  }
 });

@@ -23,6 +23,7 @@ test('an object without numbers needs no citation', () => assert.deepEqual(probl
 test('the package must pack every rule file', () => {
   assert.deepEqual(packProblems(RULES, PACKED[RULES]), []);
   assert.deepEqual(packProblems(RULES, PACKED[RULES].filter((f) => f !== 'rules/schema.json')), [`${RULES} does not pack rules/schema.json`]);
+  assert.deepEqual(packProblems(MCP, ['server.js']), [`${MCP} does not pack LICENSE`]);
 });
 
 test('a line that differs from calculate() fails', () => {
@@ -63,7 +64,7 @@ test('tools that answer with cited numbers equal to calculate() pass, in any lis
   ]);
 });
 test('a missing tool fails', async () => {
-  assert.deepEqual(await toolProblems(fake({ tools: [TOOLS[0]] }), scenarios, async () => want), [`tools must be ${TOOLS.join(', ')}, found ${TOOLS[0]}`]);
+  assert.deepEqual(await toolProblems(fake({ tools: [TOOLS[1], TOOLS[0]] }), scenarios, async () => want), [`tools must be ${TOOLS.join(', ')}, found ${TOOLS[0]}, ${TOOLS[1]}`]);
 });
 test('an estimate that differs from calculate() fails', async () => {
   assert.deepEqual(await toolProblems(fake(), scenarios, async () => ({ ...want, cashToClose: 9 })), ['s: cashToClose is 2 but calculate() says 9']);
@@ -85,6 +86,15 @@ test('no change since the date fails', async () => {
 test('a checkout without the packages fails before anything starts', async () => {
   assert.deepEqual(await run(fs.mkdtempSync(path.join(os.tmpdir(), 'mcp-'))), [`${RULES} is missing`, `${MCP} is missing`]);
 });
-test('the real packages and server pass check:mcp', async () => {
-  assert.deepEqual(await run(), []);
+// One real run, from another directory and with one extra required file, so the pack loop and its cwd are both proven.
+test('the real packages and server pass check:mcp, and a file the package lacks fails it', async () => {
+  const cwd = process.cwd();
+  PACKED[MCP].push('nope.js');
+  process.chdir(os.tmpdir());
+  try {
+    assert.deepEqual(await run(), [`${MCP} does not pack nope.js`]);
+  } finally {
+    process.chdir(cwd);
+    PACKED[MCP].pop();
+  }
 });

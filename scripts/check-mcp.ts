@@ -87,7 +87,7 @@ export async function run(root = ROOT) {
   if (missing.length) return missing;
   const bad = [];
   for (const pkg of [RULES, MCP]) {
-    const [packed] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '-w', pkg], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    const [packed] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '-w', pkg], { cwd: root, encoding: 'utf8' }));
     bad.push(...packProblems(pkg, packed.files.map((f) => f.path)));
   }
   const calc = require(path.join(root, 'apps/florida-calculator/calc.js'));

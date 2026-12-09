@@ -269,7 +269,7 @@ export function publishProblems(yml) {
     .map(([, m]) => m);
 }
 
-function checkWorkflows(errors) {
+export function checkWorkflows(errors) {
   for (const f of [
     "ci",
     "lint",
