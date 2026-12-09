@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const LINKS = { 'calc.js': '../../apps/florida-calculator/calc.js', 'explain.js': '../../apps/florida-calculator/explain.js', rules: '../../apps/florida-calculator/rules', 'schema-validate.js': '../../apps/florida-calculator/test/schema-validate.js', LICENSE: '../../LICENSE' };
+const LINKS = { 'calc.js': '../../apps/florida-calculator/calc.js', 'explain.js': '../../apps/florida-calculator/explain.js', 'quick.js': '../../apps/florida-calculator/quick.js', rules: '../../apps/florida-calculator/rules', 'schema-validate.js': '../../apps/florida-calculator/test/schema-validate.js', LICENSE: '../../LICENSE' };
 
 for (const [name, target] of Object.entries(LINKS)) {
   const at = path.join(__dirname, name);

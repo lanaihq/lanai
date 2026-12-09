@@ -11,13 +11,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
+const { toInput } = require(path.join(ROOT, 'apps/florida-calculator/quick.js'));
 export const RULES = 'packages/florida-rules';
 export const MCP = 'packages/florida-rules-mcp';
 export const TOOLS = ['florida_home_cost_estimate', 'florida_law_changes_since', 'florida_law_for_cost_line'];
 export const NOTE = 'verify with your closing agent';
+// Intent 27 step 6: a golden case told as Quick answers (test/quick.test.ts) gives the estimate its inputs give.
+export const QUICK = { q1: 'typed', q1price: '650000', q2: 'yes', q3: 'miami-dade', q4: '20', q5: 'condo', q6: ['none'] };
 // R1: the package carries the engine and every rule file, by path reference to the calculator.
 export const PACKED = {
-  [RULES]: ['calc.js', 'explain.js', 'index.js', 'input-schema.json', 'rules/agencies.json', 'rules/florida-counties.json', 'rules/florida-statutes.json', 'rules/schema.json', 'LICENSE'],
+  [RULES]: ['calc.js', 'explain.js', 'quick.js', 'index.js', 'input-schema.json', 'rules/agencies.json', 'rules/florida-counties.json', 'rules/florida-statutes.json', 'rules/schema.json', 'LICENSE'],
   [MCP]: ['server.js', 'LICENSE'],
 };
 
@@ -73,6 +76,7 @@ export async function toolProblems(mcp, scenarios, expected) {
     bad.push(...differences(s.name, estimate.lines, await expected(s.input)));
     bad.push(...problems(`${TOOLS[2]} ${s.name}`, await mcp.call(TOOLS[2], { costLine: 'deedDocStamps', inputs: s.input })));
   }
+  bad.push(...differences('Quick answers', (await mcp.call(TOOLS[0], { answers: QUICK })).lines, await expected(toInput(QUICK))));
   const changes = await mcp.call(TOOLS[1], { since: '2026-01-01' });
   if (!changes.changes?.length) bad.push(`${TOOLS[1]} found no change since 2026-01-01`);
   bad.push(...problems(TOOLS[1], changes));

@@ -9,6 +9,7 @@
     "index.js",
     "calc.js",
     "explain.js",
+    "quick.js",
     "schema-validate.js",
     "input-schema.json",
     "rules/*.json",

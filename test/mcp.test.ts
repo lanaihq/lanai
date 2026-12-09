@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { problems, packProblems, differences, toolProblems, run, NOTE, PACKED, RULES, MCP, TOOLS } from '../scripts/check-mcp.ts';
+import { problems, packProblems, differences, toolProblems, run, NOTE, PACKED, QUICK, RULES, MCP, TOOLS } from '../scripts/check-mcp.ts';
 
 const line = { key: 'deedDocStamps', amount: 3900, citation: 's.201.02(1)(a), F.S.', verifiedOn: '2026-11-29' };
 
@@ -60,20 +60,29 @@ test('tools that answer with cited numbers equal to calculate() pass, in any lis
   assert.deepEqual(mcp.seen, [
     [TOOLS[0], { inputs: { price: 1 } }],
     [TOOLS[2], { costLine: 'deedDocStamps', inputs: { price: 1 } }],
+    [TOOLS[0], { answers: QUICK }],
     [TOOLS[1], { since: '2026-01-01' }],
   ]);
+});
+test('an estimate from Quick answers that differs from calculate() on their inputs fails', async () => {
+  const expected = async (input) => (input.price === 650000 && input.down === 20 ? { ...want, cashToClose: 9 } : want);
+  assert.deepEqual(await toolProblems(fake(), scenarios, expected), ['Quick answers: cashToClose is 2 but calculate() says 9']);
 });
 test('a missing tool fails', async () => {
   assert.deepEqual(await toolProblems(fake({ tools: [TOOLS[1], TOOLS[0]] }), scenarios, async () => want), [`tools must be ${TOOLS.join(', ')}, found ${TOOLS[0]}, ${TOOLS[1]}`]);
 });
 test('an estimate that differs from calculate() fails', async () => {
-  assert.deepEqual(await toolProblems(fake(), scenarios, async () => ({ ...want, cashToClose: 9 })), ['s: cashToClose is 2 but calculate() says 9']);
+  assert.deepEqual(await toolProblems(fake(), scenarios, async () => ({ ...want, cashToClose: 9 })), [
+    's: cashToClose is 2 but calculate() says 9',
+    'Quick answers: cashToClose is 2 but calculate() says 9',
+  ]);
 });
 test('an uncited estimate, explanation or change fails', async () => {
   const bare = { note: NOTE, n: 1 };
   assert.deepEqual(await toolProblems(fake({ [TOOLS[0]]: { ...bare, lines: [] } }), scenarios, async () => want), [
     `${TOOLS[0]} s: $ has a number without citation and verifiedOn`,
     ...Object.entries(amounts).map(([k, a]) => `s: ${k} is undefined but calculate() says ${a}`),
+    ...Object.entries(amounts).map(([k, a]) => `Quick answers: ${k} is undefined but calculate() says ${a}`),
   ]);
   assert.deepEqual(await toolProblems(fake({ [TOOLS[2]]: bare }), scenarios, async () => want), [`${TOOLS[2]} s: $ has a number without citation and verifiedOn`]);
   assert.deepEqual(await toolProblems(fake({ [TOOLS[1]]: { ...bare, changes: [{}] } }), scenarios, async () => want), [`${TOOLS[1]}: $ has a number without citation and verifiedOn`]);

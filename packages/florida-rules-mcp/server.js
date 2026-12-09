@@ -7,12 +7,15 @@ const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio
 const { z } = require('zod');
 const rules = require('@lanai/florida-rules');
 const { loadRules } = require('@lanai/florida-rules/calc.js');
+const quick = require('@lanai/florida-rules/quick.js');
 const { version } = require('./package.json');
 
 const fields = Object.keys(rules.inputSchema.properties).join(', ');
 const inputs = z
   .record(z.string(), z.unknown())
   .describe(`The buyer's inputs. Required: ${rules.inputSchema.required.join(', ')}. All fields: ${fields}.`);
+// Intent 27: the calculator's Quick answers (q1-q6); what they leave unset comes from `inputs`, then the defaults.
+const answers = z.record(z.string(), z.unknown()).optional().describe("The calculator's Quick answers: q1 (price), q2 (main home), q3 (county), q4 (down), q5 (house or condo), q6 (exemptions).");
 const reply = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
 
 // The Law versions that take effect or sunset on or after `since`, with the date each was last verified.
@@ -27,8 +30,8 @@ async function changesSince(since) {
 const server = new McpServer({ name: 'florida-rules', version });
 server.registerTool(
   'florida_home_cost_estimate',
-  { description: 'What a Florida home really costs: every monthly, closing and seller Cost line, each with the law behind it.', inputSchema: { inputs } },
-  async (a) => reply(await rules.estimate(a.inputs)),
+  { description: 'What a Florida home really costs: every monthly, closing and seller Cost line, each with the law behind it.', inputSchema: { inputs: inputs.optional(), answers } },
+  async (a) => reply(await rules.estimate(a.answers ? quick.toInput(a.answers, { ...quick.DEFAULTS, ...a.inputs }) : a.inputs)),
 );
 server.registerTool(
   'florida_law_for_cost_line',
