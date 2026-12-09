@@ -2,10 +2,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { problems, load, line, CALCULATOR } from '../scripts/check-site.ts';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { problems, load, line, CALCULATOR, ROOT } from '../scripts/check-site.ts';
 
-const { html, exists, vercel } = load();
-const bad = (h, v = vercel) => problems(h, exists, v);
+const { html, exists, vercel, engagement } = load();
+const bad = (h, v = vercel, e = engagement) => problems(h, exists, v, e);
 
 test('the committed page passes check:site', () => {
   assert.deepEqual(bad(html), []);
@@ -14,7 +17,10 @@ test('the committed page passes check:site', () => {
 test('the page has one h1, a main, a footer with Terms and Privacy, and the calculator CTA', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
-  assert.ok(html.includes(`<a class="cta" href="${CALCULATOR}">`));
+  assert.ok(html.includes(`href="${CALCULATOR}"`));
+  // ENG-2 (interlace engagement doctrine): one primary CTA per view, and it is the R8 price question.
+  assert.equal((html.match(/data-cta="primary"/g) || []).length, 1);
+  assert.match(html, /<form[^>]*class="ask"[\s\S]*<button[^>]*data-cta="primary"[\s\S]*<\/form>/);
   assert.match(html, /<footer>[\s\S]*href="\/terms"[\s\S]*href="\/privacy"[\s\S]*<\/footer>/);
 });
 
@@ -33,18 +39,38 @@ test('npm run check:site runs every check on the committed site', () => {
   assert.match(execFileSync(process.execPath, ['--import', 'tsx', 'scripts/check-site.ts'], { encoding: 'utf8' }), /check:site ok/);
 });
 
+test('ENGAGEMENT.md must declare the activation event and the primary CTA (ENG-2, ENG-8)', () => {
+  assert.match(engagement, /Primary CTA/, 'load() reads apps/site/ENGAGEMENT.md');
+  assert.match(bad(html, vercel, '').join(), /ENGAGEMENT\.md is missing/);
+  assert.match(bad(html, vercel, engagement.replace(/^- \*\*Activation event:\*\*.*$/m, '')).join(), /Activation event/);
+  assert.match(bad(html, vercel, engagement.replace(/^- \*\*Primary CTA:\*\*.*$/m, '')).join(), /Primary CTA/);
+});
+
+test('the calculator link may end with a slash', () => {
+  assert.deepEqual(bad(html.replaceAll(`href="${CALCULATOR}"`, `href="${CALCULATOR}/"`)), []);
+});
+
+test('load() reports a missing ENGAGEMENT.md as empty, so check:site names it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lanai-site-'));
+  try {
+    fs.mkdirSync(path.join(root, 'apps/site'), { recursive: true });
+    for (const f of ['index.html', 'vercel.json']) fs.copyFileSync(path.join(ROOT, 'apps/site', f), path.join(root, 'apps/site', f));
+    assert.equal(load(root).engagement, '');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('/terms and /privacy resolve to the rendered legal pages', () => {
   assert.ok(exists('/terms') && exists('/privacy'));
   assert.ok(!exists('/missing'));
 });
 
 const cases = {
-  'second h1': (h) => h.replace('<h2>How it works', '<h1>Again</h1><h2>How it works'),
+  'second h1': (h) => h.replace('</main>', '<h1>Again</h1></main>'),
   'no main': (h) => h.replace('<main>', '<div>').replace('</main>', '</div>'),
   'image without alt': (h) => h.replace('</main>', '<img src="/x.png"></main>'),
   'broken internal link': (h) => h.replace('href="/privacy"', 'href="/privacy-nope"'),
-  'calculator link removed': (h) => h.replace(CALCULATOR, 'https://example.com'),
-  'calculator link not primary': (h) => h.replace('class="cta" ', ''),
   'footer without Terms': (h) => h.replace('<a href="/terms">Terms</a> · ', ''),
   'disclaimer removed': (h) => h.replace('Estimates, not advice', 'Hello'),
   'tracker script': (h) => h.replace('</head>', '<script src="https://www.googletagmanager.com/gtag/js"></script></head>'),
@@ -54,14 +80,20 @@ const cases = {
   'stylesheet link with href first': (h) => h.replace('</head>', '<link href="https://fonts.example/f.css" rel="stylesheet"></head>'),
   'protocol-relative image': (h) => h.replace('</main>', '<img src="//t.example/p.gif" alt=""></main>'),
   'look-alike calculator host': (h) => h.replace('</main>', '<a href="https://calculator.florida.lanai.homes.evil.example">x</a></main>'),
-  'cta only in the footer': (h) => h.replace('<a class="cta" href="https://calculator.florida.lanai.homes">', '<a href="https://calculator.florida.lanai.homes">').replace('<p><a href="/terms">', '<p><a class="cta" href="https://calculator.florida.lanai.homes">Go</a> <a href="/terms">'),
+  'primary CTA only in the footer': (h) => h.replace(' data-cta="primary"', '').replace('<p><a href="/terms">', '<p><a data-cta="primary" href="/terms">'),
   'unexpected external link': (h) => h.replace('</main>', '<a href="https://evil.example">x</a></main>'),
   'empty link text': (h) => h.replace('</main>', '<a href="/terms"></a></main>'),
-  'heading jump': (h) => h.replace('<h2>Florida first</h2>', '<h4>Florida first</h4>'),
+  'heading jump': (h) => h.replace('</main>', '<h3>Jump</h3></main>'),
   'missing lang': (h) => h.replace('<html lang="en">', '<html>'),
   'invented stat': (h) => h.replace('</main>', '<p>Trusted by 10,000 homeowners.</p></main>'),
   'unmarked price': (h) => h.replace('</main>', '<p>Full report $19 per month.</p></main>'),
 };
+test('an unmarked price is named by its first 40 characters, even with a space after the $', () => {
+  assert.deepEqual(bad(html.replace('</main>', '<p>Full report $ 19 per month, billed yearly, cancel any time you like.</p></main>')), ['price without "(hypothesis)": $ 19 per month, billed yearly, cancel an']);
+});
+test('a tag between words still reads as a space: "As<br>seen" is a testimonial', () => {
+  assert.deepEqual(bad(html.replace('</main>', '<p>As<br>seen on TV.</p></main>')), ['looks like an invented stat or testimonial']);
+});
 for (const [name, mutate] of Object.entries(cases)) {
   test(`check:site fails when: ${name}`, () => {
     const mutated = mutate(html);
@@ -77,8 +109,9 @@ const r8: Record<string, [(h: string) => string, RegExp]> = {
   'R8 form posts': [(h) => h.replace('<form method="get"', '<form method="post"'), /pinned R8 form/],
   'R8 form to elsewhere': [(h) => h.replace(/(<form[^>]*action=")[^"]*/, '$1https://example.com'), /pinned R8 form/],
   'R8 form sends more': [(h) => h.replace('</form>', '<input type="hidden" name="ref" value="x"></form>'), /pinned R8 form/],
-  'R8 step rejects round prices': [(h) => h.replace('min="0" step="1000"', 'min="1" step="1000"'), /pinned R8 form/],
-  'R8 label empty': [(h) => h.replace("What is the home's price? <input", '<input'), /pinned R8 form/],
+  'R8 step rejects round prices': [(h) => h.replace('name="price" min="1"', 'name="price" min="1" step="1000"'), /pinned R8 form/],
+  'R8 label empty': [(h) => h.replace('Type a price <input', '<input'), /pinned R8 form/],
+  'price button dropped': [(h) => h.replace('<button name="q1" value="750000">$750k</button>', ''), /pinned R8 form/],
   'R8 input unlabelled': [(h) => h.replace(/<label\b[^>]*>([\s\S]*?)<\/label>/, (_m, inner) => inner.replace(/^[^<]*/, '')), /pinned R8 form/],
 };
 for (const [name, [mutate, re]] of Object.entries(r8)) {
@@ -94,6 +127,9 @@ const drift: Record<string, [(h: string) => string, RegExp]> = {
   'title drifts': [(h) => h.replace('<title>Lanai — what a home', '<title>Lanai — what a Florida home'), /<title> must be the tagline/],
   'headline drifts': [(h) => h.replace('<h1>What a home', '<h1>What a Florida home'), /<h1> must be the headline/],
   'description drops the market': [(h) => h.replace('Florida first."', '"'), /must name the market/],
+  'calculator link removed': [(h) => h.replaceAll(`href="${CALCULATOR}"`, 'href="/terms"'), /missing the link to/],
+  'no primary CTA': [(h) => h.replace(' data-cta="primary"', ''), /data-cta="primary", found 0/],
+  'a second primary CTA': [(h) => h.replace(`<a href="${CALCULATOR}">`, `<a class="cta" data-cta="primary" href="${CALCULATOR}">`), /data-cta="primary", found 2/],
   'description drops the promise': [(h) => h.replace('what a home really costs each', 'what a Florida home costs each'), /tagline's promise/],
 };
 for (const [name, [mutate, re]] of Object.entries(drift)) {

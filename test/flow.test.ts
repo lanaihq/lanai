@@ -10,10 +10,10 @@ const on = (part, f) => (s) => ({ ...s, [part]: f(s[part]) });
 const hdr = (key, value) => on('vercel', (v) => ({ ...v, headers: v.headers.map((h) => ({ ...h, headers: h.headers.map((x) => (x.key === key ? { ...x, value } : x)) })) }));
 const csp = (f) => (s) => hdr('Content-Security-Policy', f(s.vercel.headers[0].headers.find((x) => x.key === 'Content-Security-Policy').value))(s);
 const cases: Record<string, [(b: any) => any, RegExp]> = {
-  'steps reordered': [on('html', (h) => h.replace('data-step="loan"', 'data-step="x"').replace('data-step="property"', 'data-step="loan"').replace('data-step="x"', 'data-step="property"')), /in that order/],
-  'a step dropped': [on('html', (h) => h.replace(' data-step="closing"', '')), /in that order/],
+  'steps reordered': [on('html', (h) => h.replace('data-step="q1"', 'data-step="x"').replace('data-step="q2"', 'data-step="q1"').replace('data-step="x"', 'data-step="q2"')), /in that order/],
+  'a step dropped': [on('html', (h) => h.replace(' data-step="q6"', '')), /in that order/],
   'count.js not loaded': [on('html', (h) => h.replace('<script src="count.js"></script>', '')), /load count\.js/],
-  'count.js after app.js': [on('html', (h) => h.replace('<script src="count.js"></script>\n<script src="app.js"></script>', '<script src="app.js"></script>\n<script src="count.js"></script>')), /before app\.js/],
+  'count.js after app.js': [on('html', (h) => h.replace('<script src="count.js"></script>\n', '').replace('<script src="app.js"></script>', '<script src="app.js"></script>\n<script src="count.js"></script>')), /before app\.js/],
   'extra property': [on('count', (c) => c.replace("send('step_open', { step })", "send('step_open', { step, n: 1 })")), /outside R2/],
   'field value as a property value': [on('count', (c) => c.replace("send('step_open', { step })", "send('step_open', { step: String(form.price.value) })")), /field value/],
   'answer smuggled without .value': [on('count', (c) => c.replace("send('first_total', { ms: Math.round(performance.now()) })", "send('first_total', { ms: Math.round(+form.elements[0].valueAsNumber) })")), /outside R2/],

@@ -6,3 +6,5 @@ apps/florida-calculator/vendor
 vrt/results
 .oxmutate-tmp/
 reports/
+.claude/worktrees/
+research_notes/

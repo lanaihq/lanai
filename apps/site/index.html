@@ -15,19 +15,18 @@
   .draft-banner { border-left: 4px solid var(--warn); padding: .5rem .75rem; margin: 0; color: var(--warn); position: sticky; top: 0; background: var(--bg); }
   .brand { font-weight: 700; font-size: 1.25rem; margin: 0; }
   h1 { font-size: 2rem; line-height: 1.2; margin: 1.5rem 0 .5rem; }
-  h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
-  .lead { font-size: 1.15rem; }
   .cta { display: inline-block; margin: .75rem 0; padding: .75rem 1.25rem; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .ask { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: 1rem 0 0; }
+  .ask fieldset { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: 1rem 0 0; padding: 0; border: 0; }
+  .ask legend { font-weight: 600; font-size: 1.15rem; margin-bottom: .5rem; }
   .ask label { display: grid; gap: .25rem; font-weight: 600; }
   .ask input { font: inherit; padding: .6rem .75rem; border: 1px solid currentColor; border-radius: 6px; width: 12rem; }
-  .ask button { font: inherit; font-weight: 600; padding: .65rem 1.1rem; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: inherit; cursor: pointer; }
+  .ask button { font: inherit; border: 0; cursor: pointer; margin: 0; }
+  .ask button[name] { font-weight: 600; padding: .65rem 1.1rem; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: inherit; }
+  .ask button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .cta:hover { text-decoration: underline; }
   .note { color: var(--muted); font-size: .95rem; }
   a { color: var(--accent); }
   a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  ol, ul { padding-left: 1.25rem; }
-  li { margin: .35rem 0; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; margin-top: 2rem; }
 </style>
 </head>
@@ -36,31 +35,20 @@
 <header><p class="brand">Lanai</p></header>
 <main>
 <h1>What a home really costs, with the law behind every number</h1>
-<p class="lead">Lanai shows your monthly payment and your cash to close for a home or condo, starting with Florida, then explains each line and links it to the statute or rule it comes from.</p>
 <form method="get" action="https://calculator.florida.lanai.homes/" class="ask">
-  <label>What is the home's price? <input type="number" name="price" min="0" step="1000" inputmode="numeric" placeholder="500000" required></label>
-  <button type="submit">See what it costs</button>
+  <fieldset class="step" data-step="q1">
+    <legend>What is the home's price?</legend>
+    <button name="q1" value="300000">$300k</button>
+    <button name="q1" value="400000">$400k</button>
+    <button name="q1" value="500000">$500k</button>
+    <button name="q1" value="750000">$750k</button>
+    <button name="q1" value="1000000">$1M</button>
+    <label>Type a price <input type="number" name="price" min="1" inputmode="numeric" placeholder="500000"></label>
+    <button type="submit" class="cta" data-cta="primary">See what it costs</button>
+  </fieldset>
 </form>
-<p><a class="cta" href="https://calculator.florida.lanai.homes">Open the Florida calculator</a></p>
-<p class="note">The totals are free to see. Signing in unlocks the full line-by-line report.</p>
-
-<h2>How it works</h2>
-<ol>
-  <li><strong>Enter the basics.</strong> Price, county, down payment and your expected closing date.</li>
-  <li><strong>See the two numbers that matter.</strong> Your monthly payment and the cash you need at closing.</li>
-  <li><strong>Read why.</strong> Sign in to see every line, with the law or rule it follows and the date that rule takes effect or ends.</li>
-</ol>
-
-<h2>Florida first</h2>
-<p>Lanai starts in Florida. Florida property tax, doc stamps, intangible tax, homestead and condo rules change often, so each rule in the calculator carries its effective date and its source. Other states come next, each with its own calculator.</p>
-
-<h2>Built on our own packages</h2>
-<p>We build Lanai from packages we publish and use ourselves, so the tools we ship are the tools we depend on.</p>
-<ul>
-  <li><a href="https://github.com/ofri-peretz/eslint">Interlace ESLint plugins</a>: lint rules that check our own code.</li>
-  <li><a href="https://github.com/ofri-peretz/interlace">Interlace UI</a>: the design system the Lanai pages are moving onto.</li>
-  <li><a href="https://github.com/lanaihq/lanai">Lanai on GitHub</a>: the calculator and the rules it follows.</li>
-</ul>
+<p>Or <a href="https://calculator.florida.lanai.homes">open the Florida calculator</a> and start from the county.</p>
+<p class="note">Six quick questions, each line citing its Florida law. The totals are free; signing in unlocks the full report.</p>
 </main>
 <footer><p>Estimates, not advice: every figure is an estimate for your own planning, not financial, tax or legal advice.</p><p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p></footer>
 </body>

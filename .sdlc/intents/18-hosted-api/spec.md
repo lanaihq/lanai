@@ -1,6 +1,6 @@
 # Spec — Hosted API and billing
 
-**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR5
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. **Amended 2026-12-08** with R9–R13 and step 4 (MCP practices from PostHog, [roadmap](../../../docs/roadmap-data-and-mcp.md) §4): needs re-acceptance. Intent: [intent.md](intent.md). Serves KR5
 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0002](../../../docs/adr/0002-hosted-api.md),
 [ADR 0004](../../../docs/adr/0004-auth-billing.md). Wraps intent 17's package. Terms: Estimate, Cost line, Citation,
 Law version, Change alert, Guide ([GLOSSARY.md](../../../GLOSSARY.md)).
@@ -24,6 +24,19 @@ Law version, Change alert, Guide ([GLOSSARY.md](../../../GLOSSARY.md)).
 - **R8 API terms.** The API Terms of Service (acceptable use, no resale of raw outputs, liability limits) are
   **Needs professional sign-off** (register row 1), and nothing is sold until Lanai LLC exists.
 
+- **R9 Tool registry.** One `apps/api/tools.json` lists every MCP tool with its scope, tiers and `readOnly` flag; its
+  descriptions are the only source the server sends. A test fails when a tool lacks a scope or tier, its name breaks
+  `^florida_[a-z_]+$|^[a-z]+_[a-z_]+$`, or its input schema exceeds 16,384 characters (Claude drops larger tools).
+- **R10 Scopes enforced per call.** Each call checks the key's scope and tier, not only at sign-in. A refusal names the
+  tier that unlocks the tool. Write tools (`estimate_save`, `report_share`) are off unless the key has a write scope;
+  `report_share` needs a confirm step.
+- **R11 Typed errors.** Four kinds: invalid input (says which field to change), tier refusal, rate limit (429 with
+  `Retry-After`), server error. An empty result is a result, not an error.
+- **R12 Call log.** The `usage` row (R4) also records tool, tier, client name, latency, error kind and response size,
+  still no inputs. It is the MCP health view: error rate per tool, same-call retries, oversized responses.
+- **R13 Evals.** `test/mcp-evals.json` holds golden questions with the expected tool and Citations; `check:api` exits 1
+  when one picks the wrong tool or drops a Citation.
+
 ## Design
 
 `apps/api/` with one handler per endpoint, a `keys.ts` module (hash, lookup, revoke), a `meter.ts` module (usage row,
@@ -43,12 +56,14 @@ Each step's command fails before the step and passes after it.
 2. **Endpoints.** `apps/api/` handlers over the package (R1, R2, R7). Proof: `npm test && npm run check:api`.
 3. **Keys.** `supabase/migrations/<date>_api_keys.sql` and `keys.ts` (R3). Proof: `npm run check:api && npm run
 check:auth`.
-4. **Metering and quota.** `usage` table, `meter.ts`, 429 on quota (R4, R6). Proof: `npm run check:api`.
-5. **Billing.** `billing.ts`, Checkout, Portal, webhook with signature check, in Stripe test mode (R5). Proof:
+4. **MCP registry and errors.** `apps/api/tools.json`, scope check, typed errors, evals (R9–R11, R13).
+   Proof: `npm run check:api` (red first on a tool without a scope).
+5. **Metering and quota.** `usage` table, `meter.ts` with the call-log fields, 429 on quota (R4, R6, R12). Proof: `npm run check:api`.
+6. **Billing.** `billing.ts`, Checkout, Portal, webhook with signature check, in Stripe test mode (R5). Proof:
    `npm run check:api`.
-6. **Docs page.** `apps/site/api/index.html`, script-free, with curl examples and the free-tier signup link. Proof:
+7. **Docs page.** `apps/site/api/index.html`, script-free, with curl examples and the free-tier signup link. Proof:
    `npm run check:site`.
-7. **Go live.** Live Stripe keys as Vercel secrets, after Lanai LLC and the attorney's sign-off. Proof:
+8. **Go live.** Live Stripe keys as Vercel secrets, after Lanai LLC and the attorney's sign-off. Proof:
    `npm run check:live` reaches `/v1/rules`.
 
 ## Checks

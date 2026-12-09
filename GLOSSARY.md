@@ -73,8 +73,13 @@ _Avoid_: using it for cash to close.
 **Monthly total**: every recurring cost: principal and interest, property tax, insurance, HOA or condo fees.
 _Avoid_: monthly payment (means principal and interest only to lenders).
 
-**Step**: one of the five questions of the guided flow.
+**Step**: one screen of the guided flow: one question, answered by tapping a choice (intent 27).
 _Avoid_: section, page.
+
+**Quick answers**: the six Step answers (price, main home, county, down payment, home type, exemptions). The
+wizard, the MCP server and a saved profile all turn them into engine inputs the same way.
+
+**Advanced**: the full form with every input, for a Buyer who wants to set each number. Optional, never required.
 
 **Teaser**: the anonymous result: the two totals without the per-line breakdown.
 
