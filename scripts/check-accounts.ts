@@ -52,7 +52,9 @@ export function problems({ migrations, account, html, vercel, appFiles }: { migr
 const walk = (dir: string, base = dir): string[] => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name), base) : [path.relative(base, path.join(dir, e.name))]));
 
-export const migrationsText = () => fs.readdirSync(MIG).filter((f) => f.endsWith('.sql')).sort().map((f) => fs.readFileSync(path.join(MIG, f), 'utf8')).join('\n');
+// Stryker disable next-line StringLiteral: readFileSync without an encoding gives a Buffer that join decodes as utf8 anyway
+const read = (f: string) => fs.readFileSync(f, 'utf8');
+export const migrationsText = () => migrationFiles().map(read).join('\n');
 
 export function load() {
   const accountPath = path.join(APP, 'account.js');
@@ -65,32 +67,44 @@ export function load() {
   };
 }
 
+export const sqlInOrder = (names: string[]) => names.filter((x) => x.endsWith('.sql')).sort();
+export const migrationFiles = () => sqlInOrder(fs.readdirSync(MIG)).map((f) => path.join(MIG, f));
+export const SHIM = path.join(ROOT, 'supabase/tests/shim.sql');
+export const ACCOUNTS_SQL = path.join(ROOT, 'supabase/tests/accounts.sql');
+
+type Psql = (url: string, ...args: string[]) => string;
+// Stryker disable next-line all: the real psql process; tests pass a recording psql instead
+const realPsql: Psql = (url, ...args) => execFileSync('psql', [url, '-X', '-q', '-v', 'ON_ERROR_STOP=1', ...args], { stdio: ['ignore', 'pipe', 'inherit'] }).toString();
+
 // The policy test. A scratch database on the given server, dropped afterwards; never the database in the URL.
-export function policyTest(adminUrl: string) {
-  const db = `lanai_accounts_check_${process.pid}`;
-  const psql = (url: string, ...args: string[]) => execFileSync('psql', [url, '-X', '-q', '-v', 'ON_ERROR_STOP=1', ...args], { stdio: ['ignore', 'pipe', 'inherit'] }).toString();
+export function policyTest(adminUrl: string, psql: Psql = realPsql, migrations = migrationFiles(), pid = process.pid) {
+  const db = `lanai_accounts_check_${pid}`;
   const at = new URL(adminUrl);
   at.pathname = `/${db}`;
   psql(adminUrl, '-c', `create database ${db}`);
   try {
-    if (psql(at.href, '-tAc', "select count(*) from pg_namespace where nspname = 'auth'").trim() === '0') psql(at.href, '-f', path.join(ROOT, 'supabase/tests/shim.sql'));
-    for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith('.sql')).sort()) psql(at.href, '-f', path.join(MIG, f));
-    psql(at.href, '-f', path.join(ROOT, 'supabase/tests/accounts.sql'));
+    if (psql(at.href, '-tAc', "select count(*) from pg_namespace where nspname = 'auth'").trim() === '0') psql(at.href, '-f', SHIM);
+    for (const f of migrations) psql(at.href, '-f', f);
+    psql(at.href, '-f', ACCOUNTS_SQL);
   } finally {
     psql(adminUrl, '-c', `drop database if exists ${db} with (force)`);
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const bad = problems(load());
-  if (bad.length) { console.error('check:accounts failed\n- ' + bad.join('\n- ')); process.exit(1); }
-  const url = process.env.LANAI_TEST_PG;
+type Io = { log: (s: string) => void; error: (s: string) => void };
+export function main(env: Record<string, string | undefined>, io: Io = console, data = load(), run: (url: string) => void = policyTest): number {
+  const bad = problems(data);
+  if (bad.length) { io.error('check:accounts failed\n- ' + bad.join('\n- ')); return 1; }
+  const url = env.LANAI_TEST_PG;
   if (url) {
-    try { policyTest(url); } catch { console.error('check:accounts failed: the RLS policy test (supabase/tests/accounts.sql) did not pass'); process.exit(1); }
-    console.log('check:accounts ok (static and RLS policy test)');
-  } else if (process.env.CI) {
-    console.error('check:accounts failed: CI must set LANAI_TEST_PG so the RLS policy test runs'); process.exit(1);
-  } else {
-    console.log('check:accounts ok (static; set LANAI_TEST_PG=postgres://… to run the RLS policy test)');
+    try { run(url); } catch { io.error('check:accounts failed: the RLS policy test (supabase/tests/accounts.sql) did not pass'); return 1; }
+    io.log('check:accounts ok (static and RLS policy test)');
+    return 0;
   }
+  if (env.CI) { io.error('check:accounts failed: CI must set LANAI_TEST_PG so the RLS policy test runs'); return 1; }
+  io.log('check:accounts ok (static; set LANAI_TEST_PG=postgres://… to run the RLS policy test)');
+  return 0;
 }
+
+// Stryker disable next-line all: runs only when this file is the program; main() is tested directly
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.env);
