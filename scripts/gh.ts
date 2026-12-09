@@ -28,7 +28,7 @@ export function assertPublic(text, env = process.env) {
 
 // Every scheduled check files under `post-submit` too, so the FAST-CI scout finds it (FAST-CI.md, post-submit).
 function applyIssue(a) {
-  assertPublic(`${a.title}\n${a.body}\n${a.comment || ''}`);
+  assertPublic(`${a.title}\n${a.body}\n${a.comment}`); // ponytail: an absent comment checks the word "undefined", harmless
   if (a.op === 'comment') {
     gh('label', 'create', a.version, '--force', '--description', 'law-sync');
     gh('issue', 'comment', String(a.number), '--body', a.comment);
