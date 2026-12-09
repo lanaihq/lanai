@@ -95,6 +95,7 @@ export async function run(root = ROOT) {
   }
   const calc = require(path.join(root, 'apps/florida-calculator/calc.js'));
   const golden = require(path.join(root, 'apps/florida-calculator/test/golden.json'));
+  // Stryker disable next-line StringLiteral: the package directory resolves through its main to the same server.js
   const mcp = connect(path.join(root, MCP, 'server.js'));
   try {
     // Stryker disable next-line all: this server answers without the handshake; the spec's client sends it
