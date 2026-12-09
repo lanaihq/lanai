@@ -15,7 +15,7 @@
     "vrt:update": "bash vrt/run.sh --update-snapshots",
     "lint": "eslint . && npm run lint:ox",
     "check:practices": "tsx scripts/check-practices.ts",
-    "ci:local": "npm run lint && npm run typecheck && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset && npm run check:steps",
+    "ci:local": "npm run lint && npm run typecheck && npm test && npm run check:practices && npm run check:law-sync && npm run check:auth && npm run check:legal && npm run check:site && npm run check:flow && npm run check:hookset && npm run check:steps && npm run check:accounts",
     "hook:staged": "oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern",
     "hook:verify": "npm run ci:local",
     "prepare": "lefthook install || true",
@@ -25,7 +25,8 @@
     "check:flow": "tsx scripts/check-flow.ts",
     "typecheck": "tsc --noEmit",
     "hook:mutation": "git fetch -q origin main; oxmutate run --since $(git merge-base origin/main HEAD)",
-    "check:steps": "tsx scripts/check-steps.ts"
+    "check:steps": "tsx scripts/check-steps.ts",
+    "check:accounts": "tsx scripts/check-accounts.ts"
   },
   "version": "0.0.0",
   "type": "module",

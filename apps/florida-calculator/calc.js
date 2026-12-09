@@ -252,6 +252,9 @@ function rulesInUse(rules, input = {}) {
   return rules.filter((r) => r.usedInMath && (active(r, closing) || active(r, jan1)));
 }
 
-const api = { rulesInUse, COUNTIES, countyForZip, active, loadRules, RULE_FILES, indexRules, monthlyPI, titlePremium, deedDocStamps, propertyTax, calculate };
+// Saved with every Estimate (intent 15) so it can be recomputed the same way. Bump it when calculate() changes its math.
+const ENGINE_VERSION = '2026-12-07';
+
+const api = { ENGINE_VERSION, rulesInUse, COUNTIES, countyForZip, active, loadRules, RULE_FILES, indexRules, monthlyPI, titlePremium, deedDocStamps, propertyTax, calculate };
 if (typeof module !== 'undefined') module.exports = api;
 else window.FLCalc = api;
