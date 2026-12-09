@@ -34,6 +34,9 @@ test('publish.yml must tag, wait for approval and publish both packages with pro
   assert.equal(all.length, 4);
   assert.ok(all.every((m) => m.startsWith('publish.yml must')));
   lines.forEach((_, i) => assert.deepEqual(publishProblems(lines.filter((_, j) => j !== i).join('\n')), [all[i]]));
+  // An unquoted tag pattern is fine; a publish line with more after the package path is not that package.
+  assert.deepEqual(publishProblems(lines.join('\n').replace("['rules-v*']", '[rules-v*]')), []);
+  assert.deepEqual(publishProblems(lines.join('\n').replace(/florida-rules-mcp$/m, 'florida-rules-mcp-x')), [all[3]]);
 });
 
 test('a checkout without publish.yml fails the workflow check', () => {

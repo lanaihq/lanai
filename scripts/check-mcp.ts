@@ -48,10 +48,12 @@ export function differences(name: string, lines: { key: string; amount: number }
 
 // A minimal stdio MCP client: one JSON-RPC message per line.
 export function connect(file: string) {
+  // Stryker disable next-line ObjectLiteral: inherited stderr only shows server errors; pipes are the default
   const child = spawn(process.execPath, [file], { stdio: ['pipe', 'pipe', 'inherit'] });
   const waiting = new Map();
   readline.createInterface({ input: child.stdout }).on('line', (line) => {
     const msg = JSON.parse(line);
+    // Stryker disable next-line OptionalChaining: guards a server notification (no id); this server sends none
     waiting.get(msg.id)?.(msg);
   });
   const send = (msg) => child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...msg }) + '\n');
@@ -82,6 +84,7 @@ export async function run(root = ROOT) {
   if (missing.length) return missing;
   const bad = [];
   for (const pkg of [RULES, MCP]) {
+    // Stryker disable next-line StringLiteral: JSON.parse reads a Buffer as well as the utf8 string
     const [packed] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '-w', pkg], { cwd: root, encoding: 'utf8' }));
     bad.push(...packProblems(pkg, packed.files.map((f) => f.path)));
   }
@@ -90,6 +93,7 @@ export async function run(root = ROOT) {
   const mcp = connect(path.join(root, MCP, 'server.js'));
   try {
     await mcp.rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'check-mcp', version: '0' } });
+    // Stryker disable next-line StringLiteral: this server ignores notifications; the spec's handshake sends it
     mcp.send({ method: 'notifications/initialized' });
     bad.push(...(await toolProblems(mcp, golden.scenarios, async (input) => calc.calculate(input, await calc.loadRules(input.closingDate)))));
   } finally {
@@ -104,5 +108,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const bad = await run();
   // Stryker disable next-line all: CLI entry
   if (bad.length) { console.error('check:mcp failed\n- ' + bad.join('\n- ')); process.exit(1); }
+  // Stryker disable next-line all: CLI entry
   console.log('check:mcp ok');
 }
