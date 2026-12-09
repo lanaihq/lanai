@@ -84,7 +84,11 @@ test('no change since the date fails', async () => {
   }
 });
 test('a checkout without the packages fails before anything starts', async () => {
-  assert.deepEqual(await run(fs.mkdtempSync(path.join(os.tmpdir(), 'mcp-'))), [`${RULES} is missing`, `${MCP} is missing`]);
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcp-'));
+  assert.deepEqual(await run(root), [`${RULES} is missing`, `${MCP} is missing`]);
+  // A package folder without its package.json is still missing.
+  fs.mkdirSync(path.join(root, RULES), { recursive: true });
+  assert.deepEqual(await run(root), [`${RULES} is missing`, `${MCP} is missing`]);
 });
 // One real run, from another directory and with one extra required file, so the pack loop and its cwd are both proven.
 test('the real packages and server pass check:mcp, and a file the package lacks fails it', async () => {

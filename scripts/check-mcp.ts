@@ -4,6 +4,7 @@
 // The client is a few lines of newline-delimited JSON-RPC, so the check does not trust the SDK it is checking.
 import fs from 'node:fs';
 import path from 'node:path';
+import readline from 'node:readline';
 import { createRequire } from 'node:module';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -49,18 +50,12 @@ export function differences(name: string, lines: { key: string; amount: number }
 export function connect(file: string) {
   const child = spawn(process.execPath, [file], { stdio: ['pipe', 'pipe', 'inherit'] });
   const waiting = new Map();
-  let buf = '';
-  let id = 0;
-  child.stdout.on('data', (d) => {
-    buf += d;
-    for (let i = buf.indexOf('\n'); i >= 0; i = buf.indexOf('\n')) {
-      const msg = JSON.parse(buf.slice(0, i));
-      buf = buf.slice(i + 1);
-      waiting.get(msg.id)?.(msg);
-    }
+  readline.createInterface({ input: child.stdout }).on('line', (line) => {
+    const msg = JSON.parse(line);
+    waiting.get(msg.id)?.(msg);
   });
   const send = (msg) => child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...msg }) + '\n');
-  const rpc = (method, params): Promise<any> => new Promise((resolve) => { waiting.set(++id, resolve); send({ id, method, params }); });
+  const rpc = (method, params): Promise<any> => new Promise((resolve) => { const id = waiting.size; waiting.set(id, resolve); send({ id, method, params }); });
   const call = async (name, args) => JSON.parse((await rpc('tools/call', { name, arguments: args })).result.content[0].text);
   return { rpc, send, call, close: () => child.kill() };
 }
@@ -103,8 +98,11 @@ export async function run(root = ROOT) {
   return bad;
 }
 
+// The CLI entry is not mutated: npm run check:mcp (in ci:local) runs it; the tests call run() in-process.
+// Stryker disable next-line all: CLI entry
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const bad = await run();
+  // Stryker disable next-line all: CLI entry
   if (bad.length) { console.error('check:mcp failed\n- ' + bad.join('\n- ')); process.exit(1); }
   console.log('check:mcp ok');
 }
