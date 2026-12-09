@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B: The House That Builds (prototype)</title>
+<link rel="stylesheet" href="../../../../vendor/interlace/base.css">
+<link rel="stylesheet" href="../../../../vendor/interlace/page/preflight.css">
+<link rel="stylesheet" href="../../../../vendor/interlace/page/plain.css">
+<link rel="stylesheet" href="_shared.css">
+<style>
+.stage { position: relative; background: linear-gradient(var(--accent), var(--background)); border-radius: 1.5rem; padding: 1rem; }
+svg { width: 100%; height: auto; display: block; }
+.part { transform-box: fill-box; transform-origin: bottom; animation: rise .6s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(var(--i) * 140ms); cursor: pointer; }
+.part:hover { filter: brightness(1.08); }
+.ghost { fill: none; stroke: var(--border); stroke-dasharray: 6 6; }
+.lbl { font: 600 13px/1 system-ui; fill: var(--foreground); }
+.lbl tspan.amt { font-weight: 800; fill: var(--primary); }
+.pin { fill: var(--card); stroke: var(--primary); stroke-width: 1.5; }
+.law-pop { position: absolute; left: 1.5rem; top: 1.5rem; width: 16rem; background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: .8rem; padding: .9rem 1rem; box-shadow: 0 20px 40px -20px var(--scrim); animation: flip .45s cubic-bezier(.2,.8,.2,1) both; transform-origin: top left; }
+.law-pop cite { font-style: normal; font-weight: 700; display: block; color: var(--primary); }
+.sum { display: flex; gap: 2rem; margin-top: 1rem; }
+.sum b { display: block; font-size: 2rem; letter-spacing: -.02em; }
+@keyframes rise { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes flip { from { transform: rotateY(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="proto">
+  <section class="q">
+    <p class="tag">Concept B · The House That Builds · 5 of 6</p>
+    <h1>What kind of home is it?</h1>
+    <div class="chips"><button class="chip" aria-pressed="true">House</button><button class="chip">Condo</button><button class="chip">Townhouse</button></div>
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="sum"><div>Each month<b>$4,267</b></div><div>Cash to close<b>$28,754</b></div></div>
+    <p class="hint">Every answer adds a piece. Each piece is a cost; tap it for the law.</p>
+  </section>
+  <div class="stage">
+    <svg viewBox="0 0 560 420" role="img" aria-label="Your home, built from its costs">
+      <!-- ground = county -->
+      <rect class="part" style="--i:0" x="0" y="350" width="560" height="70" fill="var(--success)" fill-opacity=".25"/>
+      <!-- walls = price (P&I) -->
+      <rect class="part" style="--i:1" x="140" y="210" width="280" height="140" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+      <!-- door = down payment -->
+      <rect class="part" style="--i:2" x="260" y="270" width="44" height="80" fill="var(--primary)"/>
+      <!-- windows = property tax -->
+      <rect class="part" style="--i:3" x="170" y="240" width="56" height="44" fill="var(--info)" fill-opacity=".55"/>
+      <rect class="part" style="--i:3" x="334" y="240" width="56" height="44" fill="var(--info)" fill-opacity=".55"/>
+      <!-- roof = home type + wind insurance -->
+      <polygon class="part" style="--i:4" points="120,212 280,110 440,212" fill="var(--primary)" fill-opacity=".85"/>
+      <!-- shutters/ flood line: not answered yet -->
+      <polygon class="ghost" points="110,215 280,98 450,215"/>
+      <line class="ghost" x1="0" y1="330" x2="560" y2="330"/>
+      <text class="lbl" x="456" y="322" fill="var(--muted-foreground)">flood line · next</text>
+      <!-- price pins -->
+      <circle class="pin" cx="420" cy="300" r="6"/><text class="lbl" x="432" y="304">Walls <tspan class="amt">$3,210</tspan></text>
+      <circle class="pin" cx="282" cy="270" r="6"/><text class="lbl" x="200" y="392">Door (5% down) <tspan class="amt">$25,000</tspan></text>
+      <circle class="pin" cx="198" cy="240" r="6"/><text class="lbl" x="20" y="236">Tax <tspan class="amt">$707</tspan></text>
+      <circle class="pin" cx="280" cy="150" r="6"/><text class="lbl" x="296" y="96">Roof · wind <tspan class="amt">$?</tspan></text>
+    </svg>
+    <aside class="law-pop" role="dialog" aria-label="Law card">
+      <cite>Fla. Stat. § 627.0629</cite>
+      Insurers must give you a discount for wind mitigation (hip roof, shutters). Your roof shape changes this number.
+      <p class="law"><small>In force since 2002 · checked 2026-12-01</small></p>
+    </aside>
+  </div>
+</div>
+<script>
+// ponytail: prototype only; re-run the build animation on chip tap.
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  c.parentNode.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  document.querySelectorAll('.part').forEach(p => { p.style.animation = 'none'; p.getBBox(); p.style.animation = ''; });
+  navigator.vibrate?.([6, 30, 6]);
+});
+</script>
+</body>
+</html>

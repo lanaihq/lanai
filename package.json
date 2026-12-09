@@ -59,7 +59,7 @@
     "oxlint-plugin-reliability": "^5.2.0",
     "oxlint-plugin-secure-coding": "^6.5.13",
     "oxlint-plugin-supabase-security": "^2.0.6",
-    "oxmutate": "^2.19.3",
+    "oxmutate": "^2.19.6",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"

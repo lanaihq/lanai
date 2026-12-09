@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A+C: The Receipt on the storm sky (prototype)</title>
+<link rel="stylesheet" href="../../../../vendor/interlace/base.css">
+<link rel="stylesheet" href="../../../../vendor/interlace/page/preflight.css">
+<link rel="stylesheet" href="../../../../vendor/interlace/page/plain.css">
+<link rel="stylesheet" href="_shared.css">
+<style>
+body { background: var(--hero-surface-deep); }
+.stage { position: relative; overflow: hidden; height: 100vh; color: var(--hero-foreground); display: grid; grid-template-columns: minmax(0, 1fr) 28rem; gap: 3rem; align-items: center; padding: 1.5rem clamp(1.5rem, 5vw, 5rem) 5.5rem;
+  background: radial-gradient(circle at 52% 16%, var(--hero-star) 0 3rem, transparent 3.1rem), radial-gradient(120% 80% at 80% 0, var(--hero-surface), var(--hero-surface-deep)); }
+.q .tag { color: var(--hero-star); }
+.q h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -.035em; margin: .4rem 0 1.5rem; }
+.q .chip { color: var(--hero-foreground); border-color: color-mix(in oklch, var(--hero-foreground) 35%, transparent); background: transparent; }
+.q .chip[aria-pressed=true] { background: var(--hero-star); color: var(--hero-surface-deep); border-color: var(--hero-star); }
+.live { margin-top: 2.5rem; }
+.live small { opacity: .7; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; }
+.live .big { font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.live .delta { display: inline-block; margin-left: .6rem; font-size: 1rem; font-weight: 700; color: var(--hero-surface-deep); background: var(--success); padding: .2rem .55rem; border-radius: 99rem; vertical-align: middle; animation: pop .45s cubic-bezier(.2,1.4,.4,1) both .9s; }
+.live p { opacity: .8; margin: .4rem 0 0; }
+.paper { position: relative; z-index: 1; background: var(--card); color: var(--card-foreground); padding: 1.6rem 1.4rem 2.4rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88rem; transform: rotate(1.2deg); box-shadow: 0 40px 80px -20px var(--scrim);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - .6rem) no-repeat, radial-gradient(circle .5rem at 50% 100%, transparent 98%, #000) bottom / 1.2rem .6rem repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - .6rem) no-repeat, radial-gradient(circle .5rem at 50% 100%, transparent 98%, #000) bottom / 1.2rem .6rem repeat-x;
+  animation: feed .6s cubic-bezier(.2,.8,.2,1) both; }
+.paper header { text-align: center; border-bottom: 2px dashed var(--border); padding-bottom: .7rem; margin-bottom: .6rem; }
+.paper header b { letter-spacing: .25em; }
+.ln { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; align-items: center; padding: .32rem 0; animation: print .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.3s + var(--i) * 90ms); }
+.ln.new { background: linear-gradient(90deg, var(--primary-subtle), transparent); margin: 0 -.5rem; padding-inline: .5rem; }
+.amt { font-variant-numeric: tabular-nums; }
+.stub { border: 1px dashed var(--primary); color: var(--primary); background: none; font: inherit; font-size: .7rem; padding: .1rem .4rem; border-radius: .3rem; cursor: pointer; }
+.stub[aria-expanded=true] { background: var(--primary); color: var(--primary-foreground); }
+.seal { grid-column: 1 / -1; position: relative; margin: .35rem 0 .2rem; padding: .7rem .8rem .7rem 4.2rem; border: 2px solid var(--primary); border-radius: .5rem; font-family: var(--font-sans, system-ui); font-size: .82rem; color: var(--card-foreground); transform-origin: top; animation: unfold .35s cubic-bezier(.2,.8,.2,1) both 1s; }
+.seal::before { content: "§"; position: absolute; left: .7rem; top: 50%; translate: 0 -50%; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%; border: 2px dashed var(--primary); color: var(--primary); font-size: 1.3rem; font-weight: 800; rotate: -12deg; }
+.seal cite { display: block; font-style: normal; font-weight: 700; }
+.storm .amt, .amt.locked { filter: blur(4px); }
+.storm { color: var(--muted-foreground); }
+.storm span:first-child::before { content: "🌀 "; }
+.flood span:first-child::before { content: "🌊 "; }
+.total { border-top: 2px dashed var(--border); margin-top: .7rem; padding-top: .7rem; display: grid; grid-template-columns: 1fr auto; font-weight: 700; }
+.total .big { font-size: 1.7rem; letter-spacing: -.02em; }
+.tear { text-align: center; color: var(--muted-foreground); font-size: .72rem; margin-top: .9rem; }
+.tide { position: fixed; inset: auto 0 0 0; height: 6rem; background: color-mix(in oklch, var(--info) 50%, transparent); clip-path: polygon(0 45%, 8% 32%, 17% 46%, 26% 30%, 35% 44%, 44% 31%, 53% 46%, 62% 30%, 71% 43%, 80% 29%, 90% 44%, 100% 33%, 100% 100%, 0 100%); animation: tide 6s ease-in-out infinite alternate; }
+.tide span { position: absolute; left: clamp(1.5rem, 5vw, 5rem); bottom: 1.2rem; font-weight: 700; }
+@keyframes feed { from { transform: translateY(-3rem) rotate(1.2deg); opacity: 0; } to { transform: rotate(1.2deg); opacity: 1; } }
+@keyframes print { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes unfold { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tide { to { transform: translateY(.7rem); } }
+@media (max-width: 52rem) { .stage { grid-template-columns: 1fr; padding-top: 1.5rem; } .paper { transform: none; animation: none; } .live { margin-top: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="q">
+    <p class="tag">Concept A+C · The Receipt on the storm sky · 2 of 6</p>
+    <h1>Will this be your main home?</h1>
+    <div class="chips" role="group"><button class="chip" aria-pressed="true">Yes, I'll live there</button><button class="chip">No, a second home</button></div>
+    <div class="live" aria-live="polite">
+      <small>Each month, so far</small>
+      <div><span class="big">$4,267</span><span class="delta">−$96/mo</span></div>
+      <p>Your answer just printed a homestead line. Tap its § to see the law.</p>
+    </div>
+  </section>
+  <article class="paper" aria-label="Your Florida home receipt">
+    <header><b>LANAI · FLORIDA</b><br><small>$500,000 · Miami-Dade · 5% down</small></header>
+    <div class="ln" style="--i:0"><span>Principal &amp; interest</span><span class="amt">$3,210.08</span><button class="stub">§ loan</button></div>
+    <div class="ln new" style="--i:1"><span>Property tax</span><span class="amt">$706.54</span><button class="stub" aria-expanded="true">§ 196.031</button>
+      <div class="seal"><cite>Fla. Stat. § 196.031 · Homestead exemption</cite>A main home takes up to $50,000 off its taxable value. That is why this line fell.</div></div>
+    <div class="ln" style="--i:2"><span>PMI</span><span class="amt">$201.04</span><button class="stub">§ PMI</button></div>
+    <div class="ln" style="--i:3"><span>Doc stamps on the note</span><span class="amt locked">$0,000.00</span><button class="stub">§ 201.08</button></div>
+    <div class="ln" style="--i:4"><span>Intangible tax</span><span class="amt locked">$000.00</span><button class="stub">§ 199.133</button></div>
+    <div class="ln storm" style="--i:5"><span>Wind insurance</span><span class="amt">$000.00</span><small>step 5</small></div>
+    <div class="ln storm flood" style="--i:6"><span>Flood zone</span><span class="amt">$000.00</span><small>step 6</small></div>
+    <div class="total"><span>Each month</span><span class="big">$4,267.66</span><span>Cash to close</span><span>$28,753.75</span></div>
+    <p class="tear">✂ - - - tear off to save this Home - - -</p>
+  </article>
+  <div class="tide" aria-hidden="true"><span>Flood line prints at step 6</span></div>
+</main>
+<script>
+// ponytail: prototype only; toggles stubs and chips, vibrates where supported.
+document.addEventListener('click', e => {
+  const s = e.target.closest('.stub, .chip'); if (!s) return;
+  if (s.classList.contains('chip')) s.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === s));
+  else s.setAttribute('aria-expanded', s.getAttribute('aria-expanded') !== 'true');
+  navigator.vibrate?.(8);
+});
+</script>
+</body>
+</html>

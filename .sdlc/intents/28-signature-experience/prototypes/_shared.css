@@ -1,0 +1,16 @@
+/* Throwaway prototype styles for intent 28. Colours only from Interlace tokens. */
+body { margin: 0; background: var(--background); color: var(--foreground); }
+.proto { display: grid; grid-template-columns: minmax(18rem, 26rem) 1fr; gap: 2.5rem; max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem; align-items: start; }
+.tag { font-size: var(--text-ui-sm); color: var(--primary); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; margin: 0 0 .5rem; }
+.q h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 1.25rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .7rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s; }
+.chip:hover { transform: translateY(-2px); }
+.chip[aria-pressed=true] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.dots { display: flex; gap: .35rem; margin: 1.5rem 0 0; }
+.dots i { width: 1.6rem; height: .3rem; border-radius: 1rem; background: var(--muted); }
+.dots i.on { background: var(--primary); }
+.law { font-size: var(--text-ui-sm); }
+@media (max-width: 52rem) { .proto { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+body::after { content: "Throwaway prototype · illustrative numbers, not an estimate"; position: fixed; bottom: .5rem; left: 50%; transform: translateX(-50%); font-size: .75rem; color: var(--muted-foreground); }
