@@ -63,7 +63,7 @@ export function load() {
     account: fs.existsSync(accountPath) ? createRequire(import.meta.url)(accountPath) : {},
     html: fs.readFileSync(path.join(APP, 'index.html'), 'utf8'),
     vercel: fs.readFileSync(path.join(APP, 'vercel.json'), 'utf8'),
-    appFiles: walk(APP).filter((f) => !f.startsWith('vendor/')),
+    appFiles: walk(APP),
   };
 }
 

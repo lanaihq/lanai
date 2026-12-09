@@ -18,14 +18,14 @@ const swap = (f: F, key: 'migrations' | 'html' | 'vercel', from: string | RegExp
 
 test('the committed accounts work passes every check', () => {
   assert.deepEqual(problems(base()), []);
+  assert.deepEqual(problems(swap(base(), 'migrations', /^(\s+)guide_email text not null/m, '$1guide_email    text not null')), []);
 });
 
-test('load reads the app without vendor files, nested files included', () => {
+test('load reads every app file, nested files included', () => {
   const f = base();
   assert.deepEqual(TABLES, ['lanai_homes', 'lanai_estimates', 'lanai_shares', 'lanai_deletion_requests']);
   assert.ok(f.appFiles.includes('account.js'));
   assert.ok(f.appFiles.includes(path.join('terms', 'index.html')));
-  assert.ok(!f.appFiles.some((x) => x.startsWith('vendor/')));
   assert.equal(typeof f.account.normalizeEmail, 'function');
   assert.ok(migrationFiles().every((x) => x.endsWith('.sql')));
   assert.deepEqual(sqlInOrder(['b.sql', 'notes.md', 'a.sql', 'c.sql.bak']), ['a.sql', 'b.sql']);
@@ -45,6 +45,9 @@ const cases: Record<string, [(f: F) => F, string[]]> = {
   'an estimate drops its engine version': [(f) => swap(f, 'migrations', /^(\s+)engine_version(\s)/m, '$1engine_ver$2'), ['lanai_estimates needs a engine_version column (R2)']],
   'an estimate drops its totals': [(f) => swap(f, 'migrations', /^(\s+)totals(\s)/m, '$1total_sum$2'), ['lanai_estimates needs a totals column (R2)']],
   'an estimate column only appears mid-line': [(f) => swap(f, 'migrations', /(create table public\.lanai_estimates \([^]*?\n\s+)input(\s)/, '$1raw input$2'), ['lanai_estimates needs a input column (R2)']],
+  'an estimate drops its rule versions': [(f) => swap(f, 'migrations', /^(\s+)rule_versions(\s)/m, '$1rules$2'), ['lanai_estimates needs a rule_versions column (R2)']],
+  'revoked_at only appears mid-line': [(f) => swap(f, 'migrations', /^(\s+)revoked_at(\s+)timestamptz/m, '$1ended_at$2timestamptz -- was revoked_at timestamptz'), ['lanai_shares must record guide_email and revoked_at (R3)']],
+  'guide_email only appears mid-line': [(f) => swap(f, 'migrations', /^(\s+)guide_email text not null/m, '$1guide text not null, -- was guide_email text not null\n  x'), ['lanai_shares must record guide_email and revoked_at (R3)']],
   'a home is not owned by its user': [(f) => swap(f, 'migrations', /(create table public\.lanai_homes \([^]*?)default auth\.uid\(\) /, '$1'), ['lanai_homes.user_id must default to auth.uid() and cascade from auth.users (R2, R4)']],
   'an estimate survives its account': [(f) => swap(f, 'migrations', /(create table public\.lanai_estimates \([^]*?references auth\.users \(id\)) on delete cascade/, '$1'), ['lanai_estimates.user_id must default to auth.uid() and cascade from auth.users (R2, R4)']],
   'a share cannot be revoked': [(f) => swap(f, 'migrations', /^(\s+)revoked_at(\s+)timestamptz/m, '$1ended_at$2timestamptz'), ['lanai_shares must record guide_email and revoked_at (R3)']],
