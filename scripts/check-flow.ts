@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'apps/florida-calculator');
-export const STEPS = ['loan', 'property', 'homestead', 'monthly', 'closing'];
+export const STEPS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
 // R2: each send call exactly as allowed.
 export const SENDS = [
   "send('step_open', { step })",

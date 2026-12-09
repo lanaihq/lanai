@@ -86,7 +86,7 @@ function render() {
 }
 
 // ---- Guided flow (spec 10, R4-R7): section state, live totals, accuracy meter, biggest unanswered section. ----
-const STEPS = [...document.querySelectorAll('details[data-step]')];
+const STEPS = [...document.querySelectorAll('details[data-section]')];
 const NAMES = { loan: 'price and loan', property: 'location', homestead: 'main home', monthly: 'monthly costs', closing: 'closing fees' };
 const ASK = { loan: 'Add your price and rate', property: 'Add your ZIP code', homestead: 'Tell us if you will live there', monthly: 'Add your HOA fee', closing: 'Add your quoted closing fees' };
 // What each section changes in the engine input, nudged 20% (homestead flips) to see how much it moves the total.
@@ -113,21 +113,21 @@ function flow(i, r) {
   }
   $('t-meter').value = STEPS.length - open.length;
   $('t-meter-text').textContent = `${STEPS.length - open.length} of ${STEPS.length} sections are your answers`;
-  $('t-assumed').textContent = open.length ? `Still our assumptions: ${open.map((d) => NAMES[d.dataset.step]).join(', ')}.` : 'Every section is your own answer.';
+  $('t-assumed').textContent = open.length ? `Still our assumptions: ${open.map((d) => NAMES[d.dataset.section]).join(', ')}.` : 'Every section is your own answer.';
   // ponytail: one-year cost moved (monthly x12 + cash), reruns the engine once per open section; fine for 5 sections.
   const moved = (d) => {
-    const n = calculate(NUDGE[d.dataset.step](i), RULES);
+    const n = calculate(NUDGE[d.dataset.section](i), RULES);
     return { d, mo: Math.abs(n.monthly.total - r.monthly.total), cash: Math.abs(n.cashToClose - r.cashToClose) };
   };
   const top = open.map(moved).filter((m) => m.mo >= 1 || m.cash >= 1).sort((a, b) => (b.mo * 12 + b.cash) - (a.mo * 12 + a.cash))[0];
   $('t-next').parentElement.hidden = !top;
   if (top) {
-    $('t-next').dataset.step = top.d.dataset.step;
-    $('t-next').textContent = `${ASK[top.d.dataset.step]}: ±${top.mo >= 1 ? `${money(top.mo)}/mo` : `${money(top.cash)} at closing`}`;
+    $('t-next').dataset.section = top.d.dataset.section;
+    $('t-next').textContent = `${ASK[top.d.dataset.section]}: ±${top.mo >= 1 ? `${money(top.mo)}/mo` : `${money(top.cash)} at closing`}`;
   }
 }
 const openStep = (d) => { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); d.querySelector('input, select')?.focus({ preventScroll: true }); };
-$('t-next').addEventListener('click', (e) => openStep(STEPS.find((d) => d.dataset.step === e.target.dataset.step)));
+$('t-next').addEventListener('click', (e) => openStep(STEPS.find((d) => d.dataset.section === e.target.dataset.section)));
 for (const b of document.querySelectorAll('button.next')) {
   b.addEventListener('click', () => openStep(STEPS[STEPS.indexOf(b.closest('details')) + 1]));
 }

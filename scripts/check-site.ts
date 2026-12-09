@@ -24,9 +24,9 @@ const strip = (html) => { let prev; do { prev = html; html = html.replace(/<!--[
 const untag = (text) => { let prev; do { prev = text; text = text.replace(/<[^>]*>/g, ''); } while (text !== prev); return text; };
 
 // R8 (spec 10): the first question, pinned. A plain GET form to the calculator, so the page stays script-free;
-// it sends only the price; the label has text; min is a multiple of step (step counts from min, so min="1"
-// step="1000" would make 500000 invalid). Change the form here and in index.html together.
-export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <label>What is the home's price? <input type="number" name="price" min="0" step="1000" inputmode="numeric" placeholder="500000" required></label>\n  <button type="submit" class="cta" data-cta="primary">See what it costs</button>\n</form>`;
+// Step 1 of intent 27: a tapped price goes as q1, a typed one as price; the label has text; no step attribute (step
+// counts from min, so min="1" step="1000" would make 500000 invalid). Change the form here and in index.html together.
+export const ASK = `<form method="get" action="${CALCULATOR}/" class="ask">\n  <fieldset class="step" data-step="q1">\n    <legend>What is the home's price?</legend>\n    <button name="q1" value="300000">$300k</button>\n    <button name="q1" value="400000">$400k</button>\n    <button name="q1" value="500000">$500k</button>\n    <button name="q1" value="750000">$750k</button>\n    <button name="q1" value="1000000">$1M</button>\n    <label>Type a price <input type="number" name="price" min="1" inputmode="numeric" placeholder="500000"></label>\n    <button type="submit" class="cta" data-cta="primary">See what it costs</button>\n  </fieldset>\n</form>`;
 
 // html: the page source. exists(urlPath): does the site serve that internal path. Returns a list of problems.
 export function problems(html, exists, vercel, engagement) {
@@ -82,7 +82,8 @@ export function problems(html, exists, vercel, engagement) {
   // Honest copy: no invented numbers, testimonials or unmarked pricing.
   const text = doc.replace(/<[^>]*>/g, ' ');
   if (/\b(testimonial|trusted by|as seen|\d[\d,]{2,}\+?\s*(users|customers|homeowners|buyers|downloads))\b/i.test(text)) bad.push('looks like an invented stat or testimonial');
-  for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0])) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
+  // ponytail: a pinned ASK price label ($300k…) is a choice, not pricing; the same label elsewhere is exempt too.
+  for (const m of text.matchAll(/\$\s?\d[^\n]{0,80}/g)) if (!/\(hypothesis\)/i.test(m[0]) && !ASK.includes(`>${m[0].trim()}<`)) bad.push(`price without "(hypothesis)": ${m[0].slice(0, 40)}`);
   bad.push(...headerProblems(vercel));
   // ENG-2, ENG-8: the app declares its activation event and primary CTA in apps/site/ENGAGEMENT.md.
   if (!engagement) bad.push('apps/site/ENGAGEMENT.md is missing');
