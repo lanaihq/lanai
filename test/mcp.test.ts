@@ -90,15 +90,19 @@ test('a checkout without the packages fails before anything starts', async () =>
   fs.mkdirSync(path.join(root, RULES), { recursive: true });
   assert.deepEqual(await run(root), [`${RULES} is missing`, `${MCP} is missing`]);
 });
-// One real run, from another directory and with one extra required file, so the pack loop and its cwd are both proven.
-test('the real packages and server pass check:mcp, and a file the package lacks fails it', async () => {
+// One real run, from another directory, with one extra required file and one extra tool, so the pack loop, its cwd
+// and the server session are all proven to run.
+test('the real packages and server pass check:mcp, and a file or tool they lack fails it', async () => {
   const cwd = process.cwd();
+  const found = TOOLS.join(', ');
   PACKED[MCP].push('nope.js');
+  TOOLS.push('zz_nope');
   process.chdir(os.tmpdir());
   try {
-    assert.deepEqual(await run(), [`${MCP} does not pack nope.js`]);
+    assert.deepEqual(await run(), [`${MCP} does not pack nope.js`, `tools must be ${TOOLS.join(', ')}, found ${found}`]);
   } finally {
     process.chdir(cwd);
     PACKED[MCP].pop();
+    TOOLS.pop();
   }
 });

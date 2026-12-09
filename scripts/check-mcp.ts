@@ -92,8 +92,9 @@ export async function run(root = ROOT) {
   const golden = require(path.join(root, 'apps/florida-calculator/test/golden.json'));
   const mcp = connect(path.join(root, MCP, 'server.js'));
   try {
+    // Stryker disable next-line all: this server answers without the handshake; the spec's client sends it
     await mcp.rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'check-mcp', version: '0' } });
-    // Stryker disable next-line StringLiteral: this server ignores notifications; the spec's handshake sends it
+    // Stryker disable next-line all: this server ignores notifications; the spec's handshake sends it
     mcp.send({ method: 'notifications/initialized' });
     bad.push(...(await toolProblems(mcp, golden.scenarios, async (input) => calc.calculate(input, await calc.loadRules(input.closingDate)))));
   } finally {
