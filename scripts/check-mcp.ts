@@ -17,7 +17,7 @@ export const MCP = 'packages/florida-rules-mcp';
 export const TOOLS = ['florida_home_cost_estimate', 'florida_law_changes_since', 'florida_law_for_cost_line'];
 export const NOTE = 'verify with your closing agent';
 // Intent 27 step 6: a golden case told as Quick answers (test/quick.test.ts) gives the estimate its inputs give.
-export const QUICK = { q1: 'typed', q1price: '650000', q2: 'yes', q3: 'miami-dade', q4: '20', q5: 'condo', q6: ['none'] };
+export const QUICK = { q1: 'typed', q1price: '720000', q2: 'yes', q3: 'broward', q4: '10', q5: 'house', q6: ['widow'] };
 // R1: the package carries the engine and every rule file, by path reference to the calculator.
 export const PACKED = {
   [RULES]: ['calc.js', 'explain.js', 'quick.js', 'index.js', 'input-schema.json', 'rules/agencies.json', 'rules/florida-counties.json', 'rules/florida-statutes.json', 'rules/schema.json', 'LICENSE'],

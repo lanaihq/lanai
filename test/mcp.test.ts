@@ -65,7 +65,7 @@ test('tools that answer with cited numbers equal to calculate() pass, in any lis
   ]);
 });
 test('an estimate from Quick answers that differs from calculate() on their inputs fails', async () => {
-  const expected = async (input) => (input.price === 650000 && input.down === 20 ? { ...want, cashToClose: 9 } : want);
+  const expected = async (input) => (input.price === 720000 && input.exemptions?.widow ? { ...want, cashToClose: 9 } : want);
   assert.deepEqual(await toolProblems(fake(), scenarios, expected), ['Quick answers: cashToClose is 2 but calculate() says 9']);
 });
 test('a missing tool fails', async () => {
