@@ -83,6 +83,11 @@ wizard, the MCP server and a saved profile all turn them into engine inputs the 
 
 **Teaser**: the anonymous result: the two totals without the per-line breakdown.
 
+**Receipt**: how the Teaser is drawn (intent 28): a slip that prints the Cost lines each answered Step settles, with
+the totals at its foot.
+
+**Stub**: the § tap target on a Receipt line. Tapping it unfolds that line's Citation.
+
 **Full report**: the Estimate with every Cost line and Citation, shown after sign-in.
 
 **Closing Disclosure**: the lender's final five-page form (CFPB). Lanai's accuracy is measured against it.

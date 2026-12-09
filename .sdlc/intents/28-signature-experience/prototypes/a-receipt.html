@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A: The Receipt (prototype)</title>
+<link rel="stylesheet" href="../../../../vendor/interlace/base.css">
+<link rel="stylesheet" href="../../../../vendor/interlace/page/preflight.css">
+<link rel="stylesheet" href="../../../../vendor/interlace/page/plain.css">
+<link rel="stylesheet" href="_shared.css">
+<style>
+.paper { position: relative; background: var(--card); color: var(--card-foreground); max-width: 27rem; margin: 0 auto; padding: 1.75rem 1.5rem 2.5rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92rem; box-shadow: 0 30px 60px -30px var(--scrim), 0 2px 0 var(--border);
+  --tooth: radial-gradient(circle at 50% 0, transparent .45rem, var(--card) .5rem);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - .6rem) no-repeat, radial-gradient(circle .5rem at 50% 100%, transparent 98%, #000) bottom / 1.2rem .6rem repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - .6rem) no-repeat, radial-gradient(circle .5rem at 50% 100%, transparent 98%, #000) bottom / 1.2rem .6rem repeat-x; }
+.paper header { text-align: center; border-bottom: 2px dashed var(--border); padding-bottom: .75rem; margin-bottom: .75rem; }
+.paper header b { font-size: 1.1rem; letter-spacing: .2em; }
+.ln { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; align-items: center; padding: .35rem 0; animation: print .5s cubic-bezier(.2,.8,.2,1) both; }
+.ln:nth-child(n) { animation-delay: calc(var(--i) * 90ms); }
+.ln .amt { font-variant-numeric: tabular-nums; }
+.stub { border: 1px dashed var(--primary); color: var(--primary); background: none; font: inherit; font-size: .72rem; padding: .1rem .4rem; border-radius: .3rem; cursor: pointer; }
+.stub[aria-expanded=true] { background: var(--primary); color: var(--primary-foreground); }
+.card { grid-column: 1 / -1; background: var(--primary-subtle); color: var(--primary-subtle-foreground); border-left: 3px solid var(--primary); padding: .7rem .8rem; border-radius: .4rem; font-family: var(--font-sans, system-ui); font-size: .85rem; transform-origin: top; animation: unfold .35s cubic-bezier(.2,.8,.2,1) both; }
+.card cite { display: block; font-style: normal; font-weight: 700; margin-bottom: .2rem; }
+.pending { color: var(--muted-foreground); }
+.pending .amt, .amt.locked { filter: blur(4px); }
+.total { border-top: 2px dashed var(--border); margin-top: .75rem; padding-top: .75rem; display: grid; grid-template-columns: 1fr auto; font-weight: 700; font-size: 1.05rem; }
+.total .big { font-size: 1.9rem; letter-spacing: -.02em; }
+.tear { text-align: center; color: var(--muted-foreground); font-size: .75rem; margin-top: 1rem; }
+@keyframes print { from { opacity: 0; transform: translateY(-.8rem); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+@keyframes unfold { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="proto">
+  <section class="q">
+    <p class="tag">Concept A · The Receipt · 4 of 6</p>
+    <h1>How much will you put down?</h1>
+    <div class="chips" role="group">
+      <button class="chip">3.5%</button><button class="chip" aria-pressed="true">5%</button><button class="chip">10%</button><button class="chip">20%</button><button class="chip">25%+</button>
+    </div>
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <p class="hint">Each tap prints a line. Tap a <span class="stub">§ stub</span> to see the law behind it.</p>
+  </section>
+  <article class="paper" aria-label="Your Florida home receipt">
+    <header><b>LANAI · FLORIDA</b><br><small>$500,000 · Main home · Miami-Dade</small></header>
+    <div class="ln" style="--i:0"><span>Principal &amp; interest</span><span class="amt">$3,210.08</span><button class="stub">§ loan</button></div>
+    <div class="ln" style="--i:1"><span>Property tax</span><span class="amt">$706.54</span><button class="stub" aria-expanded="true">§ 196.031</button>
+      <div class="card"><cite>Fla. Stat. § 196.031 · Homestead exemption</cite>Your main home takes up to $50,000 off its taxable value. That is why this line fell when you tapped “main home”.</div></div>
+    <div class="ln" style="--i:2"><span>PMI</span><span class="amt">$201.04</span><button class="stub">§ PMI</button></div>
+    <div class="ln" style="--i:3"><span>Doc stamps on the note</span><span class="amt locked" title="In the full report">$0,000.00</span><button class="stub">§ 201.08</button></div>
+    <div class="ln" style="--i:4"><span>Intangible tax</span><span class="amt locked" title="In the full report">$000.00</span><button class="stub">§ 199.133</button></div>
+    <div class="ln pending" style="--i:5"><span>Wind insurance · next tap</span><span class="amt">$000.00</span><span></span></div>
+    <div class="ln pending" style="--i:6"><span>Flood zone · next tap</span><span class="amt">$000.00</span><span></span></div>
+    <div class="total"><span>Each month</span><span class="big">$4,267.66</span><span>Cash to close</span><span>$28,753.75</span></div>
+    <p class="tear">✂ - - - tear off to save this Home - - -</p>
+  </article>
+</div>
+<script>
+// ponytail: prototype only; toggles stubs and chips, vibrates where supported.
+document.addEventListener('click', e => {
+  const s = e.target.closest('.stub, .chip'); if (!s) return;
+  if (s.classList.contains('chip')) s.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === s));
+  else s.setAttribute('aria-expanded', s.getAttribute('aria-expanded') !== 'true');
+  navigator.vibrate?.(8);
+});
+</script>
+</body>
+</html>
