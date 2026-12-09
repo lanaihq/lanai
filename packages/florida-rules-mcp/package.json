@@ -1,0 +1,34 @@
+{
+  "name": "@lanai/florida-rules-mcp",
+  "version": "0.1.0",
+  "description": "MCP server: what a Florida home really costs, with the law behind every number",
+  "type": "commonjs",
+  "bin": {
+    "florida-rules-mcp": "server.js"
+  },
+  "main": "server.js",
+  "files": [
+    "server.js"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lanaihq/lanai.git",
+    "directory": "packages/florida-rules-mcp"
+  },
+  "dependencies": {
+    "@lanai/florida-rules": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "scripts": {
+    "prepack": "rm LICENSE && cp ../../LICENSE LICENSE",
+    "postpack": "rm LICENSE && ln -s ../../LICENSE LICENSE"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

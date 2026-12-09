@@ -1,6 +1,6 @@
 # Spec — Rules package and MCP server
 
-**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet. Intent: [intent.md](intent.md). Serves KR5
+**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); built 2026-12-07 (steps 1–5), not published: the first `rules-v0.1.0` tag waits for the `npm` environment and its `NPM_TOKEN`. Intent: [intent.md](intent.md). Serves KR5
 in [../../GOALS.md](../../GOALS.md). Rules: [ADR 0002](../../../docs/adr/0002-hosted-api.md). Builds on intent 13's Law
 inventory. Terms: Estimate, Cost line, Citation, Law inventory, Rule, Law version, Effective date, Verified date,
 Change alert ([GLOSSARY.md](../../../GLOSSARY.md)).
