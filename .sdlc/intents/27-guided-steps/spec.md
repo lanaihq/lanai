@@ -1,6 +1,6 @@
 # Spec: Step by step, one tap at a time
 
-**Status:** approved by Ofri in chat on 2026-12-07 ("Accept spec 27"); steps 1–4 built on feat/27-guided-steps (steps 5–6 not started). Intent: [intent.md](intent.md).
+**Status:** approved by Ofri in chat on 2026-12-07 ("Accept spec 27"); steps 1–4 built on feat/27-guided-steps; step 6 built with intent 17 on feat/17-rules-mcp (step 5 not started). Intent: [intent.md](intent.md).
 
 ## Design
 

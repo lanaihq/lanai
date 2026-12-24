@@ -1,0 +1,38 @@
+name: publish
+
+# Spec 17 step 5. Push a rules-v<version> tag; the job waits for a reviewer of the npm environment, then publishes
+# @lanai/florida-rules and @lanai/florida-rules-mcp with npm provenance. Needs the NPM_TOKEN secret on that environment.
+on:
+  push:
+    tags: ["rules-v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - name: The tag matches both package versions
+        run: |
+          v="${GITHUB_REF_NAME#rules-v}"
+          for p in florida-rules florida-rules-mcp; do
+            test "$(node -p "require('./packages/$p/package.json').version")" = "$v" || { echo "packages/$p is not $v"; exit 1; }
+          done
+      - run: npm run ci:local
+      - run: npm publish --provenance -w packages/florida-rules
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --provenance -w packages/florida-rules-mcp
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
