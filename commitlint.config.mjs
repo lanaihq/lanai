@@ -38,6 +38,7 @@ export default {
         "deps",
         "docs",
         "workspace",
+        "accounts",
         "01",
         "02",
         "03",

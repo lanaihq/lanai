@@ -166,6 +166,7 @@ function renderGate() {
   $('account').hidden = !signedIn;
   if (signedIn) $('who').textContent = session.user.email || 'your account';
   $('gate-off').hidden = !!CFG;
+  $('email-signin').hidden = !CFG;
   setHtml('providers', CFG
     ? G.PROVIDERS.filter((p) => CFG.providers.includes(p.id)).map((p) => `<button type="button" data-variant="primary" data-provider="${esc(p.id)}">Continue with ${esc(p.label)}</button>`).join('')
     : '');
@@ -178,10 +179,80 @@ $('providers').addEventListener('click', async (e) => {
   if (error) $('gate-msg').textContent = 'Could not start sign-in. Please try again.';
 });
 $('signout').addEventListener('click', () => sb && sb.auth.signOut());
-$('save-scenario').addEventListener('click', async () => {
-  const name = `${money(Number($('price').value) || 0)} in ${COUNTIES[$('county').value].name}, ${$('closingDate').value}`;
-  const { error } = await sb.from('lanai_scenarios').insert({ name, input: snapshot() });
-  $('save-msg').textContent = error ? 'Could not save. Please try again.' : `Saved: ${name}`;
+// ---- Accounts (spec 15): saved Homes, sharing with a Guide, deletion. RLS enforces owner-only; this is just the view. ----
+const A = window.FLAccount;
+const PENDING = 'lanai-account-consent';
+$('account-consent-text').textContent = A.ACCOUNT_CONSENT.text;
+$('share-consent-text').textContent = A.SHARE_CONSENT.text;
+$('account-consent').checked = A.CONSENT_DEFAULT_TICKED || localStorage.getItem(PENDING) === '1';
+$('share-consent').checked = A.CONSENT_DEFAULT_TICKED;
+const consentBox = { 'account-consent': A.ACCOUNT_CONSENT.version, 'share-consent': A.SHARE_CONSENT.version };
+const fail = (id) => { $(id).textContent = 'Could not save. Please try again.'; };
+for (const [id, version] of Object.entries(consentBox)) $(id).addEventListener('change', async () => {
+  const on = $(id).checked;
+  if (id === 'account-consent') localStorage.setItem(PENDING, on ? '1' : '0');
+  if (!sb || !session) return; // recorded on sign-in
+  const { error } = await sb.rpc('lanai_record_consent', { p_version: version, p_granted: on });
+  if (error) { $(id).checked = !on; fail('save-msg'); }
+  $('account-consent-hint').hidden = $('account-consent').checked;
+});
+async function loadConsents() {
+  const { data } = await sb.from('lanai_consents').select('text_version, granted').in('text_version', Object.values(consentBox)).order('created_at', { ascending: false });
+  for (const [id, version] of Object.entries(consentBox)) {
+    const last = (data || []).find((r) => r.text_version === version);
+    if (last) $(id).checked = last.granted;
+    else if (id === 'account-consent' && freshSignIn && $(id).checked) await sb.rpc('lanai_record_consent', { p_version: version, p_granted: true });
+  }
+  $('account-consent-hint').hidden = $('account-consent').checked;
+}
+const estLine = (e) => `${money(e.totals.monthly)} a month, ${money(e.totals.cashToClose)} to close (${esc(e.created_at.slice(0, 10))})`;
+async function loadHomes() {
+  const [mine, shared] = await Promise.all([A.listHomes(sb, session.user.id), A.listShared(sb, session.user.id)]);
+  setHtml('homes', (mine.data || []).map((h) => {
+    const e = (h.lanai_estimates || [])[0];
+    if (!e) return '';
+    const shares = (e.lanai_shares || []).filter((x) => !x.revoked_at).map((x) => `<li>Shared with ${esc(x.guide_email)} <button type="button" data-revoke="${esc(x.id)}">Stop sharing</button></li>`).join('');
+    return `<li><strong>${esc(h.label)}</strong>: ${estLine(e)} <button type="button" data-open="${esc(e.id)}">Open</button>
+      <form data-share="${esc(e.id)}"><label>Share with a Guide's email <input type="email" required autocomplete="off"></label> <button type="submit">Share</button></form><ul>${shares}</ul></li>`;
+  }).join('') || '<li>No saved Homes yet.</li>');
+  setHtml('shared', (shared.data || []).map((e) => `<li>${estLine(e)} <button type="button" data-open="${esc(e.id)}">Open</button></li>`).join('') || '<li>Nothing shared with you.</li>');
+  OPEN = new Map([...(mine.data || []).flatMap((h) => h.lanai_estimates || []), ...(shared.data || [])].map((e) => [e.id, e.input]));
+}
+let OPEN = new Map();
+$('save-home').addEventListener('click', async () => {
+  if (!$('account-consent').checked) { $('account-consent-hint').hidden = false; return; }
+  const i = input();
+  const label = $('home-label').value.trim() || `${money(i.price)} in ${COUNTIES[i.county].name}`;
+  const r = await A.saveHome(sb, label.slice(0, 120), A.estimateRow(i, calculate(i, RULES), RULES));
+  $('save-msg').textContent = r.ok ? `Saved: ${label}` : 'Could not save. Please try again.';
+  if (r.ok) loadHomes();
+});
+$('account').addEventListener('click', async (e) => {
+  const d = e.target.dataset || {};
+  if (d.open && OPEN.has(d.open)) { const v = OPEN.get(d.open); for (const k of ['price', 'down', 'rate', 'term', 'county', 'millage', 'closingDate', 'hoa', 'insurance', 'flood']) if (v[k] !== undefined && $(k)) $(k).value = v[k]; render(); }
+  if (d.revoke) { const r = await A.revoke(sb, d.revoke); if (!r.ok) fail('save-msg'); loadHomes(); }
+});
+$('account').addEventListener('submit', async (e) => {
+  const id = e.target.dataset && e.target.dataset.share;
+  if (!id) return;
+  e.preventDefault();
+  if (!$('share-consent').checked) { $('save-msg').textContent = 'Tick the box about sharing with a Guide first.'; return; }
+  const r = await A.share(sb, id, e.target.querySelector('input').value);
+  const msg = r.reason === 'bad-email' ? 'Check the email address.' : 'Could not share. Please try again.';
+  $('save-msg').textContent = r.ok ? 'Shared. The Guide sees it after signing in with that email.' : msg;
+  if (r.ok) loadHomes();
+});
+$('delete-account').addEventListener('click', async () => {
+  if (!confirm('Delete your account? Your saved Homes and shares go now; this cannot be undone.')) return;
+  const r = await A.requestDeletion(sb);
+  $('delete-msg').textContent = r.ok ? A.DELETION_DONE : 'Could not delete. Please try again.';
+  if (r.ok) sb.auth.signOut();
+});
+$('email-signin').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await A.signInWithEmail(sb, $('signin-email').value, location.origin + location.pathname);
+  const msg = r.reason === 'bad-email' ? 'Check the email address.' : 'Could not send the link. Please try again.';
+  $('gate-msg').textContent = r.ok ? 'Check your email for the sign-in link.' : msg;
 });
 async function sendConsent(args) {
   const { error } = await sb.rpc('lanai_record_consent', args);
@@ -205,6 +276,15 @@ function showAuthError() {
 // say. The database ignores a repeat of the same version. Failure must not block the report; it retries on the next call.
 const freshSignIn = /[?&]code=/.test(location.search);
 let termsFor = null;
+let accountFor = null;
+async function onSession() {
+  recordTerms();
+  if (!session) accountFor = null;
+  if (!sb || !session || !session.user || accountFor === session.user.id) return;
+  accountFor = session.user.id;
+  if (freshSignIn && window.lanaiSigninDone) window.lanaiSigninDone();
+  try { await loadConsents(); await loadHomes(); } catch { accountFor = null; }
+}
 async function recordTerms() {
   if (!freshSignIn || !sb || !session || !session.user || termsFor === session.user.id) return;
   termsFor = session.user.id;
@@ -228,8 +308,8 @@ async function initAuth() {
   });
   sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { flowType: 'pkce' } });
   session = (await sb.auth.getSession()).data.session;
-  sb.auth.onAuthStateChange((_event, s) => { session = s; renderGate(); render(); recordTerms(); });
-  renderGate(); render(); recordTerms();
+  sb.auth.onAuthStateChange((_event, s) => { session = s; renderGate(); render(); onSession(); });
+  renderGate(); render(); onSession();
 }
 initAuth().catch(() => { $('gate-msg').textContent = 'Sign-in could not load. You can still see the free totals.'; });
 
