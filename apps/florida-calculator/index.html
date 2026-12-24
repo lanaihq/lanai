@@ -157,18 +157,30 @@
 <section id="gate" aria-labelledby="gate-h">
   <div id="signin">
     <h3 id="gate-h">Your totals are free. The full report needs a sign-in.</h3>
-    <p>The full report has every line with its explanation, the timeline, saved scenarios and the PDF.</p>
+    <p>The full report has every line with its explanation, the timeline, saved Homes and the PDF.</p>
     <p id="gate-msg" role="alert"></p>
+    <label class="check"><input type="checkbox" id="account-consent" autocomplete="off"> <span id="account-consent-text"></span></label>
     <div id="providers"></div>
+    <form id="email-signin" hidden><label for="signin-email">Or get a sign-in link by email</label>
+      <input type="email" id="signin-email" autocomplete="email" required> <button type="submit">Email me a link</button></form>
     <p class="interlace-muted" id="terms-notice"></p>
     <p class="interlace-muted" id="gate-off" hidden>Sign-in is not switched on for this copy of the page yet, so only the free totals show.</p>
   </div>
   <div id="account" hidden>
     <p>Signed in as <strong id="who"></strong> <button type="button" id="signout">Sign out</button></p>
-    <p><button type="button" data-variant="primary" id="save-scenario">Save this scenario</button> <span id="save-msg" class="interlace-muted"></span></p>
+    <p><label for="home-label">Name this Home</label> <input id="home-label" maxlength="120" autocomplete="off">
+      <button type="button" data-variant="primary" id="save-home">Save this Home</button> <span id="save-msg" class="interlace-muted" role="status"></span></p>
+    <p class="interlace-muted" id="account-consent-hint" hidden>To save Homes, tick the box above about saving to your account.</p>
+    <h3>Your saved Homes</h3>
+    <ul id="homes"></ul>
+    <label class="check"><input type="checkbox" id="share-consent" autocomplete="off"> <span id="share-consent-text"></span></label>
+    <h3>Shared with you</h3>
+    <ul id="shared"></ul>
     <label class="check"><input type="checkbox" id="consent" autocomplete="off"> <span id="consent-text"></span></label>
     <p><button type="button" id="save-consent">Save my contact preference</button>
       <button type="button" id="withdraw-consent">Withdraw consent</button> <span id="consent-msg" class="interlace-muted"></span></p>
+    <p><button type="button" id="delete-account">Delete my account</button> <span id="delete-msg" class="interlace-muted" role="status"></span></p>
+    <p class="interlace-muted">Needs professional sign-off: the wording about saving, sharing and deleting your account is a draft until a Florida attorney reviews it.</p>
   </div>
 </section>
 
@@ -191,6 +203,7 @@
 <script src="calc.js"></script>
 <script src="explain.js"></script>
 <script src="gate.js"></script>
+<script src="account.js"></script>
 <script src="config.js"></script>
 <script src="count.js"></script>
 <script src="quick.js"></script>

@@ -1,6 +1,6 @@
 # Spec — Data refresh pipeline
 
-**Status:** approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); not built yet · **Intent:** [intent.md](intent.md)
+**Status:** shipped. Approved by Ofri in chat on 2026-12-07 ("We need to merge them all, one by one"); built 2026-12-07 on `sdlc/26-data-refresh-pipeline-build` · **Intent:** [intent.md](intent.md)
 
 ## Design
 

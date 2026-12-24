@@ -16,7 +16,12 @@ export async function main(metaUrl, job) {
     const name = job.fixture;
     const fx = JSON.parse(fs.readFileSync(path.join(root, 'test', 'fixtures', name), 'utf8'));
     const actions = job.plan(fx.rules, fx.today, fx);
-    console.log(JSON.stringify(actions, null, 2));
+    const out = JSON.stringify(actions, null, 2);
+    console.log(out);
+    if (fx.canary && out.includes(fx.canary)) {
+      console.error(`dry-run for ${name} leaked the canary ${fx.canary}`);
+      process.exit(1);
+    }
     const got = actions.map(summary);
     if (fx.expect && JSON.stringify(got) !== JSON.stringify(fx.expect)) {
       console.error(`dry-run mismatch for ${name}\n  expected ${JSON.stringify(fx.expect)}\n  got      ${JSON.stringify(got)}`);
@@ -24,10 +29,10 @@ export async function main(metaUrl, job) {
     }
     return;
   }
-  const { listOpen, apply } = await import('./gh.ts');
+  const { listOpen, apply, assertPublic } = await import('./gh.ts');
   const { issues, prs } = listOpen();
   const rules = await loadRules(today);
   const actions = await job.live({ today, rules, openIssues: issues, openPrs: prs, args });
   apply(actions);
-  console.log(`${actions.length} action(s): ${actions.map(summary).join(', ') || 'none'}`);
+  console.log(assertPublic(`${actions.length} action(s): ${actions.map(summary).join(', ') || 'none'}`));
 }

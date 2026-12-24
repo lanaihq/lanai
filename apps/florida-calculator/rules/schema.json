@@ -10,6 +10,29 @@
     "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } }
   },
   "$defs": {
+    "sourcesFile": {
+      "type": "object",
+      "required": ["sources"],
+      "additionalProperties": false,
+      "properties": { "$comment": { "type": "string" }, "sources": { "type": "array", "items": { "$ref": "#/$defs/dataSource" } } }
+    },
+    "dataSource": {
+      "type": "object",
+      "required": ["id", "url", "citation", "asOf", "rules", "public", "cadence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "citation": { "type": "string", "minLength": 1 },
+        "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "rules": { "type": "array", "items": { "type": "string" } },
+        "extract": { "type": "string", "minLength": 1 },
+        "hash": { "enum": [true] },
+        "public": { "enum": [true] },
+        "cadence": { "enum": ["weekly"] },
+        "notes": { "type": "string" }
+      }
+    },
     "date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "rule": {
       "type": "object",

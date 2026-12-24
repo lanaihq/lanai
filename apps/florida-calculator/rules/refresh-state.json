@@ -1,0 +1,32 @@
+{
+  "hb7031e-2026": {
+    "sha256": "f1b5309cbc70395c358d602d80be51ec3fdf8c9c3a86325c63723b0e5c39050c",
+    "value": "2026-239",
+    "checkedOn": "2026-12-07"
+  },
+  "estoppel-cap": {
+    "sha256": "b908b1794c050332b69622a08dbbf719bca63607b5ebfe72a5131885eae41e0a",
+    "value": "$250, if, on the date the certificate is issued, no delinquent amounts are owed to the association for the applicable unit. if an estoppel certificate is requested on an expedited basis and delivered within 3 business days after the request, the association may charge an additional fee of $100. if a delinquent amount is owed to the association for the applicable unit, an additional fee for the estoppel certificate may not exceed $150",
+    "checkedOn": "2026-12-07"
+  },
+  "citizens-pif": {
+    "sha256": "c4263e601e7a06f2bcf88b55eca147155cb4e73077c9df694e0934c25ea7aa60",
+    "value": "december 04, 2026: 195,594",
+    "checkedOn": "2026-12-07"
+  },
+  "condo-records-1021": {
+    "sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569",
+    "value": "25",
+    "checkedOn": "2026-12-07"
+  },
+  "oir-cancellations": {
+    "sha256": "f633495010167a71dc351e7f752a1f7b26cb573dfaed78810ed7da22fb4d04b5",
+    "value": null,
+    "checkedOn": "2026-12-07"
+  },
+  "stellar-vendor-fee": {
+    "sha256": "a41bbfe21e19586be4341fabd1f9c1a63aab4c00d11c70db1442872dc5c22ca1",
+    "value": "$7500",
+    "checkedOn": "2026-12-07"
+  }
+}
