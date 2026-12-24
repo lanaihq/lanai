@@ -1,11 +1,11 @@
 // Nightly: does every rule's official page still contain its quoted phrase? Reports one `rule-drift` issue per rule.
 // plan(rules, today, fetched) is pure. fetched = { pages: {url: html | {error}}, openIssues: [{number, labels}] }.
 // CLI: node scripts/verify.ts [--dry-run]   (dry-run reads test/fixtures/verify.json, prints the plan, checks `expect`)
-import { norm, dedupe } from './lib.ts';
+import { norm, dedupe, fields, runUrl } from './lib.ts';
 import { main } from './cli.ts';
 
 // What the fetch step hands to plan(): page text (or an error) by URL, and last run's hashes.
-type Fetched = { pages?: Record<string, string | { error: string }>; hashes?: Record<string, { sha256: string; checkedOn: string }>; openIssues?: any[]; openPrs?: any[] };
+type Fetched = { pages?: Record<string, string | { error: string }>; hashes?: Record<string, { sha256: string; checkedOn: string }>; openIssues?: any[]; openPrs?: any[]; runUrl?: string };
 
 export function plan(rules, today, fetched: Fetched = {}) {
   const pages = new Map();
@@ -26,10 +26,10 @@ export function plan(rules, today, fetched: Fetched = {}) {
     actions.push({
       kind: 'issue',
       rule: rule.id,
-      labels: ['rule-drift', `rule:${rule.id}`],
-      match: ['rule-drift', `rule:${rule.id}`],
+      labels: ['rule-drift', 'data-refresh', `rule:${rule.id}`],
+      match: ['rule-drift', 'data-refresh', `rule:${rule.id}`],
       title: `Rule drift: ${rule.title}`,
-      body: `Checked ${today}.\n\n- Rule: \`${rule.id}\` (${rule.citation})\n- Page: ${url}\n- Problem: ${reason}\n\n`
+      body: `${fields({ url, citation: rule.citation, change: `"${phrase}" → ${p.error ? `page unreachable (${p.error})` : 'not on the page'}`, rules: [rule.id], checkedOn: today, runUrl: fetched.runUrl })}\n\n`
         + 'Read the page, then update the rule (value, `fetchedOn`, quoted phrase) in a PR, or fix the phrase if only the wording moved. '
         + 'This job never edits a rule.',
     });
@@ -54,5 +54,5 @@ export async function fetchText(url) {
 await main(import.meta.url, {
   fixture: 'verify.json',
   plan,
-  live: async ({ today, rules, openIssues }) => plan(rules, today, { pages: await fetchPages(rules), openIssues }),
+  live: async ({ today, rules, openIssues }) => plan(rules, today, { pages: await fetchPages(rules), openIssues, runUrl: runUrl() }),
 });

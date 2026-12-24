@@ -10,6 +10,6 @@
     "https://example.test/a": "<p>an exemption of&nbsp;$5,000</p>",
     "https://example.test/b": "<p>A <b>rate of 0.2 percent</b></p>"
   },
-  "openIssues": [{ "number": 7, "labels": ["rule-drift", "rule:already-open"] }],
-  "expect": ["issue:create:rule-drift+rule:drifted", "issue:skip:rule-drift+rule:already-open"]
+  "openIssues": [{ "number": 7, "labels": ["rule-drift", "data-refresh", "rule:already-open"] }],
+  "expect": ["issue:create:rule-drift+data-refresh+rule:drifted", "issue:skip:rule-drift+data-refresh+rule:already-open"]
 }
